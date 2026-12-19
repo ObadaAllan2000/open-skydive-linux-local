@@ -22,7 +22,7 @@ dependencies = [
   # MCP SDK and its additional runtime dependencies. 1.30.0 fixes the
   # advisories on 1.26.0 (GHSA-jpw9-pfvf-9f58, GHSA-hvrp-rf83-w775,
   # GHSA-vj7q-gjh5-988w and others); no new dependencies.
-  "mcp==1.30.0",
+  "mcp==2.3.0",
   "annotated-types==0.8.0",
   "attrs==26.1.0",
   "cffi==2.1.1",
@@ -50,7 +50,7 @@ dependencies = [
   "certifi==2026.11.20",
   "h11==0.16.0",
   "httpcore==1.0.9",
-  "idna==3.20",
+  "idna==3.21",
   "typing-extensions==4.16.0",
   "websockets==17.4",
   # Dexter pointer lane: the dexter-server wire format is msgpack.
@@ -74,7 +74,7 @@ voice = ["sounddevice==0.5.6"]
 voice-windows = [
   "sounddevice==0.5.6",
   "faster-whisper==1.2.1",
-  "ctranslate2==4.7.1",
+  "ctranslate2==4.9.2",
   "numpy==2.5.5",
   "huggingface-hub==2.7.0",
 ]
@@ -96,10 +96,10 @@ local-stt = [
 # Open Skydive Linux Local (Ubuntu/X11 desktop control): pure-Python X11 client.
 linux-local = ["python-xlib==0.33"]
 # Faster speech (CTranslate2 int8) and on-screen text reading (RapidOCR PP-OCRv5, Arabic + Latin).
-linux-local-fast = ["faster-whisper==1.2.1", "ctranslate2==4.9.0", "rapidocr==3.10.1", "python-bidi==0.6.12",
-                    "opencv-python-headless==5.1.0.95", "shapely==2.2.0", "pyclipper==1.4.0", "omegaconf==2.3.1"]
+linux-local-fast = ["faster-whisper==1.2.1", "ctranslate2==4.9.2", "rapidocr==3.10.1", "python-bidi==0.6.12",
+                    "opencv-python-headless==5.1.0.95", "shapely==2.2.0", "pyclipper==1.4.0", "omegaconf==2.4.0"]
 # NVIDIA GPUs only: the CUDA 12 / cuDNN 9 runtime libraries CTranslate2 loads (user space, ~2 GB).
-linux-local-cuda = ["nvidia-cublas-cu12==12.8.4.1", "nvidia-cuda-runtime-cu12==12.8.90", "nvidia-cudnn-cu12==9.10.2.21"]
+linux-local-cuda = ["nvidia-cublas-cu12==12.9.3.13", "nvidia-cuda-runtime-cu12==12.9.79", "nvidia-cudnn-cu12==9.29.0.40"]
 # coverage: the CI gate's coverage floor (make ci-python); no dependencies of its own.
 dev = ["pytest==9.2.0", "iniconfig==2.3.1", "packaging==26.4", "pluggy==1.7.0", "pygments==2.21.0",
        "coverage==7.18.0"]
