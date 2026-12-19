@@ -1,0 +1,90 @@
+{
+ "display": ":98",
+ "time": "2026-12-20 02:06:02",
+ "passed": 13,
+ "total": 13,
+ "results": [
+  {
+   "test": "Super opens the Activities overview",
+   "ok": true
+  },
+  {
+   "test": "typing 'skydive' + Enter opens the app",
+   "ok": true,
+   "seconds_to_window": 0.4,
+   "wm_class": "open-skydive-linux-local.Skydive-local",
+   "title": "Open Skydive · Local"
+  },
+  {
+   "test": "the menu entry runs the installed launcher",
+   "ok": true,
+   "cmdline": "~/open-skydive-linux-local/.venv/bin/python ~/open-skydive-linux-local/.venv/bin/skydive-local gui "
+  },
+  {
+   "test": "warm start: planner and speech ready",
+   "ok": true,
+   "seconds_from_enter": 4.1,
+   "footer": "planner qwen2.5:1.5b ready (0.1 s) · speech whisper:small on CUDA ready (0.9 s) · screen text reader ready · vision qwen3-vl:2b-instruct loa"
+  },
+  {
+   "test": "preview shows a plan and changes nothing",
+   "ok": true,
+   "state": "Preview only · معاينة فقط",
+   "plan_rows": [
+    "•",
+    "1. Open app “⁨calculator⁩”  → Calculator",
+    "•"
+   ]
+  },
+  {
+   "test": "opening it again does not start a second copy",
+   "ok": true,
+   "windows": 1,
+   "processes": 1
+  },
+  {
+   "test": "'Stop and free memory' closes the window and stops the model server",
+   "ok": true,
+   "seconds": 0.4,
+   "service": "inactive",
+   "leftovers": []
+  },
+  {
+   "test": "typing the Arabic keyword 'مساعد' + Enter opens the app",
+   "ok": true,
+   "seconds_to_window": 0.4
+  },
+  {
+   "test": "the launcher starts the model server again",
+   "ok": true,
+   "service": "active"
+  },
+  {
+   "test": "cold start: planner and speech ready",
+   "ok": true,
+   "seconds_from_enter": 13.6,
+   "footer": "planner qwen2.5:1.5b ready (5.5 s) · speech whisper:small on CUDA ready (1.0 s) · screen text reader ready · vision qwen3-vl:2b-instruct loa"
+  },
+  {
+   "test": "Arabic command previewed after restart",
+   "ok": true,
+   "state": "Preview only · معاينة فقط",
+   "plan_rows": [
+    "•",
+    "1. Open app “⁨الحاسبة⁩”  → Calculator"
+   ]
+  },
+  {
+   "test": "`skydive-local stop --quit` closes it cleanly; nothing left running",
+   "ok": true,
+   "seconds": 0.3,
+   "output": "Quit sent.",
+   "leftovers": []
+  },
+  {
+   "test": "model server keeps running for the next launch",
+   "ok": true,
+   "service": "active"
+  }
+ ]
+}

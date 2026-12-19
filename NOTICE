@@ -1,0 +1,31 @@
+Open Skydive Linux Local
+========================
+
+This directory is a customised fork of Open Skydive
+(https://github.com/Anil-matcha/open-skydive), which is distributed under the MIT License
+(see LICENSE; copyright Freefall contributors and Open Skydive contributors). The licence
+and all upstream copyright notices are kept unchanged.
+
+Added in this fork (also MIT, same terms):
+  src/skydive_local/          native GTK window, X11 + AT-SPI desktop control, Arabic/English
+                              command engine, local planner/vision/speech integration
+  tests/linux_local/          unit and end-to-end tests, GNOME sandbox, offline check
+  scripts/linux-local/        benchmarks
+  install-linux-local.sh, uninstall-linux-local.sh, docs/linux-local/
+
+Reused from upstream: the local speech models and their pinned downloads, the energy-based
+voice-activity detector, and the safety word lists and deny rules (openskydive.decide.local,
+openskydive.safety.gate). The application icon is upstream's.
+
+Models downloaded by the installer, each under its own licence:
+  qwen2.5:1.5b (Qwen2.5-1.5B-Instruct)  Apache-2.0
+  qwen3-vl:2b-instruct (Qwen3-VL-2B)    Apache-2.0
+  Whisper small / large-v3-turbo        MIT
+  Systran/faster-whisper-small (CTranslate2 conversion of Whisper small)  MIT
+  PP-OCRv5 detection and Arabic recognition models (shipped in rapidocr)  Apache-2.0
+Ollama is MIT licensed.
+
+Libraries installed into the app's virtual environment, each under its own licence:
+  faster-whisper (MIT), CTranslate2 (MIT), RapidOCR (Apache-2.0), python-bidi (LGPL,
+  used unmodified as a library), NVIDIA CUDA runtime / cuBLAS / cuDNN wheels (NVIDIA EULA,
+  installed only on machines with an NVIDIA GPU).

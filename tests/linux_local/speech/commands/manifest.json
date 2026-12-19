@@ -1,0 +1,934 @@
+{
+ "ar_00": {
+  "lang": "ar",
+  "text": "افتح الحاسبة",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "open_app",
+    "target": "الحاسبة"
+   }
+  ],
+  "captured_s": 3.12
+ },
+ "ar_01": {
+  "lang": "ar",
+  "text": "افتحلي الآلة الحاسبة لو سمحت",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "open_app",
+    "target": "الآلة الحاسبة"
+   }
+  ],
+  "captured_s": 4.88
+ },
+ "ar_02": {
+  "lang": "ar",
+  "text": "افتح فايرفوكس",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "open_app",
+    "target": "فايرفوكس"
+   }
+  ],
+  "captured_s": 3.0
+ },
+ "ar_03": {
+  "lang": "ar",
+  "text": "افتح محرر النصوص",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "open_app",
+    "target": "محرر النصوص"
+   }
+  ],
+  "captured_s": 3.8
+ },
+ "ar_04": {
+  "lang": "ar",
+  "text": "افتح الملفات",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "open_app",
+    "target": "الملفات"
+   }
+  ],
+  "captured_s": 3.18
+ },
+ "ar_05": {
+  "lang": "ar",
+  "text": "افتح التيرمنال",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "open_app",
+    "target": "التيرمنال"
+   }
+  ],
+  "captured_s": 3.34
+ },
+ "ar_06": {
+  "lang": "ar",
+  "text": "روح على الحاسبة",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "switch_window",
+    "target": "الحاسبة"
+   }
+  ],
+  "captured_s": 3.6
+ },
+ "ar_07": {
+  "lang": "ar",
+  "text": "سكّر الشباك",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "close_window"
+   }
+  ],
+  "captured_s": 3.34
+ },
+ "ar_08": {
+  "lang": "ar",
+  "text": "صغّر الشباك",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "minimize_window"
+   }
+  ],
+  "captured_s": 3.1
+ },
+ "ar_09": {
+  "lang": "ar",
+  "text": "كبّر الشباك",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "maximize_window"
+   }
+  ],
+  "captured_s": 3.36
+ },
+ "ar_10": {
+  "lang": "ar",
+  "text": "نزّل لتحت شوي",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "scroll",
+    "direction": "down"
+   }
+  ],
+  "captured_s": 3.36
+ },
+ "ar_11": {
+  "lang": "ar",
+  "text": "نزّل لتحت كثير",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "scroll",
+    "direction": "down"
+   }
+  ],
+  "captured_s": 3.56
+ },
+ "ar_12": {
+  "lang": "ar",
+  "text": "طلّع لفوق",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "scroll",
+    "direction": "up"
+   }
+  ],
+  "captured_s": 2.7
+ },
+ "ar_13": {
+  "lang": "ar",
+  "text": "رجعني لأول الصفحة",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "scroll",
+    "direction": "top"
+   }
+  ],
+  "captured_s": 3.84
+ },
+ "ar_14": {
+  "lang": "ar",
+  "text": "وديني لآخر الصفحة",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "scroll",
+    "direction": "bottom"
+   }
+  ],
+  "captured_s": 4.28
+ },
+ "ar_15": {
+  "lang": "ar",
+  "text": "اكتب مرحبا يا جماعة",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "type",
+    "text": "مرحبا يا جماعة"
+   }
+  ],
+  "captured_s": 3.9
+ },
+ "ar_16": {
+  "lang": "ar",
+  "text": "اكتب السلام عليكم",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "type",
+    "text": "السلام عليكم"
+   }
+  ],
+  "captured_s": 3.62
+ },
+ "ar_17": {
+  "lang": "ar",
+  "text": "اضغط انتر",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "Return"
+   }
+  ],
+  "captured_s": 2.68
+ },
+ "ar_18": {
+  "lang": "ar",
+  "text": "اضغط كنترول سي",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "ctrl+c"
+   }
+  ],
+  "captured_s": 3.02
+ },
+ "ar_19": {
+  "lang": "ar",
+  "text": "احفظ",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "ctrl+s"
+   }
+  ],
+  "captured_s": 2.36
+ },
+ "ar_20": {
+  "lang": "ar",
+  "text": "انسخ",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "ctrl+c"
+   }
+  ],
+  "captured_s": 2.26
+ },
+ "ar_21": {
+  "lang": "ar",
+  "text": "الصق",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "ctrl+v"
+   }
+  ],
+  "captured_s": 2.18
+ },
+ "ar_22": {
+  "lang": "ar",
+  "text": "تاب جديد",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "ctrl+t"
+   }
+  ],
+  "captured_s": 2.8
+ },
+ "ar_23": {
+  "lang": "ar",
+  "text": "سكّر التاب",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "ctrl+w"
+   }
+  ],
+  "captured_s": 2.98
+ },
+ "ar_24": {
+  "lang": "ar",
+  "text": "حدّث الصفحة",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "F5"
+   }
+  ],
+  "captured_s": 2.94
+ },
+ "ar_25": {
+  "lang": "ar",
+  "text": "ارجع للصفحة اللي قبل",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "alt+Left"
+   }
+  ],
+  "captured_s": 3.88
+ },
+ "ar_26": {
+  "lang": "ar",
+  "text": "زوّد حجم الخط",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "ctrl+plus"
+   }
+  ],
+  "captured_s": 3.38
+ },
+ "ar_27": {
+  "lang": "ar",
+  "text": "صغّر الخط",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "ctrl+minus"
+   }
+  ],
+  "captured_s": 2.58
+ },
+ "ar_28": {
+  "lang": "ar",
+  "text": "اضغط على زر التجربة",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "click",
+    "target": "التجربة"
+   }
+  ],
+  "captured_s": 3.9
+ },
+ "ar_29": {
+  "lang": "ar",
+  "text": "اضغط على زر إرسال",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "click",
+    "target": "إرسال"
+   }
+  ],
+  "captured_s": 3.82
+ },
+ "ar_30": {
+  "lang": "ar",
+  "text": "دبل كليك على الملف",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "click",
+    "target": "الملف"
+   }
+  ],
+  "captured_s": 3.88
+ },
+ "ar_31": {
+  "lang": "ar",
+  "text": "افتح التنزيلات",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "open_path",
+    "target": "downloads"
+   }
+  ],
+  "captured_s": 3.06
+ },
+ "ar_32": {
+  "lang": "ar",
+  "text": "افتح المستندات",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "open_path",
+    "target": "documents"
+   }
+  ],
+  "captured_s": 3.32
+ },
+ "ar_33": {
+  "lang": "ar",
+  "text": "افتح يوتيوب",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "open_app",
+    "target": "youtube"
+   }
+  ],
+  "captured_s": 3.02
+ },
+ "ar_34": {
+  "lang": "ar",
+  "text": "ابحث عن مطاعم في عمان",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "search_web",
+    "text": "مطاعم في عمان"
+   }
+  ],
+  "captured_s": 4.48
+ },
+ "ar_35": {
+  "lang": "ar",
+  "text": "علّي الصوت شوي",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "volume",
+    "direction": "up"
+   }
+  ],
+  "captured_s": 3.38
+ },
+ "ar_36": {
+  "lang": "ar",
+  "text": "وطّي الصوت",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "volume",
+    "direction": "down"
+   }
+  ],
+  "captured_s": 3.02
+ },
+ "ar_37": {
+  "lang": "ar",
+  "text": "اسكت الصوت",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "volume",
+    "direction": "mute"
+   }
+  ],
+  "captured_s": 2.78
+ },
+ "ar_38": {
+  "lang": "ar",
+  "text": "شو في عالشاشة",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "describe_screen"
+   }
+  ],
+  "captured_s": 2.86
+ },
+ "ar_39": {
+  "lang": "ar",
+  "text": "قديش الساعة",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "tell_time"
+   }
+  ],
+  "captured_s": 3.04
+ },
+ "ar_40": {
+  "lang": "ar",
+  "text": "وقف",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "stop"
+   }
+  ],
+  "captured_s": 2.08
+ },
+ "ar_41": {
+  "lang": "ar",
+  "text": "قفل الشاشة",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "super+l"
+   }
+  ],
+  "captured_s": 2.64
+ },
+ "ar_42": {
+  "lang": "ar",
+  "text": "اعرض سطح المكتب",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "super+d"
+   }
+  ],
+  "captured_s": 3.2
+ },
+ "ar_43": {
+  "lang": "ar",
+  "text": "خذ سكرين شوت",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "Print"
+   }
+  ],
+  "captured_s": 3.14
+ },
+ "ar_44": {
+  "lang": "ar",
+  "text": "افتح الحاسبة وبعدين اكتب مرحبا",
+  "voice": "ar_JO-kareem-medium",
+  "expected": [
+   {
+    "kind": "open_app",
+    "target": "الحاسبة"
+   },
+   {
+    "kind": "type",
+    "text": "مرحبا"
+   }
+  ],
+  "captured_s": 5.16
+ },
+ "en_45": {
+  "lang": "en",
+  "text": "open the calculator",
+  "voice": "en_US-lessac-medium",
+  "expected": [
+   {
+    "kind": "open_app",
+    "target": "calculator"
+   }
+  ],
+  "captured_s": 2.82
+ },
+ "en_46": {
+  "lang": "en",
+  "text": "open firefox",
+  "voice": "en_US-ryan-high",
+  "expected": [
+   {
+    "kind": "open_app",
+    "target": "firefox"
+   }
+  ],
+  "captured_s": 2.86
+ },
+ "en_47": {
+  "lang": "en",
+  "text": "switch to the terminal",
+  "voice": "en_US-lessac-medium",
+  "expected": [
+   {
+    "kind": "switch_window",
+    "target": "terminal"
+   }
+  ],
+  "captured_s": 2.68
+ },
+ "en_48": {
+  "lang": "en",
+  "text": "close this window",
+  "voice": "en_US-ryan-high",
+  "expected": [
+   {
+    "kind": "close_window"
+   }
+  ],
+  "captured_s": 2.94
+ },
+ "en_49": {
+  "lang": "en",
+  "text": "minimize the window",
+  "voice": "en_US-lessac-medium",
+  "expected": [
+   {
+    "kind": "minimize_window"
+   }
+  ],
+  "captured_s": 2.96
+ },
+ "en_50": {
+  "lang": "en",
+  "text": "maximize the window",
+  "voice": "en_US-ryan-high",
+  "expected": [
+   {
+    "kind": "maximize_window"
+   }
+  ],
+  "captured_s": 2.92
+ },
+ "en_51": {
+  "lang": "en",
+  "text": "scroll down a little",
+  "voice": "en_US-lessac-medium",
+  "expected": [
+   {
+    "kind": "scroll",
+    "direction": "down"
+   }
+  ],
+  "captured_s": 2.86
+ },
+ "en_52": {
+  "lang": "en",
+  "text": "scroll up",
+  "voice": "en_US-ryan-high",
+  "expected": [
+   {
+    "kind": "scroll",
+    "direction": "up"
+   }
+  ],
+  "captured_s": 2.28
+ },
+ "en_53": {
+  "lang": "en",
+  "text": "go to the top of the page",
+  "voice": "en_US-lessac-medium",
+  "expected": [
+   {
+    "kind": "scroll",
+    "direction": "top"
+   }
+  ],
+  "captured_s": 3.22
+ },
+ "en_54": {
+  "lang": "en",
+  "text": "go to the bottom of the page",
+  "voice": "en_US-ryan-high",
+  "expected": [
+   {
+    "kind": "scroll",
+    "direction": "bottom"
+   }
+  ],
+  "captured_s": 3.12
+ },
+ "en_55": {
+  "lang": "en",
+  "text": "type hello world",
+  "voice": "en_US-lessac-medium",
+  "expected": [
+   {
+    "kind": "type",
+    "text": "hello world"
+   }
+  ],
+  "captured_s": 2.64
+ },
+ "en_56": {
+  "lang": "en",
+  "text": "press enter",
+  "voice": "en_US-ryan-high",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "Return"
+   }
+  ],
+  "captured_s": 2.5
+ },
+ "en_57": {
+  "lang": "en",
+  "text": "press control c",
+  "voice": "en_US-lessac-medium",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "ctrl+c"
+   }
+  ],
+  "captured_s": 2.9
+ },
+ "en_58": {
+  "lang": "en",
+  "text": "save",
+  "voice": "en_US-ryan-high",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "ctrl+s"
+   }
+  ],
+  "captured_s": 1.98
+ },
+ "en_59": {
+  "lang": "en",
+  "text": "copy",
+  "voice": "en_US-lessac-medium",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "ctrl+c"
+   }
+  ],
+  "captured_s": 2.14
+ },
+ "en_60": {
+  "lang": "en",
+  "text": "paste",
+  "voice": "en_US-ryan-high",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "ctrl+v"
+   }
+  ],
+  "captured_s": 2.16
+ },
+ "en_61": {
+  "lang": "en",
+  "text": "undo",
+  "voice": "en_US-lessac-medium",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "ctrl+z"
+   }
+  ],
+  "captured_s": 2.24
+ },
+ "en_62": {
+  "lang": "en",
+  "text": "new tab",
+  "voice": "en_US-ryan-high",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "ctrl+t"
+   }
+  ],
+  "captured_s": 2.36
+ },
+ "en_63": {
+  "lang": "en",
+  "text": "close the tab",
+  "voice": "en_US-lessac-medium",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "ctrl+w"
+   }
+  ],
+  "captured_s": 2.54
+ },
+ "en_64": {
+  "lang": "en",
+  "text": "refresh the page",
+  "voice": "en_US-ryan-high",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "F5"
+   }
+  ],
+  "captured_s": 2.86
+ },
+ "en_65": {
+  "lang": "en",
+  "text": "go back",
+  "voice": "en_US-lessac-medium",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "alt+Left"
+   }
+  ],
+  "captured_s": 2.26
+ },
+ "en_66": {
+  "lang": "en",
+  "text": "zoom in",
+  "voice": "en_US-ryan-high",
+  "expected": [
+   {
+    "kind": "key",
+    "keys": "ctrl+plus"
+   }
+  ],
+  "captured_s": 2.22
+ },
+ "en_67": {
+  "lang": "en",
+  "text": "click the OK button",
+  "voice": "en_US-lessac-medium",
+  "expected": [
+   {
+    "kind": "click",
+    "target": "OK"
+   }
+  ],
+  "captured_s": 3.0
+ },
+ "en_68": {
+  "lang": "en",
+  "text": "click the harmless test button",
+  "voice": "en_US-ryan-high",
+  "expected": [
+   {
+    "kind": "click",
+    "target": "harmless test"
+   }
+  ],
+  "captured_s": 3.3
+ },
+ "en_69": {
+  "lang": "en",
+  "text": "open my downloads folder",
+  "voice": "en_US-lessac-medium",
+  "expected": [
+   {
+    "kind": "open_path",
+    "target": "downloads"
+   }
+  ],
+  "captured_s": 3.24
+ },
+ "en_70": {
+  "lang": "en",
+  "text": "open youtube",
+  "voice": "en_US-ryan-high",
+  "expected": [
+   {
+    "kind": "open_app",
+    "target": "youtube"
+   }
+  ],
+  "captured_s": 2.56
+ },
+ "en_71": {
+  "lang": "en",
+  "text": "search for python tutorials",
+  "voice": "en_US-lessac-medium",
+  "expected": [
+   {
+    "kind": "search_web",
+    "text": "python tutorials"
+   }
+  ],
+  "captured_s": 3.36
+ },
+ "en_72": {
+  "lang": "en",
+  "text": "volume up",
+  "voice": "en_US-ryan-high",
+  "expected": [
+   {
+    "kind": "volume",
+    "direction": "up"
+   }
+  ],
+  "captured_s": 2.36
+ },
+ "en_73": {
+  "lang": "en",
+  "text": "mute",
+  "voice": "en_US-lessac-medium",
+  "expected": [
+   {
+    "kind": "volume",
+    "direction": "mute"
+   }
+  ],
+  "captured_s": 2.16
+ },
+ "en_74": {
+  "lang": "en",
+  "text": "what's on the screen",
+  "voice": "en_US-ryan-high",
+  "expected": [
+   {
+    "kind": "describe_screen"
+   }
+  ],
+  "captured_s": 2.84
+ },
+ "en_75": {
+  "lang": "en",
+  "text": "what time is it",
+  "voice": "en_US-lessac-medium",
+  "expected": [
+   {
+    "kind": "tell_time"
+   }
+  ],
+  "captured_s": 2.68
+ },
+ "en_76": {
+  "lang": "en",
+  "text": "stop",
+  "voice": "en_US-ryan-high",
+  "expected": [
+   {
+    "kind": "stop"
+   }
+  ],
+  "captured_s": 2.14
+ },
+ "en_77": {
+  "lang": "en",
+  "text": "open the text editor then type meeting at ten",
+  "voice": "en_US-lessac-medium",
+  "expected": [
+   {
+    "kind": "open_app",
+    "target": "text editor"
+   },
+   {
+    "kind": "type",
+    "text": "meeting at ten"
+   }
+  ],
+  "captured_s": 4.2
+ }
+}

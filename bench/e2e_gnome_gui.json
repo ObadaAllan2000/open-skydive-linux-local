@@ -1,0 +1,56 @@
+{
+ "display": ":98",
+ "passed": 8,
+ "total": 8,
+ "results": [
+  {
+   "test": "window starts; planner and speech load",
+   "ok": true,
+   "seconds": 4.1,
+   "footer": "planner qwen2.5:1.5b ready (0.1 s) · speech whisper:small on CUDA ready (1.0 s) · screen text reader ready · vision qwen3-vl:2b-instruct loads on demand · Stop:"
+  },
+  {
+   "test": "execute mode asks for consent first",
+   "ok": true
+  },
+  {
+   "test": "command runs from the window on the chosen target",
+   "ok": true,
+   "seconds_to_click": 0.31,
+   "seconds_to_done": 0.45,
+   "state": "Done · تم"
+  },
+  {
+   "test": "while running: state says Executing, plan shown, STOP enabled",
+   "ok": true,
+   "state": "Executing… · أنفّذ…",
+   "plan_shown": true,
+   "stop_enabled": true
+  },
+  {
+   "test": "Ctrl+Shift+Esc stops a running plan",
+   "ok": true,
+   "state_while_running": "Executing… · أنفّذ…",
+   "state_after": "Stopped · توقف",
+   "seconds_to_stop": 0.09
+  },
+  {
+   "test": "`skydive-local stop` stops a running plan",
+   "ok": true,
+   "output": "Stop sent.",
+   "state_before": "Executing… · أنفّذ…",
+   "state_after": "Stopped · توقف"
+  },
+  {
+   "test": "window closes cleanly (exit 0, no leftover process)",
+   "ok": true,
+   "returncode": 0
+  },
+  {
+   "test": "no Python errors in the window's output",
+   "ok": true,
+   "tracebacks": 0,
+   "tail": "\n(open-skydive-linux-local:440407): Gdk-CRITICAL **: 02:01:21.993: gdk_window_get_window_type: assertion 'GDK_IS_WINDOW (window)' failed\n"
+  }
+ ]
+}

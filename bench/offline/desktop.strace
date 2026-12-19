@@ -1,0 +1,141 @@
+432461 execve(".venv/bin/python", [".venv/bin/python", "tests/linux_local/e2e_desktop.py", "--real-apps", "--out", "~/open-skydive-linux-local/bench/offline/e2e_desktop.json"], 0x7fffb91e7700 /* 116 vars */) = 0
+432462 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/uname", ["uname", "-p"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432462 execve("~/.local/bin/uname", ["uname", "-p"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432462 execve("~/.rbenv/shims/uname", ["uname", "-p"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432462 execve("~/.rbenv/bin/uname", ["uname", "-p"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432462 execve("~/.rbenv/shims/uname", ["uname", "-p"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432462 execve("~/.rbenv/shims/uname", ["uname", "-p"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432462 execve("~/.rbenv/bin/uname", ["uname", "-p"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432462 execve("~/.rbenv/shims/uname", ["uname", "-p"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432462 execve("~/.rbenv/bin/uname", ["uname", "-p"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432462 execve("~/.local/bin/uname", ["uname", "-p"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432462 execve("~/.local/bin/uname", ["uname", "-p"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432462 execve("/usr/local/sbin/uname", ["uname", "-p"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432462 execve("/usr/local/bin/uname", ["uname", "-p"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432462 execve("/usr/sbin/uname", ["uname", "-p"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432462 execve("/usr/bin/uname", ["uname", "-p"], 0x7fff04ebbda8 /* 116 vars */) = 0
+432461 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=432462, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+432461 connect(5, {sa_family=AF_UNIX, sun_path="/tmp/.X11-unix/X98"}, 21) = 0
+432461 connect(9, {sa_family=AF_UNIX, sun_path="/tmp/dbus-7BusqDTFN9"}, 110) = 0
+432466 execve("~/open-skydive-linux-local/.venv/bin/python", ["~/open-skydive-linux-local/.venv/bin/python", "-m", "skydive_local.fixture_app", "/tmp/skydive-fx-m2y_94a6/state.json"], 0x24a22d40 /* 116 vars */) = 0
+432466 connect(3, {sa_family=AF_UNIX, sun_path="/run/user/1000/wayland-0"}, 27) = -1 ENOENT (No such file or directory)
+432466 connect(3, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X98"}, 21) = 0
+432466 connect(5, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X98"}, 21) = 0
+432466 connect(5, {sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi/bus_98"}, 30) = 0
+432466 connect(8, {sa_family=AF_UNIX, sun_path="/tmp/dbus-7BusqDTFN9"}, 110) = 0
+432471 connect(11, {sa_family=AF_UNIX, sun_path="/tmp/skydive-gnome-sandbox.sh7YJL/cache/ibus/dbus-4hyCm2hG"}, 110) = 0
+432461 connect(11, {sa_family=AF_INET, sin_port=htons(11434), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+432461 connect(11, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X98"}, 21) = 0
+432461 connect(11, {sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi/bus_98"}, 30) = 0
+432461 connect(12, {sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi2-CAMR03/socket"}, 38) = 0
+432461 connect(13, {sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi2-P5LR03/socket"}, 38) = 0
+432461 connect(14, {sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi2-4CQR03/socket"}, 38) = 0
+432461 connect(15, {sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi2-JWQR03/socket"}, 38) = 0
+432461 connect(16, {sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi2-RJ1R03/socket"}, 38) = 0
+432461 connect(17, {sa_family=AF_INET, sin_port=htons(11434), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+432530 connect(17, {sa_family=AF_INET, sin_port=htons(11434), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+432533 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432533 execve("~/.local/bin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432533 execve("~/.rbenv/shims/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432533 execve("~/.rbenv/bin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432533 execve("~/.rbenv/shims/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432533 execve("~/.rbenv/shims/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432533 execve("~/.rbenv/bin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432533 execve("~/.rbenv/shims/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432533 execve("~/.rbenv/bin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432533 execve("~/.local/bin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432533 execve("~/.local/bin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432533 execve("/usr/local/sbin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432533 execve("/usr/local/bin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432533 execve("/usr/sbin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x7fff04ebbda8 /* 116 vars */) = -1 ENOENT (No such file or directory)
+432533 execve("/usr/bin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x7fff04ebbda8 /* 116 vars */) = 0
+432464 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=432533, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+432535 execve("/usr/lib/x86_64-linux-gnu/glib-2.0/gio-launch-desktop", ["/usr/lib/x86_64-linux-gnu/glib-2.0/gio-launch-desktop", "/usr/bin/env", "SKYDIVE_FIXTURE_STATE=/tmp/skydive-fx-m2y_94a6/launched.json", "~/open-skydive-linux-local/.venv/bin/python", "-m", "skydive_local.fixture_app"], 0x24dd7090 /* 117 vars */ <unfinished ...>
+432461 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=432534, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+432535 <... execve resumed>)            = 0
+432535 execve("/usr/bin/env", ["/usr/bin/env", "SKYDIVE_FIXTURE_STATE=/tmp/skydive-fx-m2y_94a6/launched.json", "~/open-skydive-linux-local/.venv/bin/python", "-m", "skydive_local.fixture_app"], 0x5646990c92a0 /* 118 vars */) = 0
+432535 execve("~/open-skydive-linux-local/.venv/bin/python", ["~/open-skydive-linux-local/.venv/bin/python", "-m", "skydive_local.fixture_app"], 0x558f6edb7520 /* 119 vars */) = 0
+432535 connect(3, {sa_family=AF_UNIX, sun_path="/run/user/1000/wayland-0"}, 27) = -1 ENOENT (No such file or directory)
+432535 connect(3, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X98"}, 21) = 0
+432535 connect(5, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X98"}, 21) = 0
+432535 connect(5, {sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi/bus_98"}, 30) = 0
+432535 connect(8, {sa_family=AF_UNIX, sun_path="/tmp/dbus-7BusqDTFN9"}, 110) = 0
+432542 connect(11, {sa_family=AF_UNIX, sun_path="/tmp/skydive-gnome-sandbox.sh7YJL/cache/ibus/dbus-4hyCm2hG"}, 110) = 0
+432461 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi2-18XK03/socket"}, 38) = 0
+432550 execve("/usr/lib/x86_64-linux-gnu/glib-2.0/gio-launch-desktop", ["/usr/lib/x86_64-linux-gnu/glib-2.0/gio-launch-desktop", "/usr/bin/gnome-calculator"], 0x24dadec0 /* 117 vars */ <unfinished ...>
+432461 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=432549, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+432550 <... execve resumed>)            = 0
+432550 execve("/usr/bin/gnome-calculator", ["/usr/bin/gnome-calculator"], 0x5b6fa17b02a0 /* 118 vars */) = 0
+432550 connect(5, {sa_family=AF_UNIX, sun_path="/tmp/dbus-7BusqDTFN9"}, 110) = 0
+432550 connect(9, {sa_family=AF_UNIX, sun_path="/run/user/1000/wayland-0"}, 27) = -1 ENOENT (No such file or directory)
+432550 connect(9, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X98"}, 21) = 0
+432573 connect(11, {sa_family=AF_UNIX, sun_path="/tmp/skydive-gnome-sandbox.sh7YJL/cache/ibus/dbus-4hyCm2hG"}, 110) = 0
+432550 connect(16, {sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi/bus_98"}, 110) = 0
+432604 connect(17, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+432607 execve("~/open-skydive-linux-local/.venv/bin/python", ["~/open-skydive-linux-local/.venv/bin/python", "-m", "skydive_local.fixture_app", "/tmp/skydive-fx-99u_78y4/state.json"], 0x24dadec0 /* 117 vars */) = 0
+432607 connect(3, {sa_family=AF_UNIX, sun_path="/run/user/1000/wayland-0"}, 27) = -1 ENOENT (No such file or directory)
+432607 connect(3, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X98"}, 21) = 0
+432607 connect(6, {sa_family=AF_UNIX, sun_path="/tmp/dbus-7BusqDTFN9"}, 110) = 0
+432613 connect(9, {sa_family=AF_UNIX, sun_path="/tmp/skydive-gnome-sandbox.sh7YJL/cache/ibus/dbus-4hyCm2hG"}, 110) = 0
+432634 execve("/sbin/ldconfig", ["/sbin/ldconfig", "-p"], 0x7467080264b0 /* 2 vars */) = 0
+432634 execve("/sbin/ldconfig.real", ["/sbin/ldconfig.real", "-p"], 0x5a252e1455d0 /* 3 vars */) = 0
+432461 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=432634, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+432635 execve("/sbin/ldconfig", ["/sbin/ldconfig", "-p"], 0x746708026470 /* 2 vars */) = 0
+432635 execve("/sbin/ldconfig.real", ["/sbin/ldconfig.real", "-p"], 0x5a47b7a555d0 /* 3 vars */) = 0
+432461 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=432635, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+432636 execve("/sbin/ldconfig", ["/sbin/ldconfig", "-p"], 0x746708026490 /* 2 vars */) = 0
+432636 execve("/sbin/ldconfig.real", ["/sbin/ldconfig.real", "-p"], 0x5697867f25d0 /* 3 vars */) = 0
+432461 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=432636, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+432637 execve("/sbin/ldconfig", ["/sbin/ldconfig", "-p"], 0x746708026690 /* 2 vars */) = 0
+432637 execve("/sbin/ldconfig.real", ["/sbin/ldconfig.real", "-p"], 0x5cbdc34b25d0 /* 3 vars */) = 0
+432461 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=432637, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+432638 execve("/sbin/ldconfig", ["/sbin/ldconfig", "-p"], 0x7467080277f0 /* 2 vars */) = 0
+432638 execve("/sbin/ldconfig.real", ["/sbin/ldconfig.real", "-p"], 0x5a2b4eb265d0 /* 3 vars */) = 0
+432461 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=432638, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+432639 execve("/sbin/ldconfig", ["/sbin/ldconfig", "-p"], 0x746708027830 /* 2 vars */) = 0
+432639 execve("/sbin/ldconfig.real", ["/sbin/ldconfig.real", "-p"], 0x5d58063635d0 /* 3 vars */) = 0
+432461 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=432639, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+432640 execve("/sbin/ldconfig", ["/sbin/ldconfig", "-p"], 0x746708027870 /* 2 vars */) = 0
+432640 execve("/sbin/ldconfig.real", ["/sbin/ldconfig.real", "-p"], 0x58f4b9a605d0 /* 3 vars */) = 0
+432461 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=432640, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+432641 execve("/sbin/ldconfig", ["/sbin/ldconfig", "-p"], 0x7467080278b0 /* 2 vars */) = 0
+432641 execve("/sbin/ldconfig.real", ["/sbin/ldconfig.real", "-p"], 0x621a375055d0 /* 3 vars */) = 0
+432461 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=432641, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+432461 connect(17, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X98"}, 21) = 0
+432461 connect(17, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X98"}, 21) = 0
+432461 connect(17, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X98"}, 21) = 0
+432461 connect(17, {sa_family=AF_INET, sin_port=htons(11434), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+432461 connect(17, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X98"}, 21) = 0
+432461 connect(17, {sa_family=AF_INET, sin_port=htons(11434), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+432461 connect(17, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X98"}, 21) = 0
+432461 connect(17, {sa_family=AF_INET, sin_port=htons(11434), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+432607 --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=432461, si_uid=1000} ---
+432612 +++ killed by SIGTERM +++
+432610 +++ killed by SIGTERM +++
+432609 +++ killed by SIGTERM +++
+432608 +++ killed by SIGTERM +++
+432607 +++ killed by SIGTERM +++
+432461 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=432607, si_uid=1000, si_status=SIGTERM, si_utime=46 /* 0.46 s */, si_stime=6 /* 0.06 s */} ---
+432466 --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=432461, si_uid=1000} ---
+432468 +++ killed by SIGTERM +++
+432467 +++ killed by SIGTERM +++
+432469 +++ killed by SIGTERM +++
+432470 +++ killed by SIGTERM +++
+432466 +++ killed by SIGTERM +++
+432461 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=432466, si_uid=1000, si_status=SIGTERM, si_utime=211 /* 2.11 s */, si_stime=65 /* 0.65 s */} ---
+432743 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x24a205e0 /* 117 vars */) = -1 ENOENT (No such file or directory)
+432743 execve("~/.local/bin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x24a205e0 /* 117 vars */) = -1 ENOENT (No such file or directory)
+432743 execve("~/.rbenv/shims/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x24a205e0 /* 117 vars */) = -1 ENOENT (No such file or directory)
+432743 execve("~/.rbenv/bin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x24a205e0 /* 117 vars */) = -1 ENOENT (No such file or directory)
+432743 execve("~/.rbenv/shims/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x24a205e0 /* 117 vars */) = -1 ENOENT (No such file or directory)
+432743 execve("~/.rbenv/shims/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x24a205e0 /* 117 vars */) = -1 ENOENT (No such file or directory)
+432743 execve("~/.rbenv/bin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x24a205e0 /* 117 vars */) = -1 ENOENT (No such file or directory)
+432743 execve("~/.rbenv/shims/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x24a205e0 /* 117 vars */) = -1 ENOENT (No such file or directory)
+432743 execve("~/.rbenv/bin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x24a205e0 /* 117 vars */) = -1 ENOENT (No such file or directory)
+432743 execve("~/.local/bin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x24a205e0 /* 117 vars */) = -1 ENOENT (No such file or directory)
+432743 execve("~/.local/bin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x24a205e0 /* 117 vars */) = -1 ENOENT (No such file or directory)
+432743 execve("/usr/local/sbin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x24a205e0 /* 117 vars */) = -1 ENOENT (No such file or directory)
+432743 execve("/usr/local/bin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x24a205e0 /* 117 vars */) = -1 ENOENT (No such file or directory)
+432743 execve("/usr/sbin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x24a205e0 /* 117 vars */) = -1 ENOENT (No such file or directory)
+432743 execve("/usr/bin/update-desktop-database", ["update-desktop-database", "~/.local/share/applications"], 0x24a205e0 /* 117 vars */) = 0
+432461 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=432743, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---

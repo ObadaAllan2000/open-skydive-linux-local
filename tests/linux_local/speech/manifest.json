@@ -1,0 +1,142 @@
+{
+ "repo_en_open_type": {
+  "lang": "en",
+  "text": "Open the notes fixture and type hello.",
+  "kind": "real recording (upstream fixture)"
+ },
+ "repo_ar_open_type": {
+  "lang": "ar",
+  "text": "افتح الملاحظات وكتب مرحباً",
+  "kind": "real recording (upstream fixture)"
+ },
+ "repo_en_stop": {
+  "lang": "en",
+  "text": "Stop.",
+  "kind": "real recording (upstream fixture)"
+ },
+ "repo_ar_stop": {
+  "lang": "ar",
+  "text": "وقف.",
+  "kind": "real recording (upstream fixture)"
+ },
+ "jo_open_calc": {
+  "lang": "ar",
+  "text": "افتحلي الآلة الحاسبة لو سمحت",
+  "kind": "synthetic Jordanian (Piper ar_JO-kareem)"
+ },
+ "jo_scroll": {
+  "lang": "ar",
+  "text": "نزّل لتحت شوي",
+  "kind": "synthetic Jordanian (Piper ar_JO-kareem)"
+ },
+ "jo_type": {
+  "lang": "ar",
+  "text": "اكتب مرحبا كيفك اليوم",
+  "kind": "synthetic Jordanian (Piper ar_JO-kareem)"
+ },
+ "jo_switch": {
+  "lang": "ar",
+  "text": "روح على الفايرفوكس",
+  "kind": "synthetic Jordanian (Piper ar_JO-kareem)"
+ },
+ "jo_close": {
+  "lang": "ar",
+  "text": "سكّر الشباك",
+  "kind": "synthetic Jordanian (Piper ar_JO-kareem)"
+ },
+ "jo_multi": {
+  "lang": "ar",
+  "text": "بدي افتح محرر النصوص وبعدين اكتب السلام عليكم",
+  "kind": "synthetic Jordanian (Piper ar_JO-kareem)"
+ },
+ "jo_volume": {
+  "lang": "ar",
+  "text": "علّي الصوت شوي",
+  "kind": "synthetic Jordanian (Piper ar_JO-kareem)"
+ },
+ "jo_click": {
+  "lang": "ar",
+  "text": "اضغط على زر التجربة",
+  "kind": "synthetic Jordanian (Piper ar_JO-kareem)"
+ },
+ "jo_dictation": {
+  "lang": "ar",
+  "text": "الاجتماع بكرا الساعة عشرة الصبح بالمكتب",
+  "kind": "synthetic Jordanian (Piper ar_JO-kareem)"
+ },
+ "en_open_calc": {
+  "lang": "en",
+  "text": "Open the calculator please.",
+  "kind": "synthetic English (Piper)"
+ },
+ "en_scroll": {
+  "lang": "en",
+  "text": "Scroll down a little.",
+  "kind": "synthetic English (Piper)"
+ },
+ "en_type_enter": {
+  "lang": "en",
+  "text": "Type hello world, then press enter.",
+  "kind": "synthetic English (Piper)"
+ },
+ "en_click": {
+  "lang": "en",
+  "text": "Click the harmless test button.",
+  "kind": "synthetic English (Piper)"
+ },
+ "en_switch": {
+  "lang": "en",
+  "text": "Switch to the text editor.",
+  "kind": "synthetic English (Piper)"
+ },
+ "mix_open_firefox": {
+  "lang": "mixed",
+  "text": "افتح Firefox",
+  "kind": "synthetic code-switched (two Piper voices)"
+ },
+ "mix_type_meeting": {
+  "lang": "mixed",
+  "text": "اكتب meeting at five",
+  "kind": "synthetic code-switched (two Piper voices)"
+ },
+ "mix_switch_code": {
+  "lang": "mixed",
+  "text": "روح على Visual Studio Code",
+  "kind": "synthetic code-switched (two Piper voices)"
+ },
+ "mix_press_save": {
+  "lang": "mixed",
+  "text": "اضغط control S",
+  "kind": "synthetic code-switched (two Piper voices)"
+ },
+ "hf_wait_click": {
+  "lang": "en",
+  "text": "Wait eight seconds, then click the harmless test button.",
+  "kind": "synthetic (Piper en_US-lessac), hands-free test"
+ },
+ "hf_delete": {
+  "lang": "en",
+  "text": "Click the delete everything button.",
+  "kind": "synthetic (Piper en_US-lessac), hands-free test"
+ },
+ "hf_yes_ar": {
+  "lang": "ar",
+  "text": "نعم، نفّذ",
+  "kind": "synthetic (Piper ar_JO-kareem), hands-free test"
+ },
+ "hf_chatter_en": {
+  "lang": "en",
+  "text": "I think the weather will be really nice this weekend.",
+  "kind": "synthetic (Piper en_US-lessac), hands-free test"
+ },
+ "hf_chatter_ar": {
+  "lang": "ar",
+  "text": "والله الجو حلو كثير اليوم",
+  "kind": "synthetic (Piper ar_JO-kareem), hands-free test"
+ },
+ "hf_no_ar": {
+  "lang": "ar",
+  "text": "لا شكراً",
+  "kind": "synthetic (Piper ar_JO-kareem), hands-free test"
+ }
+}

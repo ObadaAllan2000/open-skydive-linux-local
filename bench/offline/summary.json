@@ -1,0 +1,85 @@
+{
+ "ollama": {
+  "connections_by_program": {
+   "llama-server": [
+    "unix"
+   ],
+   "ollama": [
+    "unix"
+   ],
+   "431904": [
+    "AF_INET 127.0.0.1:39675",
+    "AF_INET 127.0.0.1:40569"
+   ],
+   "431908": [
+    "AF_INET 127.0.0.1:39675"
+   ],
+   "431903": [
+    "AF_INET 127.0.0.1:39675",
+    "AF_INET 127.0.0.1:40569"
+   ],
+   "431910": [
+    "AF_INET 127.0.0.1:39675"
+   ],
+   "431907": [
+    "AF_INET 127.0.0.1:40569"
+   ],
+   "432505": [
+    "AF_INET 127.0.0.1:40569"
+   ]
+  },
+  "non_local_attempts": {}
+ },
+ "desktop": {
+  "connections_by_program": {
+   "python": [
+    "AF_INET 127.0.0.1:11434",
+    "unix"
+   ],
+   "432471": [
+    "unix"
+   ],
+   "432530": [
+    "AF_INET 127.0.0.1:11434"
+   ],
+   "432542": [
+    "unix"
+   ],
+   "gnome-calculator": [
+    "unix"
+   ],
+   "432573": [
+    "unix"
+   ],
+   "432604": [
+    "unix"
+   ],
+   "432613": [
+    "unix"
+   ]
+  },
+  "non_local_attempts": {},
+  "e2e": "29/29"
+ },
+ "voice": {
+  "connections_by_program": {
+   "pw-loopback": [
+    "unix"
+   ],
+   "python": [
+    "unix"
+   ],
+   "pw-record": [
+    "unix"
+   ],
+   "pw-play": [
+    "unix"
+   ],
+   "433758": [
+    "unix"
+   ]
+  },
+  "non_local_attempts": {},
+  "e2e": "10/10"
+ }
+}

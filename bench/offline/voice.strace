@@ -1,0 +1,461 @@
+433240 execve(".venv/bin/python", [".venv/bin/python", "tests/linux_local/e2e_voice.py", "--out", "~/open-skydive-linux-local/bench/offline/e2e_voice.json"], 0x7ffe91022738 /* 116 vars */) = 0
+433241 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-loopback", ["pw-loopback", "-m", "[MONO]", "--capture-props=media.class=Audio/Sink node.name=skydive-test-vsink audio.position=[MONO]", "--playback-props=media.class=Audio/Source node.name=skydive-test-vmic audio.position=[MONO]"], 0x7fffbd8130d0 /* 116 vars */) = -1 ENOENT (No such file or directory)
+433241 execve("~/.local/bin/pw-loopback", ["pw-loopback", "-m", "[MONO]", "--capture-props=media.class=Audio/Sink node.name=skydive-test-vsink audio.position=[MONO]", "--playback-props=media.class=Audio/Source node.name=skydive-test-vmic audio.position=[MONO]"], 0x7fffbd8130d0 /* 116 vars */) = -1 ENOENT (No such file or directory)
+433241 execve("~/.rbenv/shims/pw-loopback", ["pw-loopback", "-m", "[MONO]", "--capture-props=media.class=Audio/Sink node.name=skydive-test-vsink audio.position=[MONO]", "--playback-props=media.class=Audio/Source node.name=skydive-test-vmic audio.position=[MONO]"], 0x7fffbd8130d0 /* 116 vars */) = -1 ENOENT (No such file or directory)
+433241 execve("~/.rbenv/bin/pw-loopback", ["pw-loopback", "-m", "[MONO]", "--capture-props=media.class=Audio/Sink node.name=skydive-test-vsink audio.position=[MONO]", "--playback-props=media.class=Audio/Source node.name=skydive-test-vmic audio.position=[MONO]"], 0x7fffbd8130d0 /* 116 vars */) = -1 ENOENT (No such file or directory)
+433241 execve("~/.rbenv/shims/pw-loopback", ["pw-loopback", "-m", "[MONO]", "--capture-props=media.class=Audio/Sink node.name=skydive-test-vsink audio.position=[MONO]", "--playback-props=media.class=Audio/Source node.name=skydive-test-vmic audio.position=[MONO]"], 0x7fffbd8130d0 /* 116 vars */) = -1 ENOENT (No such file or directory)
+433241 execve("~/.rbenv/shims/pw-loopback", ["pw-loopback", "-m", "[MONO]", "--capture-props=media.class=Audio/Sink node.name=skydive-test-vsink audio.position=[MONO]", "--playback-props=media.class=Audio/Source node.name=skydive-test-vmic audio.position=[MONO]"], 0x7fffbd8130d0 /* 116 vars */) = -1 ENOENT (No such file or directory)
+433241 execve("~/.rbenv/bin/pw-loopback", ["pw-loopback", "-m", "[MONO]", "--capture-props=media.class=Audio/Sink node.name=skydive-test-vsink audio.position=[MONO]", "--playback-props=media.class=Audio/Source node.name=skydive-test-vmic audio.position=[MONO]"], 0x7fffbd8130d0 /* 116 vars */) = -1 ENOENT (No such file or directory)
+433241 execve("~/.rbenv/shims/pw-loopback", ["pw-loopback", "-m", "[MONO]", "--capture-props=media.class=Audio/Sink node.name=skydive-test-vsink audio.position=[MONO]", "--playback-props=media.class=Audio/Source node.name=skydive-test-vmic audio.position=[MONO]"], 0x7fffbd8130d0 /* 116 vars */) = -1 ENOENT (No such file or directory)
+433241 execve("~/.rbenv/bin/pw-loopback", ["pw-loopback", "-m", "[MONO]", "--capture-props=media.class=Audio/Sink node.name=skydive-test-vsink audio.position=[MONO]", "--playback-props=media.class=Audio/Source node.name=skydive-test-vmic audio.position=[MONO]"], 0x7fffbd8130d0 /* 116 vars */) = -1 ENOENT (No such file or directory)
+433241 execve("~/.local/bin/pw-loopback", ["pw-loopback", "-m", "[MONO]", "--capture-props=media.class=Audio/Sink node.name=skydive-test-vsink audio.position=[MONO]", "--playback-props=media.class=Audio/Source node.name=skydive-test-vmic audio.position=[MONO]"], 0x7fffbd8130d0 /* 116 vars */) = -1 ENOENT (No such file or directory)
+433241 execve("~/.local/bin/pw-loopback", ["pw-loopback", "-m", "[MONO]", "--capture-props=media.class=Audio/Sink node.name=skydive-test-vsink audio.position=[MONO]", "--playback-props=media.class=Audio/Source node.name=skydive-test-vmic audio.position=[MONO]"], 0x7fffbd8130d0 /* 116 vars */) = -1 ENOENT (No such file or directory)
+433241 execve("/usr/local/sbin/pw-loopback", ["pw-loopback", "-m", "[MONO]", "--capture-props=media.class=Audio/Sink node.name=skydive-test-vsink audio.position=[MONO]", "--playback-props=media.class=Audio/Source node.name=skydive-test-vmic audio.position=[MONO]"], 0x7fffbd8130d0 /* 116 vars */) = -1 ENOENT (No such file or directory)
+433241 execve("/usr/local/bin/pw-loopback", ["pw-loopback", "-m", "[MONO]", "--capture-props=media.class=Audio/Sink node.name=skydive-test-vsink audio.position=[MONO]", "--playback-props=media.class=Audio/Source node.name=skydive-test-vmic audio.position=[MONO]"], 0x7fffbd8130d0 /* 116 vars */) = -1 ENOENT (No such file or directory)
+433241 execve("/usr/sbin/pw-loopback", ["pw-loopback", "-m", "[MONO]", "--capture-props=media.class=Audio/Sink node.name=skydive-test-vsink audio.position=[MONO]", "--playback-props=media.class=Audio/Source node.name=skydive-test-vmic audio.position=[MONO]"], 0x7fffbd8130d0 /* 116 vars */) = -1 ENOENT (No such file or directory)
+433241 execve("/usr/bin/pw-loopback", ["pw-loopback", "-m", "[MONO]", "--capture-props=media.class=Audio/Sink node.name=skydive-test-vsink audio.position=[MONO]", "--playback-props=media.class=Audio/Source node.name=skydive-test-vmic audio.position=[MONO]"], 0x7fffbd8130d0 /* 116 vars */) = 0
+433241 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433241 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433241 connect(12, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433240 connect(10, {sa_family=AF_UNIX, sun_path="/tmp/nvidia-mps/control"}, 26) = -1 ENOENT (No such file or directory)
+433259 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433259 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433259 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433259 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433259 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433259 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433259 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433259 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433259 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433259 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433259 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433259 execve("/usr/local/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433259 execve("/usr/local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433259 execve("/usr/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433259 execve("/usr/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = 0
+433259 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433259 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433259 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433259 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433290 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_en_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433290 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_en_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433290 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_en_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433290 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_en_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433290 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_en_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433290 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_en_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433290 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_en_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433290 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_en_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433290 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_en_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433290 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_en_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433290 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_en_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433290 execve("/usr/local/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_en_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433290 execve("/usr/local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_en_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433290 execve("/usr/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_en_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433290 execve("/usr/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_en_open_type.wav"], 0x20dcca80 /* 117 vars */) = 0
+433290 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433290 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433290 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433290 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433290, si_uid=1000, si_status=0, si_utime=0, si_stime=1 /* 0.01 s */} ---
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433259, si_uid=1000, si_status=1, si_utime=1 /* 0.01 s */, si_stime=2 /* 0.02 s */} ---
+433326 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433326 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433326 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433326 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433326 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433326 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433326 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433326 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433326 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433326 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433326 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433326 execve("/usr/local/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433326 execve("/usr/local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433326 execve("/usr/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433326 execve("/usr/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = 0
+433326 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433326 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433326 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433326 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433354 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_ar_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433354 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_ar_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433354 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_ar_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433354 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_ar_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433354 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_ar_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433354 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_ar_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433354 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_ar_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433354 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_ar_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433354 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_ar_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433354 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_ar_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433354 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_ar_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433354 execve("/usr/local/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_ar_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433354 execve("/usr/local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_ar_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433354 execve("/usr/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_ar_open_type.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433354 execve("/usr/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/repo_ar_open_type.wav"], 0x20dcca80 /* 117 vars */) = 0
+433354 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433354 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433354 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433354 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433354, si_uid=1000, si_status=0, si_utime=0, si_stime=2 /* 0.02 s */} ---
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433326, si_uid=1000, si_status=1, si_utime=0, si_stime=1 /* 0.01 s */} ---
+433389 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433389 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433389 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433389 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433389 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433389 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433389 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433389 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433389 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433389 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433389 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433389 execve("/usr/local/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433389 execve("/usr/local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433389 execve("/usr/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433389 execve("/usr/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = 0
+433389 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433389 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433389 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433389 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433417 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433417 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433417 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433417 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433417 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433417 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433417 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433417 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433417 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433417 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433417 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433417 execve("/usr/local/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433417 execve("/usr/local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433417 execve("/usr/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433417 execve("/usr/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = 0
+433417 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433417 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433417 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433417 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433417, si_uid=1000, si_status=0, si_utime=0, si_stime=2 /* 0.02 s */} ---
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433389, si_uid=1000, si_status=1, si_utime=0, si_stime=2 /* 0.02 s */} ---
+433447 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433447 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433447 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433447 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433447 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433447 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433447 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433447 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433447 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433447 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433447 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433447 execve("/usr/local/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433447 execve("/usr/local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433447 execve("/usr/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433447 execve("/usr/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = 0
+433447 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433447 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433447 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433447 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433477 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433477 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433477 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433477 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433477 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433477 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433477 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433477 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433477 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433477 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433477 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433477 execve("/usr/local/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433477 execve("/usr/local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433477 execve("/usr/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433477 execve("/usr/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = 0
+433477 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433477 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433477 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433477 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433477, si_uid=1000, si_status=0, si_utime=0, si_stime=2 /* 0.02 s */} ---
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433447, si_uid=1000, si_status=1, si_utime=0, si_stime=1 /* 0.01 s */} ---
+433509 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433509 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433509 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433509 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433509 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433509 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433509 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433509 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433509 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433509 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433509 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433509 execve("/usr/local/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433509 execve("/usr/local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433509 execve("/usr/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433509 execve("/usr/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = 0
+433509 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433509 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433509 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433509 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433537 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_scroll.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433537 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_scroll.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433537 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_scroll.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433537 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_scroll.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433537 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_scroll.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433537 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_scroll.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433537 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_scroll.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433537 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_scroll.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433537 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_scroll.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433537 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_scroll.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433537 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_scroll.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433537 execve("/usr/local/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_scroll.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433537 execve("/usr/local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_scroll.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433537 execve("/usr/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_scroll.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433537 execve("/usr/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_scroll.wav"], 0x20dcca80 /* 117 vars */) = 0
+433537 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433537 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433537 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433537 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433537, si_uid=1000, si_status=0, si_utime=0, si_stime=1 /* 0.01 s */} ---
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433509, si_uid=1000, si_status=1, si_utime=1 /* 0.01 s */, si_stime=1 /* 0.01 s */} ---
+433567 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433567 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433567 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433567 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433567 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433567 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433567 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433567 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433567 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433567 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433567 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433567 execve("/usr/local/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433567 execve("/usr/local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433567 execve("/usr/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433567 execve("/usr/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = 0
+433567 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433567 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433567 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433567 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433595 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_type_enter.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433595 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_type_enter.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433595 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_type_enter.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433595 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_type_enter.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433595 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_type_enter.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433595 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_type_enter.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433595 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_type_enter.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433595 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_type_enter.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433595 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_type_enter.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433595 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_type_enter.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433595 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_type_enter.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433595 execve("/usr/local/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_type_enter.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433595 execve("/usr/local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_type_enter.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433595 execve("/usr/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_type_enter.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433595 execve("/usr/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_type_enter.wav"], 0x20dcca80 /* 117 vars */) = 0
+433595 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433595 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433595 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433595 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433595, si_uid=1000, si_status=0, si_utime=0, si_stime=1 /* 0.01 s */} ---
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433567, si_uid=1000, si_status=1, si_utime=1 /* 0.01 s */, si_stime=1 /* 0.01 s */} ---
+433626 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433626 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433626 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433626 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433626 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433626 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433626 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433626 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433626 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433626 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433626 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433626 execve("/usr/local/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433626 execve("/usr/local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433626 execve("/usr/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433626 execve("/usr/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = 0
+433626 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433626 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433626 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433626 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433655 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_volume.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433655 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_volume.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433655 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_volume.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433655 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_volume.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433655 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_volume.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433655 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_volume.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433655 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_volume.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433655 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_volume.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433655 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_volume.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433655 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_volume.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433655 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_volume.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433655 execve("/usr/local/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_volume.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433655 execve("/usr/local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_volume.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433655 execve("/usr/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_volume.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433655 execve("/usr/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_volume.wav"], 0x20dcca80 /* 117 vars */) = 0
+433655 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433655 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433655 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433655 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433655, si_uid=1000, si_status=0, si_utime=0, si_stime=1 /* 0.01 s */} ---
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433626, si_uid=1000, si_status=1, si_utime=1 /* 0.01 s */, si_stime=1 /* 0.01 s */} ---
+433687 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433687 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433687 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433687 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433687 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433687 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433687 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433687 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433687 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433687 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433687 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433687 execve("/usr/local/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433687 execve("/usr/local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433687 execve("/usr/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433687 execve("/usr/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = 0
+433687 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433687 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433687 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433687 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433715 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_dictation.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433715 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_dictation.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433715 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_dictation.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433715 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_dictation.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433715 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_dictation.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433715 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_dictation.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433715 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_dictation.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433715 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_dictation.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433715 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_dictation.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433715 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_dictation.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433715 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_dictation.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433715 execve("/usr/local/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_dictation.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433715 execve("/usr/local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_dictation.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433715 execve("/usr/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_dictation.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433715 execve("/usr/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_dictation.wav"], 0x20dcca80 /* 117 vars */) = 0
+433715 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433715 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433715 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433715 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433715, si_uid=1000, si_status=0, si_utime=1 /* 0.01 s */, si_stime=1 /* 0.01 s */} ---
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433687, si_uid=1000, si_status=1, si_utime=1 /* 0.01 s */, si_stime=2 /* 0.02 s */} ---
+433753 execve("~/open-skydive-linux-local/.venv/bin/python", ["~/open-skydive-linux-local/.venv/bin/python", "-m", "skydive_local.fixture_app", "/tmp/skydive-fx-92vg2zm4/state.json"], 0x2176adf0 /* 117 vars */) = 0
+433753 connect(3, {sa_family=AF_UNIX, sun_path="/run/user/1000/wayland-0"}, 27) = -1 ENOENT (No such file or directory)
+433753 connect(3, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X98"}, 21) = 0
+433753 connect(5, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X98"}, 21) = 0
+433753 connect(5, {sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi/bus_98"}, 30) = 0
+433753 connect(8, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 110) = 0
+433758 connect(11, {sa_family=AF_UNIX, sun_path="/tmp/skydive-gnome-sandbox.J2jm47/cache/ibus/dbus-UnjB7apy"}, 110) = 0
+433766 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/uname", ["uname", "-p"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433766 execve("~/.local/bin/uname", ["uname", "-p"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433766 execve("~/.rbenv/shims/uname", ["uname", "-p"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433766 execve("~/.rbenv/bin/uname", ["uname", "-p"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433766 execve("~/.rbenv/shims/uname", ["uname", "-p"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433766 execve("~/.rbenv/shims/uname", ["uname", "-p"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433766 execve("~/.rbenv/bin/uname", ["uname", "-p"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433766 execve("~/.rbenv/shims/uname", ["uname", "-p"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433766 execve("~/.rbenv/bin/uname", ["uname", "-p"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433766 execve("~/.local/bin/uname", ["uname", "-p"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433766 execve("~/.local/bin/uname", ["uname", "-p"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433766 execve("/usr/local/sbin/uname", ["uname", "-p"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433766 execve("/usr/local/bin/uname", ["uname", "-p"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433766 execve("/usr/sbin/uname", ["uname", "-p"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433766 execve("/usr/bin/uname", ["uname", "-p"], 0x20dcca80 /* 117 vars */) = 0
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433766, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+433240 connect(34, {sa_family=AF_UNIX, sun_path="/tmp/.X11-unix/X98"}, 21) = 0
+433240 connect(38, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 110) = 0
+433770 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433770 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433770 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433770 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433770 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433770 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433770 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433770 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433770 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433770 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433770 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433770 execve("/usr/local/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433770 execve("/usr/local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433770 execve("/usr/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433770 execve("/usr/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = 0
+433770 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433770 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433770 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433770 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433799 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433799 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433799 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433799 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433799 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433799 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433799 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433799 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433799 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433799 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433799 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433799 execve("/usr/local/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433799 execve("/usr/local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433799 execve("/usr/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433799 execve("/usr/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/jo_click.wav"], 0x20dcca80 /* 117 vars */) = 0
+433799 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433799 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433799 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433799 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433799, si_uid=1000, si_status=0, si_utime=0, si_stime=1 /* 0.01 s */} ---
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433770, si_uid=1000, si_status=1, si_utime=0, si_stime=1 /* 0.01 s */} ---
+433240 connect(40, {sa_family=AF_UNIX, sun_path=@"/tmp/.X11-unix/X98"}, 21) = 0
+433240 connect(40, {sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi/bus_98"}, 30) = 0
+433240 connect(41, {sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi2-2KXG03/socket"}, 38) = 0
+433240 connect(42, {sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi2-6GXG03/socket"}, 38) = 0
+433240 connect(43, {sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi2-J7XG03/socket"}, 38) = 0
+433240 connect(44, {sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi2-X0VG03/socket"}, 38) = 0
+433831 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433831 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433831 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433831 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433831 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433831 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433831 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433831 execve("~/.rbenv/shims/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433831 execve("~/.rbenv/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433831 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433831 execve("~/.local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433831 execve("/usr/local/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433831 execve("/usr/local/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433831 execve("/usr/sbin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433831 execve("/usr/bin/pw-record", ["pw-record", "--rate", "16000", "--channels", "1", "--format", "s16", "--target", "skydive-test-vmic", "-"], 0x20dcca80 /* 117 vars */) = 0
+433831 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433831 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433831 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433831 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433861 execve("~/.claude/rm-guard/8e0adc412781e324ea540d888626cd82/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433861 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433861 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433861 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433861 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433861 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433861 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433861 execve("~/.rbenv/shims/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433861 execve("~/.rbenv/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433861 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433861 execve("~/.local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433861 execve("/usr/local/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433861 execve("/usr/local/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433861 execve("/usr/sbin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = -1 ENOENT (No such file or directory)
+433861 execve("/usr/bin/pw-play", ["pw-play", "--target", "skydive-test-vsink", "~/open-skydive-linux-local/tests/linux_local/speech/en_click.wav"], 0x20dcca80 /* 117 vars */) = 0
+433861 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433861 connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+433861 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/dbus-XU1wCfhX3P"}, 22) = 0
+433861 connect(17, {sa_family=AF_UNIX, sun_path="/run/user/1000/pipewire-0"}, 28) = 0
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433861, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433831, si_uid=1000, si_status=1, si_utime=1 /* 0.01 s */, si_stime=2 /* 0.02 s */} ---
+433240 connect(45, {sa_family=AF_UNIX, sun_path="/run/user/1000/at-spi2-ZHRE03/socket"}, 38) = 0
+433753 --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=433240, si_uid=1000} ---
+433757 +++ killed by SIGTERM +++
+433756 +++ killed by SIGTERM +++
+433755 +++ killed by SIGTERM +++
+433762 +++ killed by SIGTERM +++
+433754 +++ killed by SIGTERM +++
+433753 +++ killed by SIGTERM +++
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=433753, si_uid=1000, si_status=SIGTERM, si_utime=31 /* 0.31 s */, si_stime=11 /* 0.11 s */} ---
+433240 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=433241, si_uid=1000, si_status=0, si_utime=4 /* 0.04 s */, si_stime=10 /* 0.10 s */} ---

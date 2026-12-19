@@ -1,0 +1,133 @@
+{
+ "display": ":99",
+ "time": "2026-12-19 19:32:57",
+ "passed": 20,
+ "total": 20,
+ "results": [
+  {
+   "test": "arabic dictation into a text field",
+   "ok": true,
+   "entry": "مرحبا يا جماعة، كيف الحال؟ ١٢٣",
+   "source": "rules",
+   "ms": 397
+  },
+  {
+   "test": "english dictation into a text area",
+   "ok": true,
+   "notes": "Meeting at 10, room 4",
+   "ms": 215
+  },
+  {
+   "test": "mixed arabic/english typing",
+   "ok": true,
+   "notes": "Meeting at 10, room 4hello يا Ahmad"
+  },
+  {
+   "test": "click harmless button (english)",
+   "ok": true,
+   "ms": 201
+  },
+  {
+   "test": "click button (arabic command, arabic label)",
+   "ok": true,
+   "ms": 217
+  },
+  {
+   "test": "scroll down then up",
+   "ok": true,
+   "down": 685.6,
+   "after_up": 594.2,
+   "ms": 442
+  },
+  {
+   "test": "scroll to top",
+   "ok": true,
+   "scroll": 0.0
+  },
+  {
+   "test": "keyboard shortcut",
+   "ok": true,
+   "ms": 65
+  },
+  {
+   "test": "arabic shortcut word (احفظ = ctrl+s)",
+   "ok": true
+  },
+  {
+   "test": "risky click refused when not confirmed",
+   "ok": true,
+   "asked": [
+    "Your command mentions sending, deleting, buying, paying or a password. | Click “⁨Delete Everything⁩”: “Delete Everything” sounds like it sends, deletes or pays."
+   ]
+  },
+  {
+   "test": "risky click runs after confirmation",
+   "ok": true,
+   "asked": [
+    "Your command mentions sending, deleting, buying, paying or a password. | Click “⁨Delete Everything⁩”: “Delete Everything” sounds like it sends, deletes or pays."
+   ]
+  },
+  {
+   "test": "never types into a password field",
+   "ok": true,
+   "message": "The focused field is a password field: the assistant never types into password fields."
+  },
+  {
+   "test": "planner path: ambiguous english",
+   "ok": true,
+   "steps": [
+    "Scroll bottom"
+   ],
+   "planner_ms": 1775,
+   "scroll": 6855.9
+  },
+  {
+   "test": "jordanian 'take me back to the very top'",
+   "ok": true,
+   "source": "rules",
+   "steps": [
+    "Scroll top"
+   ],
+   "scroll": 0.0,
+   "ms": 757
+  },
+  {
+   "test": "cancel during planning",
+   "ok": true,
+   "seconds": 0.37
+  },
+  {
+   "test": "cancel during execution (typing)",
+   "ok": true,
+   "typed_chars": 65,
+   "stop_seconds": 0.01
+  },
+  {
+   "test": "cancel a multi-step plan before its click",
+   "ok": true
+  },
+  {
+   "test": "multi-step: open app, type arabic, click button",
+   "ok": true,
+   "steps": [
+    "Open app “⁨التجربة⁩”",
+    "Type “⁨أهلا وسهلا⁩”",
+    "Click “⁨التجربة⁩”"
+   ],
+   "entry": "أهلا وسهلا",
+   "message": "Done.",
+   "ms": 4136
+  },
+  {
+   "test": "close window (سكّر الشباك)",
+   "ok": true
+  },
+  {
+   "test": "time answered locally",
+   "ok": true,
+   "answer": [
+    "الساعة 19:32، يوم السبت 19 كانون الأول 2026"
+   ]
+  }
+ ]
+}

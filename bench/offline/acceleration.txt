@@ -1,0 +1,2 @@
+time=2026-12-20T01:46:06.948+03:00 level=INFO source=types.go:32 msg="inference compute" id=0 filter_id=0 library=CUDA compute=6.1 name=CUDA0 description="NVIDIA GeForce MX230" libdirs=ollama,cuda_v12 driver=13.0 pci_id=0000:01:00.0 type=discrete total="1.9 GiB" available="993.0 MiB"
+time=2026-12-20T01:46:36.641+03:00 level=INFO source=sched.go:683 msg="gpu memory" id=0 library=CUDA available="536.0 MiB" free="993.0 MiB" minimum="457.0 MiB" overhead="0 B"

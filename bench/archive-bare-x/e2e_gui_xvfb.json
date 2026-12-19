@@ -1,0 +1,46 @@
+{
+ "display": ":99",
+ "passed": 7,
+ "total": 7,
+ "results": [
+  {
+   "test": "window starts; planner and speech load",
+   "ok": true,
+   "seconds": 2.6,
+   "footer": "planner qwen2.5:1.5b ready (0.1 s) · speech whisper:small ready (1.9 s) · vision qwen3-vl:2b-instruct loads on demand · Stop: Ctrl+Shift+Esc · Talk: Ctrl+Alt+Sp"
+  },
+  {
+   "test": "execute mode asks for consent first",
+   "ok": true
+  },
+  {
+   "test": "command runs from the window on the chosen target",
+   "ok": true,
+   "state": "Executing… · أنفّذ…"
+  },
+  {
+   "test": "Ctrl+Shift+Esc stops a running plan",
+   "ok": true,
+   "state_while_running": "Done · تم",
+   "state_after": "Stopped · توقف",
+   "seconds_to_stop": 0.07
+  },
+  {
+   "test": "`skydive-local stop` stops a running plan",
+   "ok": true,
+   "output": "Stop sent.",
+   "state_after": "Stopped · توقف"
+  },
+  {
+   "test": "window closes cleanly (exit 0, no leftover process)",
+   "ok": true,
+   "returncode": 0
+  },
+  {
+   "test": "no Python errors in the window's output",
+   "ok": true,
+   "tracebacks": 0,
+   "tail": "\n(skydive-local:232291): Gdk-CRITICAL **: 19:41:17.738: gdk_window_get_window_type: assertion 'GDK_IS_WINDOW (window)' failed\n"
+  }
+ ]
+}

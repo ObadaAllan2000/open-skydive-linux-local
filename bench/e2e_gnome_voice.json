@@ -1,0 +1,112 @@
+{
+ "model": "fw:small",
+ "device": "cuda",
+ "passed": 10,
+ "total": 10,
+ "results": [
+  {
+   "test": "mic path: repo_en_open_type",
+   "ok": true,
+   "heard": true,
+   "text": "Open the notes fixture and type hello.",
+   "expected": "Open the notes fixture and type hello.",
+   "same_command": true,
+   "stop_after_speech_s": 0.92,
+   "speech_end_to_text_s": 1.39,
+   "recorded_s": 3.7
+  },
+  {
+   "test": "mic path: repo_ar_open_type",
+   "ok": true,
+   "heard": true,
+   "text": "افتح الملاحظات وكتب مرحباً",
+   "expected": "افتح الملاحظات وكتب مرحباً",
+   "same_command": true,
+   "stop_after_speech_s": 0.87,
+   "speech_end_to_text_s": 1.48,
+   "recorded_s": 4.8
+  },
+  {
+   "test": "mic path: en_click",
+   "ok": true,
+   "heard": true,
+   "text": "Click the harmless test button.",
+   "expected": "Click the harmless test button.",
+   "same_command": true,
+   "stop_after_speech_s": 0.7,
+   "speech_end_to_text_s": 1.1,
+   "recorded_s": 3.2
+  },
+  {
+   "test": "mic path: jo_click",
+   "ok": true,
+   "heard": true,
+   "text": "يضوط على زر التجربة",
+   "expected": "اضغط على زر التجربة",
+   "same_command": true,
+   "stop_after_speech_s": 0.75,
+   "speech_end_to_text_s": 1.19,
+   "recorded_s": 3.7
+  },
+  {
+   "test": "mic path: jo_scroll",
+   "ok": true,
+   "heard": true,
+   "text": "نزل لتحت شوي",
+   "expected": "نزّل لتحت شوي",
+   "same_command": true,
+   "stop_after_speech_s": 0.67,
+   "speech_end_to_text_s": 1.19,
+   "recorded_s": 3.2
+  },
+  {
+   "test": "mic path: en_type_enter",
+   "ok": true,
+   "heard": true,
+   "text": "Type hello world, then press enter.",
+   "expected": "Type hello world, then press enter.",
+   "same_command": true,
+   "stop_after_speech_s": 0.79,
+   "speech_end_to_text_s": 1.21,
+   "recorded_s": 3.5
+  },
+  {
+   "test": "mic path: jo_volume",
+   "ok": true,
+   "heard": true,
+   "text": "علي الصوت شوي",
+   "expected": "علّي الصوت شوي",
+   "same_command": true,
+   "stop_after_speech_s": 0.62,
+   "speech_end_to_text_s": 1.09,
+   "recorded_s": 3.4
+  },
+  {
+   "test": "mic path: jo_dictation",
+   "ok": true,
+   "heard": true,
+   "text": "الإجتماع بكرن الساعة عشرة الصبح بالمكتب",
+   "expected": "الاجتماع بكرا الساعة عشرة الصبح بالمكتب",
+   "same_command": false,
+   "stop_after_speech_s": 0.75,
+   "speech_end_to_text_s": 1.37,
+   "recorded_s": 5.8
+  },
+  {
+   "test": "voice -> action: jo_click",
+   "ok": true,
+   "text": "يضوط على زر التجربة",
+   "source": "rules",
+   "message": "Done.",
+   "speech_end_to_done_s": 1.42
+  },
+  {
+   "test": "voice -> action: en_click",
+   "ok": true,
+   "text": "Click the harmless test button.",
+   "source": "rules",
+   "message": "Done.",
+   "speech_end_to_done_s": 1.41
+  }
+ ]
+}

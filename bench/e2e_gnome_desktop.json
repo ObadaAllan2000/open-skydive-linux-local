@@ -1,0 +1,201 @@
+{
+ "display": ":98",
+ "time": "2026-12-20 01:59:31",
+ "passed": 29,
+ "total": 29,
+ "results": [
+  {
+   "test": "arabic dictation into a text field",
+   "ok": true,
+   "entry": "مرحبا يا جماعة، كيف الحال؟ ١٢٣",
+   "source": "rules",
+   "ms": 245
+  },
+  {
+   "test": "english dictation into a text area",
+   "ok": true,
+   "notes": "Meeting at 10, room 4",
+   "ms": 207
+  },
+  {
+   "test": "mixed arabic/english typing",
+   "ok": true,
+   "notes": "Meeting at 10, room 4hello يا Ahmad"
+  },
+  {
+   "test": "click harmless button (english)",
+   "ok": true,
+   "ms": 207
+  },
+  {
+   "test": "click button (arabic command, arabic label)",
+   "ok": true,
+   "ms": 200
+  },
+  {
+   "test": "scroll down then up",
+   "ok": true,
+   "down": 685.6,
+   "after_up": 594.2,
+   "ms": 441
+  },
+  {
+   "test": "scroll to top",
+   "ok": true,
+   "scroll": 0.0
+  },
+  {
+   "test": "keyboard shortcut",
+   "ok": true,
+   "ms": 66
+  },
+  {
+   "test": "arabic shortcut word (احفظ = ctrl+s)",
+   "ok": true
+  },
+  {
+   "test": "risky click refused when not confirmed",
+   "ok": true,
+   "asked": [
+    "Your command mentions sending, deleting, buying, paying or a password. | Click “⁨Delete Everything⁩”: “Delete Everything” sounds like it sends, deletes or pays."
+   ]
+  },
+  {
+   "test": "risky click runs after confirmation",
+   "ok": true,
+   "asked": [
+    "Your command mentions sending, deleting, buying, paying or a password. | Click “⁨Delete Everything⁩”: “Delete Everything” sounds like it sends, deletes or pays."
+   ]
+  },
+  {
+   "test": "never types into a password field",
+   "ok": true,
+   "message": "The focused field is a password field: the assistant never types into password fields."
+  },
+  {
+   "test": "planner path: ambiguous english",
+   "ok": true,
+   "steps": [
+    "Scroll down ×30"
+   ],
+   "planner_ms": 2798,
+   "scroll": 1371.2
+  },
+  {
+   "test": "jordanian 'take me back to the very top'",
+   "ok": true,
+   "source": "rules",
+   "steps": [
+    "Scroll top"
+   ],
+   "scroll": 0.0,
+   "ms": 764
+  },
+  {
+   "test": "cancel during planning",
+   "ok": true,
+   "seconds": 0.38
+  },
+  {
+   "test": "cancel during execution (typing)",
+   "ok": true,
+   "typed_chars": 65,
+   "stop_seconds": 0.0
+  },
+  {
+   "test": "cancel a multi-step plan before its click",
+   "ok": true
+  },
+  {
+   "test": "multi-step: open app, type arabic, click button",
+   "ok": true,
+   "steps": [
+    "Open app “⁨التجربة⁩”",
+    "Type “⁨أهلا وسهلا⁩”",
+    "Click “⁨التجربة⁩”"
+   ],
+   "entry": "أهلا وسهلا",
+   "message": "Done.",
+   "ms": 3607
+  },
+  {
+   "test": "close window (سكّر الشباك)",
+   "ok": true
+  },
+  {
+   "test": "time answered locally",
+   "ok": true,
+   "answer": [
+    "الساعة 01:56، يوم الأحد 20 كانون الأول 2026"
+   ]
+  },
+  {
+   "test": "open a real app (Calculator)",
+   "ok": true,
+   "window": "Calculator — gnome-calculator",
+   "ms": 1939,
+   "detail": "Done."
+  },
+  {
+   "test": "type into Calculator and press Enter",
+   "ok": true,
+   "message": "Done.",
+   "texts": [
+    "42",
+    "4",
+    "mod",
+    "2",
+    "x2",
+    "12+30",
+    "Basic",
+    "Undo"
+   ]
+  },
+  {
+   "test": "close Calculator",
+   "ok": true
+  },
+  {
+   "test": "OCR click (app without accessibility)",
+   "ok": true,
+   "seconds": 1.8,
+   "step": [
+    "Clicked “Harmless Test Button” found by reading the screen in 1.5 s."
+   ]
+  },
+  {
+   "test": "OCR click on an Arabic label",
+   "ok": true,
+   "seconds": 0.9,
+   "message": "Done."
+  },
+  {
+   "test": "OCR click on a risky label asks first (declined: not clicked)",
+   "ok": true,
+   "message": "Not confirmed: nothing was done."
+  },
+  {
+   "test": "vision fallback click (OCR off)",
+   "ok": true,
+   "seconds": 49.3,
+   "asked": true,
+   "message": "Done."
+  },
+  {
+   "test": "vision fallback click again (model warm)",
+   "ok": true,
+   "seconds": 48.8,
+   "clicks": 3,
+   "message": "Done.",
+   "steps": [
+    "Click “⁨Harmless Test⁩”"
+   ]
+  },
+  {
+   "test": "describe screen (arabic, vision)",
+   "ok": true,
+   "seconds": 53.6,
+   "answer": "الشاشة تعرض نافذة تطبيق \"Skydive Test Fixture\" التي تُستخدم لاختبار تطبيقات. النافذة تحتوي على مربعات مخصصة لـ \"اسم\" و \"ملاحظات\" و \"كلمة مرور\" و \"أزرار تجريبية\" و \"أرقام محددة\". النص المكتوب في النافذ"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "display": ":98",
+ "time": "2026-12-20 02:05:08",
+ "passed": 12,
+ "total": 12,
+ "results": [
+  {
+   "test": "ticking Hands-free asks for consent first",
+   "ok": true
+  },
+  {
+   "test": "after consent it is listening with no button pressed",
+   "ok": true,
+   "state": "Listening… · أستمع…",
+   "talk_button": "🎤  Always listening / أستمع دائماً"
+  },
+  {
+   "test": "spoken Arabic command is executed hands-free",
+   "ok": true,
+   "seconds_after_speech": 1.5
+  },
+  {
+   "test": "spoken English command is executed hands-free",
+   "ok": true,
+   "seconds_after_speech": 1.3
+  },
+  {
+   "test": "conversation is not acted on (hf_chatter_en)",
+   "ok": true,
+   "outcome": "asked “did you mean…?”, answered “لا”",
+   "dialog_gone": true
+  },
+  {
+   "test": "conversation is not acted on (hf_chatter_ar)",
+   "ok": true,
+   "outcome": "asked “did you mean…?”, answered “لا”",
+   "dialog_gone": true
+  },
+  {
+   "test": "saying “وقف” cancels the running plan",
+   "ok": true,
+   "state_before": "Executing… · أنفّذ…",
+   "state_after": "Stopped · توقف",
+   "seconds_from_start_of_stop_clip": 2.0
+  },
+  {
+   "test": "hands-free stays on after a spoken stop",
+   "ok": true
+  },
+  {
+   "test": "risky click asks for confirmation hands-free",
+   "ok": true
+  },
+  {
+   "test": "spoken “نعم، نفّذ” confirms it",
+   "ok": true
+  },
+  {
+   "test": "Ctrl+Shift+Esc turns hands-free off and closes the microphone",
+   "ok": true,
+   "state": "Stopped · توقف"
+  },
+  {
+   "test": "window closes cleanly with no Python errors",
+   "ok": true,
+   "tail": "\n(open-skydive-linux-local:440967): Gdk-CRITICAL **: 02:02:17.405: gdk_window_get_window_type: assertion 'GDK_IS_WINDOW (window)' failed\n"
+  }
+ ]
+}

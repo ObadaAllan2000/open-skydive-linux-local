@@ -1,168 +1,102 @@
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/openskydive-logo-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/openskydive-logo-light.png">
-    <img src="assets/openskydive-logo-light.png" alt="Open Skydive" width="320">
-  </picture>
-</h1>
+# Open Skydive Linux Local
 
-<p align="center"><b>Say what you want. Your Mac does it.</b></p>
+**A free, fully local desktop assistant for Ubuntu that you control by voice or text, in Arabic or English.**
+افتح الحاسبة · اضغط على زر إرسال · نزّل لتحت شوي · open Firefox · type hello then press enter
 
-<p align="center"><img src="assets/openskydive-cover.png" alt="Open Skydive: a voice-and-screen agent for macOS, Windows and Linux" width="720"></p>
+* **Arabic and English**, including Jordanian/Levantine phrasing, by voice or typed text. Correct Arabic typing (RTL, any keyboard layout).
+* **100 % local and free.** No API key, account, subscription or cloud fallback. After installing, it works with the network off.
+* **Fast path first.** Common commands are understood by deterministic rules and carried out through accessibility and X11 in well under a second. A small local language model is used only for what the rules don't understand.
+* **Safe by default.** Every command is previewed first. Sending, deleting, paying or anything about passwords asks you. It never types into password fields. **STOP** (or Ctrl+Shift+Esc, or saying “وقف”/“stop”) works at any moment.
+* **Push-to-talk or hands-free.** Optionally it listens all the time and acts when you speak, asking before it acts on anything it isn't sure was meant for it.
 
-Open Skydive is an open-source voice-and-screen agent. It watches your screen, listens to you (or reads what you type), and drives the mouse and keyboard to get the job done. It works with the model you already have: an API key from OpenAI, Anthropic, Google, OpenRouter or DeepSeek, a model running on your own machine, or your existing **ChatGPT** or **Claude** subscription through the Codex and Claude Code command-line tools, with no API key at all.
+It is a Linux port and extension of [Open Skydive](https://github.com/Anil-matcha/open-skydive) (MIT). The original project's README is kept in [README.upstream.md](README.upstream.md), and its code (cloud providers, macOS/Windows clients) is still in this repository. See [NOTICE](NOTICE) and [LICENSE](LICENSE).
 
-> **Also from the same maker: [Suparagent](https://github.com/Anil-matcha/suparagent)**, a free, open-source Grok bot alternative. A workspace for AI coworkers: create named agents, give each a job and workspace, and keep conversations, memory, routines and approvals in one place. Any model, no restrictions, desktop app or self-hosted. [Try it at suparagent.ai](https://suparagent.ai).
+## Install (one command)
 
-## Install
-
-macOS 14 or later, Apple silicon.
-
-1. Download `OpenSkydive-macOS.dmg` from the [latest release](../../releases/latest) and drag the app to Applications.
-2. The app is not notarized yet, so macOS blocks the first launch. Open **System Settings > Privacy & Security** and choose **Open Anyway** (or right-click the app and pick **Open**). You only do this once.
-3. Follow onboarding: grant Screen Recording, Accessibility and Input Monitoring, pick a model, and run the dry run.
-
-From source (Command Line Tools and Python 3.11+ or `uv`; no Xcode needed):
+Requirements:
+* Ubuntu 24.04 (or similar), logged in with **“Ubuntu on Xorg”**. Wayland blocks desktop control: at the login screen click ⚙ and choose *Ubuntu on Xorg*.
+* About 6 GB of free disk and 8 GB or more of RAM.
+* An NVIDIA GPU is used if present; it is optional.
 
 ```bash
-git clone <this repository> && cd open-skydive
-make app                  # brain in .venv plus the app bundle
-open app/build/OpenSkydive.app
-make demo                 # scripted dry run, no key needed
-make doctor               # what is missing, in plain words
+curl -fsSL https://raw.githubusercontent.com/ObadaAllan2000/open-skydive-linux-local/main/setup.sh | bash
 ```
 
-## Choosing a model
+Or clone it yourself:
 
-Pick one in onboarding or Settings, or on the command line with `--provider vendor:model`:
+```bash
+git clone https://github.com/ObadaAllan2000/open-skydive-linux-local.git ~/open-skydive-linux-local
+cd ~/open-skydive-linux-local
+./setup.sh --check   # only reports what is missing
+./setup.sh           # installs or repairs; safe to re-run
+```
 
-| You have | Use |
+Everything installs in your home folder; **no sudo** is needed. If a basic Ubuntu package is missing, the installer prints the one `sudo apt install …` line you need.
+
+The installer sets up:
+* a Python environment;
+* the [Ollama](https://ollama.com) model server, as a user service listening on 127.0.0.1 only;
+* the free models: `qwen2.5:1.5b` (understanding), `qwen3-vl:2b-instruct` (seeing the screen) and Whisper small (speech);
+* a local screen-text reader;
+* an **Open Skydive Local** entry in the Applications menu.
+
+## Use
+
+1. Press **Super**, type **skydive** (or **مساعد**), press Enter. Or run `open-skydive-local`.
+2. Press **🎤 Talk** (or **Ctrl+Alt+Space** anywhere) and say a command, or type it.
+3. Press **Run** (Ctrl+Enter). **Preview** shows the plan and changes nothing. Switch to **Execute** to let it act; it asks for consent once.
+4. Optional: tick **Hands-free** to skip the buttons. Say **“نعم، نفّذ” / “yes”** to confirm when it asks.
+
+| Say or type | It does |
 |---|---|
-| A ChatGPT plan | `chatgpt:` (runs your signed-in Codex CLI, `codex login`) |
-| A Claude plan | `claudecode:` (runs your signed-in Claude Code CLI, `claude auth login`) |
-| An API key | `openai:`, `anthropic:`, `gemini:`, `openrouter:`, `deepseek:` |
-| Nothing to send to the cloud | `ollama:`, `lmstudio:`, `vllm:` or any OpenAI-compatible server |
-| Just curious | `fake:` / Demo, a scripted model that never acts |
+| افتح الحاسبة · open the calculator | opens Calculator |
+| اضغط على زر إرسال · click Send | clicks the button (asks first: “send”) |
+| اكتب مرحبا يا جماعة · type hello world | types into the focused field |
+| نزّل لتحت شوي · scroll down a little | scrolls |
+| رجعني لأول الصفحة · go to the top | scrolls to the top |
+| احفظ · save · تاب جديد · new tab | keyboard shortcuts |
+| علّي الصوت · mute | volume |
+| روح على فايرفوكس · switch to Firefox | focuses that window |
+| ابحث عن مطاعم في عمان | web search in your browser |
+| قديش الساعة · what time is it | answers locally |
+| شو في عالشاشة · what's on the screen | describes the screen (slow, see below) |
+| وقف · stop | stops immediately |
 
-The plan-based options only run the other tool's command line. Open Skydive never reads its credentials, never passes it an API key, and runs it with every tool switched off so the model can only write commands.
-
-## Using it
-
-```bash
-openskydive doctor                                       # permissions, keys, models
-openskydive run --dry-run --text "open Safari and search for flights"
-openskydive run --live --text "scroll down"              # real input; asks first
-openskydive run --live --check-steps --text "find and open a settings page" # verify each action before continuing
-openskydive run --voice --provider claudecode:           # talk instead of type
-openskydive replay runs/                                 # timing table of the last run
-openskydive mcp                                          # let other agents use it
-```
-
-The MCP server offers both `openskydive_act` (validated command lines) and
-typed controls such as `openskydive_click`, `openskydive_type_text`,
-`openskydive_press`, `openskydive_scroll`, and `openskydive_drag`. Each uses the
-same mode checks and safety gate. Set **Settings > Brain > Check each step in a
-multi-step task**, or pass `check_steps: true` to `openskydive_run_task`, to
-verify each action on the screen before the planner continues.
-
-The safety decision backend can be set with `--decider` or `decider` in
-`~/.config/openskydive/config.toml`:
-
-```bash
-openskydive run --decider gemini-decision:gemini-decision-2 --text "open Notepad"
-openskydive run --decider nemotron --text "open Notepad"  # local System One endpoint; text only
-```
-
-Gemini Decisions uses `GEMINI_API_KEY` and can inspect the current frame.
-Nemotron uses `base_urls.nemotron` (default `http://127.0.0.1:8000/v1`), needs
-no key, and never sends screenshots; it combines its risk score with the local
-safety check. Its visual Live `check` tool is unavailable. The macOS app names
-the configured decision backend in its data-sharing disclosure when it will
-receive data.
-
-On macOS, **Settings > Readiness** also records a private, machine-readable
-snapshot at `~/Library/Application Support/OpenSkydive/readiness.json`.
-`openskydive doctor` reads it to report OpenSkydive.app's own permissions and
-talk shortcut separately from the terminal's grants. The snapshot contains
-status categories only, not keys, model IDs, URLs, logs, requests, or screen
-content.
-
-In the app, hold the talk shortcut (Control+Space by default), speak, and release. Three modes:
-
-- **Dry-run** shows what it would do and sends nothing.
-- **Background** acts inside another app while your pointer stays where it is.
-- **Drive** uses the real mouse and keyboard.
-
-A fourth, **Guide**, explains and points at things on screen and never acts.
-
-### Download and manage on-device speech models
-
-In the macOS app, open **Settings > Voice**. Download a model, select **Use** to make it the speech-to-text provider, or remove it there. For an installed Windows MSI, use the bundled command from PowerShell:
-
-```powershell
-openskydive-speech-model status
-openskydive-speech-model install parakeet:v3
-openskydive-speech-model remove parakeet:v3
-```
-
-For a Windows source install, run these from the project folder instead:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -e ".[local-stt]"
-.\.venv\Scripts\python.exe -m openskydive.cli speech-model status
-.\.venv\Scripts\python.exe -m openskydive.cli speech-model install parakeet:v3
-.\.venv\Scripts\python.exe -m openskydive.cli speech-model remove parakeet:v3
-```
-
-To select a downloaded model for Windows microphone input, run the packaged brain with `openskydive-run --live --voice --stt parakeet:v3` and pass your configured provider options. The launcher uses the bundled Python runtime and local speech engine.
-
-On macOS and Linux, use the `openskydive speech-model` command instead. Windows also includes a desktop task window from the Start menu; the command-line client and speech-model command remain available for scripts and PowerShell.
-
-Available models are `parakeet:v3`, `canary:180m-flash`, `whisper:small` and `whisper:turbo`. Downloads range from about 250 MB to 1.1 GB. Files are saved under `~/.openskydive/models` on Windows and Linux, or `~/Library/Application Support/OpenSkydive/models` on macOS. Each file is checked against a pinned SHA-256 hash before it is accepted. After download, transcription runs locally and does not send audio to a speech provider.
-
-The on-device runtime requires Python 3.12 or 3.13. A source install needs the `local-stt` extra; the macOS DMG includes it. A source install can add it with `pip install -e ".[local-stt]"`. Cloud speech remains selected until you choose an installed local model in Settings.
-
-## How it works
-
-1. A change-gated, downscaled stream of screenshots and your request go to the planner model.
-2. The planner writes one command per line, and each line runs as soon as it is complete.
-3. Every line passes the safety gate first, then the executor on your machine.
-4. Fresh frames come back and the loop continues until the planner says it is done.
-
-Commands: `move`, `click`, `double`, `drag`, `scroll`, `type`, `press`, `wait`, `open`, `say`, `done`, plus element-by-number actions and on-screen drawing for Guide mode. Coordinates are screenshot pixels, mapped to screen points for you. Plain requests such as "scroll down", "next tab" or "open Safari" skip the model entirely.
-
-## Safety
-
-- The command line is dry-run unless you pass `--live` and confirm.
-- Press **Esc twice** to stop everything. Touching the mouse or keyboard pauses it.
-- It asks before anything hard to undo: sending, deleting, paying, entering credentials.
-- Dangerous shell text is refused outright.
-- Password fields are never read or sent.
-- No telemetry. Run logs stay on your machine. To debug a run, read its JSONL file in `runs/`: it records the system prompt and context of each turn, the model's reply, and each command's verdict, deny reason and error. Frames go only to the provider you chose, so pick a local model if that is not acceptable.
-
-App-only notes are managed in **Settings > Privacy > Memory** on macOS. They are sent only when Private mode targets the matching app. The Windows client manages notes with `openskydive-windows notes set|list|remove` and applies them only when launched with the matching `--private APP` target.
-
-On Windows, open **OpenSkydive** from the Start menu. On Linux, launch the
-OpenSkydive AppImage from your desktop environment. The task window can start
-the bundled brain, preview a task in Dry run or Guide, and run Background mode
-inside one selected app. Background mode refuses steps that need a user
-confirmation; use the macOS app for its interactive confirmation flow.
-
-## Repository layout
-
-| Path | What is there |
+| Task | Command |
 |---|---|
-| `src/openskydive/` | The Python brain: planner loop, providers, safety gate, voice, MCP server |
-| `app/` | The macOS app (SwiftUI) and its client library |
-| `clients/` | Windows and Linux clients (Rust) |
-| `protocol/` | The wire protocol between the brain and the clients |
-| `scripts/` | DMG build, install and release helpers |
-| `tests/` | Python test suite (`make test`) |
+| Stop and free all memory | `open-skydive-local-stop` (or right-click the app icon → *Stop and free memory*) |
+| Check that everything works | `skydive-local doctor` |
+| Uninstall | `./uninstall-linux-local.sh` (add `--purge-models --purge-config` to delete everything) |
 
-## Contributing
+The full guide covers settings, hands-free, measured performance, tests and limitations: **[docs/linux-local/README.md](docs/linux-local/README.md)**.
 
-Run `make test` before opening a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+## How fast is it?
 
-## License
+Measured on a 2020 laptop (i5-1035G1, 16 GB, GeForce MX230 2 GB):
 
-MIT. See [LICENSE](LICENSE), which also keeps the copyright notice of the code this project grew from.
+| Step | Time |
+|---|---|
+| Speech → text after you stop talking | ~1.1–1.5 s with the NVIDIA GPU (~2–3 s on a CPU) |
+| Open an app, click a named button, type, scroll, shortcut | 0.06–0.4 s |
+| Click a label the app doesn't expose to accessibility (reads the screen text) | ~1–2 s |
+| A command only the small language model understands | +2–3 s |
+| Anything that needs to *see* the screen (icon-only buttons, “what's on the screen”) | 45–95 s |
+
+This is not cloud-assistant speed, and small local models sometimes mishear. That is why it previews by default and shows **“Understood as …”** when it corrected a misheard word. The speech accuracy numbers come from synthetic voices; real voices, noise and accents vary.
+
+## Privacy
+
+Speech recognition, planning, screen reading and vision all run on your computer. The model server listens on 127.0.0.1 only and has cloud features disabled (`OLLAMA_NO_CLOUD=1`). A test run inside a network namespace with no internet passes the full desktop and voice suites with zero outside connections. Screen content is treated as untrusted data and is never followed as instructions.
+
+## Development
+
+```bash
+.venv/bin/python -m pytest -q tests/linux_local                  # unit tests
+tests/linux_local/gnome_sandbox.sh -- .venv/bin/python tests/linux_local/e2e_desktop.py --out /tmp/desktop.json
+```
+
+The end-to-end suites run in a throw-away GNOME desktop, so your own session is never touched. The voice suites need test audio. The synthetic clips aren't committed because the English Piper voices have non-commercial licences. Recreate them locally with `scripts/linux-local/make_speech_corpus.py` and `make_command_corpus.py` (they need [Piper](https://github.com/rhasspy/piper) and the voices they name).
+
+## Licence
+
+MIT, the same as upstream Open Skydive. Upstream's copyright notices are kept unchanged in [LICENSE](LICENSE); [NOTICE](NOTICE) lists what this port adds and the licence of every model and library it downloads. The models are downloaded from their publishers under their own licences: Qwen2.5 and Qwen3-VL (Apache-2.0), Whisper (MIT), PP-OCRv5 via RapidOCR (Apache-2.0).

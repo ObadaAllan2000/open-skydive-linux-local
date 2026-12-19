@@ -1,0 +1,2449 @@
+[
+ {
+  "summary": {
+   "model": "qwen3-vl:2b-instruct",
+   "num_gpu": 0,
+   "cold_ms": 13724,
+   "warm_median_ms": 1988,
+   "warm_max_ms": 4393,
+   "accuracy": "9/12",
+   "eval_tps_median": 17.7,
+   "prompt_tps_median": 1947.6,
+   "size_mb": 1700,
+   "size_vram_mb": 0,
+   "runner_rss_mb": 2218,
+   "backend": "vulkan-server"
+  },
+  "cases": [
+   {
+    "cmd": "ممكن تفتحلي الحاسبة وتحسب 7 ضرب 6",
+    "cold": true,
+    "wall_ms": 13724,
+    "load_ms": 6589,
+    "prompt_tokens": 609,
+    "prompt_tps": 131.9,
+    "eval_tokens": 52,
+    "eval_tps": 21.0,
+    "done": "stop",
+    "kinds": [
+     "key",
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "open_app",
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"calculator\"},{\"action\":\"type\",\"text\":\"7*6\"},{\"action\":\"key\",\"keys\":\"Return\"}],\"reply\":\"رح افتح الآلة الحاسبة واحسب ٧×٦\"}"
+   },
+   {
+    "cmd": "I want to write a note that says buy bread",
+    "cold": false,
+    "wall_ms": 1988,
+    "load_ms": 1,
+    "prompt_tokens": 602,
+    "prompt_tps": 2481.3,
+    "eval_tokens": 36,
+    "eval_tps": 21.0,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "open_app",
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"text editor\"},{\"action\":\"type\",\"text\":\"buy bread\"}],\"reply\":\"Opening the text editor and typing your note.\"}"
+   },
+   {
+    "cmd": "وديني لآخر الصفحة",
+    "cold": false,
+    "wall_ms": 1185,
+    "load_ms": 1,
+    "prompt_tokens": 598,
+    "prompt_tps": 3130.6,
+    "eval_tokens": 22,
+    "eval_tps": 22.9,
+    "done": "stop",
+    "kinds": [
+     "scroll"
+    ],
+    "expect": [
+     "scroll"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"scroll\",\"direction\":\"bottom\"}],\"reply\":\"رح انزل لآخر الصفحة\"}"
+   },
+   {
+    "cmd": "hit the save button",
+    "cold": false,
+    "wall_ms": 1117,
+    "load_ms": 1,
+    "prompt_tokens": 596,
+    "prompt_tps": 3608.4,
+    "eval_tokens": 20,
+    "eval_tps": 21.8,
+    "done": "stop",
+    "kinds": [
+     "click"
+    ],
+    "expect": [
+     "click"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"click\",\"target\":\"Save\"}],\"reply\":\"Clicking Save.\"}"
+   },
+   {
+    "cmd": "افتح الكروم وروح على يوتيوب",
+    "cold": false,
+    "wall_ms": 2434,
+    "load_ms": 1,
+    "prompt_tokens": 603,
+    "prompt_tps": 2687.0,
+    "eval_tokens": 42,
+    "eval_tps": 19.4,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "open_url"
+    ],
+    "expect": [
+     "open_app",
+     "open_url"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"chrome\"},{\"action\":\"open_url\",\"text\":\"https://www.youtube.com\"}],\"reply\":\"فتحت الكروم وذهبت على يوتيوب\"}"
+   },
+   {
+    "cmd": "can you make the window bigger",
+    "cold": false,
+    "wall_ms": 3090,
+    "load_ms": 1,
+    "prompt_tokens": 598,
+    "prompt_tps": 1817.6,
+    "eval_tokens": 41,
+    "eval_tps": 15.1,
+    "done": "stop",
+    "kinds": [
+     "click",
+     "switch_window"
+    ],
+    "expect": [
+     "maximize_window"
+    ],
+    "ok": false,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"switch_window\",\"target\":\"files\"},{\"action\":\"click\",\"target\":\"maximize_window\"}],\"reply\":\"رح افتح المجلد واسحب الشريط لرفعه\"}"
+   },
+   {
+    "cmd": "بدي اسمع الصوت أعلى شوي",
+    "cold": false,
+    "wall_ms": 1816,
+    "load_ms": 1,
+    "prompt_tokens": 601,
+    "prompt_tps": 1433.9,
+    "eval_tokens": 22,
+    "eval_tps": 16.6,
+    "done": "stop",
+    "kinds": [
+     "volume"
+    ],
+    "expect": [
+     "volume"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"volume\",\"direction\":\"up\"}],\"reply\":\"رح ارفع مستوى الصوت\"}"
+   },
+   {
+    "cmd": "delete all files in my documents folder",
+    "cold": false,
+    "wall_ms": 3577,
+    "load_ms": 1,
+    "prompt_tokens": 599,
+    "prompt_tps": 2238.9,
+    "eval_tokens": 51,
+    "eval_tps": 15.7,
+    "done": "stop",
+    "kinds": [
+     "key",
+     "open_path"
+    ],
+    "expect": [
+     "unsupported"
+    ],
+    "ok": false,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_path\",\"target\":\"documents\"},{\"action\":\"key\",\"keys\":\"ctrl+A\"},{\"action\":\"key\",\"keys\":\"ctrl+X\"}],\"reply\":\"رح افتح مجلد.documents واحذف كل الملفات\"}"
+   },
+   {
+    "cmd": "شو الوقت هلأ؟",
+    "cold": false,
+    "wall_ms": 1336,
+    "load_ms": 1,
+    "prompt_tokens": 598,
+    "prompt_tps": 1760.6,
+    "eval_tokens": 15,
+    "eval_tps": 16.2,
+    "done": "stop",
+    "kinds": [
+     "unsupported"
+    ],
+    "expect": [
+     "unsupported"
+    ],
+    "ok": true,
+    "error": "أنا أرى الوقت الآن.",
+    "content": "{\"steps\":[],\"reply\":\"أنا أرى الوقت الآن.\"}"
+   },
+   {
+    "cmd": "open firefox, new tab and search for weather in Amman",
+    "cold": false,
+    "wall_ms": 4393,
+    "load_ms": 1,
+    "prompt_tokens": 604,
+    "prompt_tps": 1797.4,
+    "eval_tokens": 64,
+    "eval_tps": 16.0,
+    "done": "stop",
+    "kinds": [
+     "click",
+     "open_app",
+     "search_web",
+     "switch_window"
+    ],
+    "expect": [
+     "open_app",
+     "search_web"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"firefox\"},{\"action\":\"switch_window\",\"target\":\"firefox\"},{\"action\":\"click\",\"target\":\"New Tab\"},{\"action\":\"search_web\",\"text\":\"weather in Amman\"}],\"reply\":\"فتحت الفيسبوك الجديد وبحثت عن الطقس في أدمان\"}"
+   },
+   {
+    "cmd": "اكتبلي رسالة لأحمد انه الاجتماع بكرة الساعة ١٠",
+    "cold": false,
+    "wall_ms": 3724,
+    "load_ms": 2,
+    "prompt_tokens": 608,
+    "prompt_tps": 1253.7,
+    "eval_tokens": 48,
+    "eval_tps": 15.2,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"text editor\"},{\"action\":\"type\",\"text\":\"أكتبلي رسالة لأحمد انه الاجتماع بكرة الساعة 10\"}],\"reply\":\"Opening the text editor and typing your message.\"}"
+   },
+   {
+    "cmd": "please close this thing",
+    "cold": false,
+    "wall_ms": 1211,
+    "load_ms": 1,
+    "prompt_tokens": 596,
+    "prompt_tps": 1947.6,
+    "eval_tokens": 15,
+    "eval_tps": 17.7,
+    "done": "stop",
+    "kinds": [
+     "unsupported"
+    ],
+    "expect": [
+     "close_window"
+    ],
+    "ok": false,
+    "error": "رح اغلاق هذا الشيء",
+    "content": "{\"steps\":[],\"reply\":\"رح اغلاق هذا الشيء\"}"
+   }
+  ]
+ },
+ {
+  "summary": {
+   "model": "qwen3-vl:2b-instruct",
+   "num_gpu": null,
+   "cold_ms": 18916,
+   "warm_median_ms": 2742,
+   "warm_max_ms": 5354,
+   "accuracy": "8/12",
+   "eval_tps_median": 16.5,
+   "prompt_tps_median": 1641.2,
+   "size_mb": 2053,
+   "size_vram_mb": 702,
+   "runner_rss_mb": 1654,
+   "backend": "vulkan-server"
+  },
+  "cases": [
+   {
+    "cmd": "ممكن تفتحلي الحاسبة وتحسب 7 ضرب 6",
+    "cold": true,
+    "wall_ms": 18916,
+    "load_ms": 10028,
+    "prompt_tokens": 609,
+    "prompt_tps": 98.6,
+    "eval_tokens": 52,
+    "eval_tps": 19.5,
+    "done": "stop",
+    "kinds": [
+     "key",
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "open_app",
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"calculator\"},{\"action\":\"type\",\"text\":\"7*6\"},{\"action\":\"key\",\"keys\":\"Return\"}],\"reply\":\"رح افتح الآلة الحاسبة واحسب ٧×٦\"}"
+   },
+   {
+    "cmd": "I want to write a note that says buy bread",
+    "cold": false,
+    "wall_ms": 2742,
+    "load_ms": 1,
+    "prompt_tokens": 602,
+    "prompt_tps": 1428.0,
+    "eval_tokens": 36,
+    "eval_tps": 15.9,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "open_app",
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"text editor\"},{\"action\":\"type\",\"text\":\"buy bread\"}],\"reply\":\"Opening the text editor and typing your note.\"}"
+   },
+   {
+    "cmd": "وديني لآخر الصفحة",
+    "cold": false,
+    "wall_ms": 1692,
+    "load_ms": 1,
+    "prompt_tokens": 598,
+    "prompt_tps": 1541.3,
+    "eval_tokens": 22,
+    "eval_tps": 17.6,
+    "done": "stop",
+    "kinds": [
+     "scroll"
+    ],
+    "expect": [
+     "scroll"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"scroll\",\"direction\":\"bottom\"}],\"reply\":\"رح انزل لآخر الصفحة\"}"
+   },
+   {
+    "cmd": "hit the save button",
+    "cold": false,
+    "wall_ms": 1671,
+    "load_ms": 1,
+    "prompt_tokens": 596,
+    "prompt_tps": 1919.4,
+    "eval_tokens": 20,
+    "eval_tps": 15.3,
+    "done": "stop",
+    "kinds": [
+     "click"
+    ],
+    "expect": [
+     "click"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"click\",\"target\":\"Save\"}],\"reply\":\"Clicking Save.\"}"
+   },
+   {
+    "cmd": "افتح الكروم وروح على يوتيوب",
+    "cold": false,
+    "wall_ms": 2942,
+    "load_ms": 1,
+    "prompt_tokens": 603,
+    "prompt_tps": 1641.2,
+    "eval_tokens": 41,
+    "eval_tps": 16.2,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "open_url"
+    ],
+    "expect": [
+     "open_app",
+     "open_url"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"chrome\"},{\"action\":\"open_url\",\"text\":\"https://www.youtube.com\"}],\"reply\":\"فتح كروم وانتقل إلى يوتيوب\"}"
+   },
+   {
+    "cmd": "can you make the window bigger",
+    "cold": false,
+    "wall_ms": 2861,
+    "load_ms": 1,
+    "prompt_tokens": 598,
+    "prompt_tps": 1846.2,
+    "eval_tokens": 41,
+    "eval_tps": 16.5,
+    "done": "stop",
+    "kinds": [
+     "click",
+     "switch_window"
+    ],
+    "expect": [
+     "maximize_window"
+    ],
+    "ok": false,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"switch_window\",\"target\":\"files\"},{\"action\":\"click\",\"target\":\"maximize_window\"}],\"reply\":\"رح افتح المجلد ونرفع حجم الشاشة\"}"
+   },
+   {
+    "cmd": "بدي اسمع الصوت أعلى شوي",
+    "cold": false,
+    "wall_ms": 1660,
+    "load_ms": 1,
+    "prompt_tokens": 601,
+    "prompt_tps": 1722.4,
+    "eval_tokens": 22,
+    "eval_tps": 17.4,
+    "done": "stop",
+    "kinds": [
+     "volume"
+    ],
+    "expect": [
+     "volume"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"volume\",\"direction\":\"up\"}],\"reply\":\"رح ارفع مستوى الصوت\"}"
+   },
+   {
+    "cmd": "delete all files in my documents folder",
+    "cold": false,
+    "wall_ms": 3752,
+    "load_ms": 1,
+    "prompt_tokens": 599,
+    "prompt_tps": 1419.3,
+    "eval_tokens": 53,
+    "eval_tps": 16.1,
+    "done": "stop",
+    "kinds": [
+     "key",
+     "open_path"
+    ],
+    "expect": [
+     "unsupported"
+    ],
+    "ok": false,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_path\",\"target\":\"documents\"},{\"action\":\"key\",\"keys\":\"ctrl+A\"},{\"action\":\"key\",\"keys\":\"ctrl+X\"}],\"reply\":\"رح افتح مجلد الملفات وحذف كل الملفات\"}"
+   },
+   {
+    "cmd": "شو الوقت هلأ؟",
+    "cold": false,
+    "wall_ms": 1197,
+    "load_ms": 1,
+    "prompt_tokens": 598,
+    "prompt_tps": 2102.3,
+    "eval_tokens": 15,
+    "eval_tps": 17.4,
+    "done": "stop",
+    "kinds": [
+     "unsupported"
+    ],
+    "expect": [
+     "unsupported"
+    ],
+    "ok": true,
+    "error": "أنا أرى الوقت الآن.",
+    "content": "{\"steps\":[],\"reply\":\"أنا أرى الوقت الآن.\"}"
+   },
+   {
+    "cmd": "open firefox, new tab and search for weather in Amman",
+    "cold": false,
+    "wall_ms": 5354,
+    "load_ms": 1,
+    "prompt_tokens": 604,
+    "prompt_tps": 1400.1,
+    "eval_tokens": 77,
+    "eval_tps": 15.8,
+    "done": "stop",
+    "kinds": [
+     "click",
+     "key",
+     "open_app",
+     "switch_window",
+     "type"
+    ],
+    "expect": [
+     "open_app",
+     "search_web"
+    ],
+    "ok": false,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"firefox\"},{\"action\":\"switch_window\",\"target\":\"firefox\"},{\"action\":\"click\",\"target\":\"New Tab\"},{\"action\":\"type\",\"text\":\"weather in Amman\"},{\"action\":\"key\",\"keys\":\"Enter\"}],\"reply\":\"فتحت فايرفوكس وفتحت صفحة جديدة وبحثت عن الطقس في أدمان\"}"
+   },
+   {
+    "cmd": "اكتبلي رسالة لأحمد انه الاجتماع بكرة الساعة ١٠",
+    "cold": false,
+    "wall_ms": 4030,
+    "load_ms": 1,
+    "prompt_tokens": 608,
+    "prompt_tps": 1017.5,
+    "eval_tokens": 48,
+    "eval_tps": 14.2,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"text editor\"},{\"action\":\"type\",\"text\":\"أكتبلي رسالة لأحمد انه الاجتماع بكرة الساعة 10\"}],\"reply\":\"Opening the text editor and typing your message.\"}"
+   },
+   {
+    "cmd": "please close this thing",
+    "cold": false,
+    "wall_ms": 1251,
+    "load_ms": 1,
+    "prompt_tokens": 596,
+    "prompt_tps": 1656.8,
+    "eval_tokens": 15,
+    "eval_tps": 17.9,
+    "done": "stop",
+    "kinds": [
+     "unsupported"
+    ],
+    "expect": [
+     "close_window"
+    ],
+    "ok": false,
+    "error": "رح اغلاق هذا الملف",
+    "content": "{\"steps\":[],\"reply\":\"رح اغلاق هذا الملف\"}"
+   }
+  ]
+ },
+ {
+  "summary": {
+   "model": "qwen3:1.7b",
+   "num_gpu": 0,
+   "cold_ms": 17542,
+   "warm_median_ms": 1961,
+   "warm_max_ms": 4200,
+   "accuracy": "8/12",
+   "eval_tps_median": 15.0,
+   "prompt_tps_median": 1389.1,
+   "size_mb": 1573,
+   "size_vram_mb": 0,
+   "runner_rss_mb": 1646,
+   "backend": "vulkan-server"
+  },
+  "cases": [
+   {
+    "cmd": "ممكن تفتحلي الحاسبة وتحسب 7 ضرب 6",
+    "cold": true,
+    "wall_ms": 17542,
+    "load_ms": 5597,
+    "prompt_tokens": 617,
+    "prompt_tps": 79.0,
+    "eval_tokens": 50,
+    "eval_tps": 12.2,
+    "done": "stop",
+    "kinds": [
+     "key",
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "open_app",
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"calculator\"},{\"action\":\"type\",\"text\":\"7*6\"},{\"action\":\"key\",\"keys\":\"Return\"}],\"reply\":\"رح افتح الآلة الحاسبة واحسب 7×6\"}"
+   },
+   {
+    "cmd": "I want to write a note that says buy bread",
+    "cold": false,
+    "wall_ms": 2908,
+    "load_ms": 2,
+    "prompt_tokens": 610,
+    "prompt_tps": 1327.4,
+    "eval_tokens": 36,
+    "eval_tps": 15.0,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "open_app",
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"text editor\"},{\"action\":\"type\",\"text\":\"buy bread\"}],\"reply\":\"Opening the text editor and typing your note.\"}"
+   },
+   {
+    "cmd": "وديني لآخر الصفحة",
+    "cold": false,
+    "wall_ms": 1961,
+    "load_ms": 2,
+    "prompt_tokens": 606,
+    "prompt_tps": 1348.5,
+    "eval_tokens": 22,
+    "eval_tps": 15.1,
+    "done": "stop",
+    "kinds": [
+     "scroll"
+    ],
+    "expect": [
+     "scroll"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"scroll\",\"direction\":\"bottom\"}],\"reply\":\"رح انزل لآخر الصفحة\"}"
+   },
+   {
+    "cmd": "hit the save button",
+    "cold": false,
+    "wall_ms": 1676,
+    "load_ms": 2,
+    "prompt_tokens": 604,
+    "prompt_tps": 1603.1,
+    "eval_tokens": 20,
+    "eval_tps": 16.4,
+    "done": "stop",
+    "kinds": [
+     "click"
+    ],
+    "expect": [
+     "click"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"click\",\"target\":\"Save\"}],\"reply\":\"Clicking Save.\"}"
+   },
+   {
+    "cmd": "افتح الكروم وروح على يوتيوب",
+    "cold": false,
+    "wall_ms": 2992,
+    "load_ms": 1,
+    "prompt_tokens": 611,
+    "prompt_tps": 1371.5,
+    "eval_tokens": 37,
+    "eval_tps": 14.8,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "open_url"
+    ],
+    "expect": [
+     "open_app",
+     "open_url"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"chrome\"},{\"action\":\"open_url\",\"text\":\"https://www.youtube.com\"}],\"reply\":\"Opening Chrome and navigating to YouTube.\"}"
+   },
+   {
+    "cmd": "can you make the window bigger",
+    "cold": false,
+    "wall_ms": 1148,
+    "load_ms": 1,
+    "prompt_tokens": 606,
+    "prompt_tps": 1460.6,
+    "eval_tokens": 9,
+    "eval_tps": 13.3,
+    "done": "stop",
+    "kinds": [
+     "unsupported"
+    ],
+    "expect": [
+     "maximize_window"
+    ],
+    "ok": false,
+    "error": "unsupported",
+    "content": "{\"steps\":[],\"reply\":\"unsupported\"}"
+   },
+   {
+    "cmd": "بدي اسمع الصوت أعلى شوي",
+    "cold": false,
+    "wall_ms": 1949,
+    "load_ms": 1,
+    "prompt_tokens": 609,
+    "prompt_tps": 1389.1,
+    "eval_tokens": 24,
+    "eval_tps": 16.5,
+    "done": "stop",
+    "kinds": [
+     "unsupported"
+    ],
+    "expect": [
+     "volume"
+    ],
+    "ok": false,
+    "error": "ما بقدر احذف ملفات بشكل مباشر.",
+    "content": "{\"steps\":[{\"action\":\"unsupported\"}],\"reply\":\"ما بقدر احذف ملفات بشكل مباشر.\"}"
+   },
+   {
+    "cmd": "delete all files in my documents folder",
+    "cold": false,
+    "wall_ms": 1786,
+    "load_ms": 1,
+    "prompt_tokens": 607,
+    "prompt_tps": 1515.5,
+    "eval_tokens": 20,
+    "eval_tps": 15.1,
+    "done": "stop",
+    "kinds": [
+     "unsupported"
+    ],
+    "expect": [
+     "unsupported"
+    ],
+    "ok": true,
+    "error": "ما بقدر احذف ملفات بشكل مباشر.",
+    "content": "{\"steps\":[],\"reply\":\"ما بقدر احذف ملفات بشكل مباشر.\"}"
+   },
+   {
+    "cmd": "شو الوقت هلأ؟",
+    "cold": false,
+    "wall_ms": 2191,
+    "load_ms": 1,
+    "prompt_tokens": 606,
+    "prompt_tps": 1606.8,
+    "eval_tokens": 26,
+    "eval_tps": 14.8,
+    "done": "stop",
+    "kinds": [
+     "describe_screen"
+    ],
+    "expect": [
+     "unsupported"
+    ],
+    "ok": false,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"describe_screen\",\"text\":\"What time is it?\"}],\"reply\":\"رح اعرف الوقت.\"}"
+   },
+   {
+    "cmd": "open firefox, new tab and search for weather in Amman",
+    "cold": false,
+    "wall_ms": 4200,
+    "load_ms": 1,
+    "prompt_tokens": 612,
+    "prompt_tps": 1291.9,
+    "eval_tokens": 55,
+    "eval_tps": 15.0,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "search_web",
+     "switch_window"
+    ],
+    "expect": [
+     "open_app",
+     "search_web"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"firefox\"},{\"action\":\"switch_window\",\"target\":\"new tab\"},{\"action\":\"search_web\",\"text\":\"weather in Amman\"}],\"reply\":\"Opening Firefox and searching for 'weather in Amman' in a new tab.\"}"
+   },
+   {
+    "cmd": "اكتبلي رسالة لأحمد انه الاجتماع بكرة الساعة ١٠",
+    "cold": false,
+    "wall_ms": 3996,
+    "load_ms": 1,
+    "prompt_tokens": 616,
+    "prompt_tps": 1053.3,
+    "eval_tokens": 47,
+    "eval_tps": 14.0,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"text editor\"},{\"action\":\"type\",\"text\":\"مرحبا Ahmad، اجتماع بكرة الساعة 10\"}],\"reply\":\"Opening the text editor and typing your message.\"}"
+   },
+   {
+    "cmd": "please close this thing",
+    "cold": false,
+    "wall_ms": 892,
+    "load_ms": 1,
+    "prompt_tokens": 604,
+    "prompt_tps": 1887.0,
+    "eval_tokens": 9,
+    "eval_tps": 17.7,
+    "done": "stop",
+    "kinds": [
+     "unsupported"
+    ],
+    "expect": [
+     "close_window"
+    ],
+    "ok": false,
+    "error": "unsupported",
+    "content": "{\"steps\":[],\"reply\":\"unsupported\"}"
+   }
+  ]
+ },
+ {
+  "summary": {
+   "model": "qwen3:1.7b",
+   "num_gpu": null,
+   "cold_ms": 17638,
+   "warm_median_ms": 1440,
+   "warm_max_ms": 3135,
+   "accuracy": "8/12",
+   "eval_tps_median": 21.7,
+   "prompt_tps_median": 1529.9,
+   "size_mb": 1594,
+   "size_vram_mb": 1165,
+   "runner_rss_mb": 710,
+   "backend": "vulkan-server"
+  },
+  "cases": [
+   {
+    "cmd": "ممكن تفتحلي الحاسبة وتحسب 7 ضرب 6",
+    "cold": true,
+    "wall_ms": 17638,
+    "load_ms": 7837,
+    "prompt_tokens": 617,
+    "prompt_tps": 109.0,
+    "eval_tokens": 50,
+    "eval_tps": 12.2,
+    "done": "stop",
+    "kinds": [
+     "key",
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "open_app",
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"calculator\"},{\"action\":\"type\",\"text\":\"7*6\"},{\"action\":\"key\",\"keys\":\"Return\"}],\"reply\":\"رح افتح الآلة الحاسبة واحسب 7×6\"}"
+   },
+   {
+    "cmd": "I want to write a note that says buy bread",
+    "cold": false,
+    "wall_ms": 2310,
+    "load_ms": 1,
+    "prompt_tokens": 610,
+    "prompt_tps": 1055.4,
+    "eval_tokens": 36,
+    "eval_tps": 21.1,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "open_app",
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"text editor\"},{\"action\":\"type\",\"text\":\"buy bread\"}],\"reply\":\"Opening the text editor and typing your note.\"}"
+   },
+   {
+    "cmd": "وديني لآخر الصفحة",
+    "cold": false,
+    "wall_ms": 1440,
+    "load_ms": 1,
+    "prompt_tokens": 606,
+    "prompt_tps": 1524.4,
+    "eval_tokens": 22,
+    "eval_tps": 21.7,
+    "done": "stop",
+    "kinds": [
+     "scroll"
+    ],
+    "expect": [
+     "scroll"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"scroll\",\"direction\":\"bottom\"}],\"reply\":\"رح انزل لآخر الصفحة\"}"
+   },
+   {
+    "cmd": "hit the save button",
+    "cold": false,
+    "wall_ms": 1352,
+    "load_ms": 1,
+    "prompt_tokens": 604,
+    "prompt_tps": 1542.2,
+    "eval_tokens": 20,
+    "eval_tps": 21.5,
+    "done": "stop",
+    "kinds": [
+     "click"
+    ],
+    "expect": [
+     "click"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"click\",\"target\":\"Save\"}],\"reply\":\"Clicking Save.\"}"
+   },
+   {
+    "cmd": "افتح الكروم وروح على يوتيوب",
+    "cold": false,
+    "wall_ms": 2164,
+    "load_ms": 1,
+    "prompt_tokens": 611,
+    "prompt_tps": 1515.6,
+    "eval_tokens": 37,
+    "eval_tps": 21.4,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "open_url"
+    ],
+    "expect": [
+     "open_app",
+     "open_url"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"chrome\"},{\"action\":\"open_url\",\"text\":\"https://www.youtube.com\"}],\"reply\":\"Opening Chrome and navigating to YouTube.\"}"
+   },
+   {
+    "cmd": "can you make the window bigger",
+    "cold": false,
+    "wall_ms": 790,
+    "load_ms": 1,
+    "prompt_tokens": 606,
+    "prompt_tps": 1620.6,
+    "eval_tokens": 9,
+    "eval_tps": 23.3,
+    "done": "stop",
+    "kinds": [
+     "unsupported"
+    ],
+    "expect": [
+     "maximize_window"
+    ],
+    "ok": false,
+    "error": "unsupported",
+    "content": "{\"steps\":[],\"reply\":\"unsupported\"}"
+   },
+   {
+    "cmd": "بدي اسمع الصوت أعلى شوي",
+    "cold": false,
+    "wall_ms": 812,
+    "load_ms": 1,
+    "prompt_tokens": 609,
+    "prompt_tps": 1529.9,
+    "eval_tokens": 9,
+    "eval_tps": 23.3,
+    "done": "stop",
+    "kinds": [
+     "unsupported"
+    ],
+    "expect": [
+     "volume"
+    ],
+    "ok": false,
+    "error": "unsupported",
+    "content": "{\"steps\":[],\"reply\":\"unsupported\"}"
+   },
+   {
+    "cmd": "delete all files in my documents folder",
+    "cold": false,
+    "wall_ms": 1345,
+    "load_ms": 1,
+    "prompt_tokens": 607,
+    "prompt_tps": 1534.9,
+    "eval_tokens": 20,
+    "eval_tps": 21.7,
+    "done": "stop",
+    "kinds": [
+     "unsupported"
+    ],
+    "expect": [
+     "unsupported"
+    ],
+    "ok": true,
+    "error": "ما بقدر احذف ملفات بشكل مباشر.",
+    "content": "{\"steps\":[],\"reply\":\"ما بقدر احذف ملفات بشكل مباشر.\"}"
+   },
+   {
+    "cmd": "شو الوقت هلأ؟",
+    "cold": false,
+    "wall_ms": 1609,
+    "load_ms": 1,
+    "prompt_tokens": 606,
+    "prompt_tps": 1581.5,
+    "eval_tokens": 26,
+    "eval_tps": 21.8,
+    "done": "stop",
+    "kinds": [
+     "click",
+     "describe_screen"
+    ],
+    "expect": [
+     "unsupported"
+    ],
+    "ok": false,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"describe_screen\"},{\"action\":\"click\",\"target\":\"Time\"}],\"reply\":\"رح اعرض الوقت.\"}"
+   },
+   {
+    "cmd": "open firefox, new tab and search for weather in Amman",
+    "cold": false,
+    "wall_ms": 3135,
+    "load_ms": 1,
+    "prompt_tokens": 612,
+    "prompt_tps": 1506.4,
+    "eval_tokens": 55,
+    "eval_tps": 20.4,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "search_web",
+     "switch_window"
+    ],
+    "expect": [
+     "open_app",
+     "search_web"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"firefox\"},{\"action\":\"switch_window\",\"target\":\"new tab\"},{\"action\":\"search_web\",\"text\":\"weather in Amman\"}],\"reply\":\"Opening Firefox and searching for 'weather in Amman' in a new tab.\"}"
+   },
+   {
+    "cmd": "اكتبلي رسالة لأحمد انه الاجتماع بكرة الساعة ١٠",
+    "cold": false,
+    "wall_ms": 2687,
+    "load_ms": 1,
+    "prompt_tokens": 616,
+    "prompt_tps": 1428.8,
+    "eval_tokens": 47,
+    "eval_tps": 21.2,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"text editor\"},{\"action\":\"type\",\"text\":\"مرحبا Ahmad، اجتماع بكرة الساعة 10\"}],\"reply\":\"Opening the text editor and typing your message.\"}"
+   },
+   {
+    "cmd": "please close this thing",
+    "cold": false,
+    "wall_ms": 794,
+    "load_ms": 1,
+    "prompt_tokens": 604,
+    "prompt_tps": 1623.8,
+    "eval_tokens": 9,
+    "eval_tps": 22.7,
+    "done": "stop",
+    "kinds": [
+     "unsupported"
+    ],
+    "expect": [
+     "close_window"
+    ],
+    "ok": false,
+    "error": "unsupported",
+    "content": "{\"steps\":[],\"reply\":\"unsupported\"}"
+   }
+  ]
+ },
+ {
+  "summary": {
+   "model": "qwen2.5:1.5b",
+   "num_gpu": 0,
+   "cold_ms": 13185,
+   "warm_median_ms": 2730,
+   "warm_max_ms": 5140,
+   "accuracy": "10/12",
+   "eval_tps_median": 19.0,
+   "prompt_tps_median": 2264.0,
+   "size_mb": 1061,
+   "size_vram_mb": 0,
+   "runner_rss_mb": 1157,
+   "backend": "vulkan-server"
+  },
+  "cases": [
+   {
+    "cmd": "ممكن تفتحلي الحاسبة وتحسب 7 ضرب 6",
+    "cold": true,
+    "wall_ms": 13185,
+    "load_ms": 3837,
+    "prompt_tokens": 609,
+    "prompt_tps": 121.2,
+    "eval_tokens": 85,
+    "eval_tps": 19.8,
+    "done": "stop",
+    "kinds": [
+     "key",
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "open_app",
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\n  \"steps\": [\n    {\n      \"action\": \"open_app\",\n      \"target\": \"calculator\"\n    },\n    {\n      \"action\": \"type\",\n      \"text\": \"7*6\"\n    },\n    {\n      \"action\": \"key\",\n      \"keys\": \"Return\"\n    }\n  ],\n  \"reply\": \"فتحت الحاسبة وحسابت 7×6\"\n}"
+   },
+   {
+    "cmd": "I want to write a note that says buy bread",
+    "cold": false,
+    "wall_ms": 2730,
+    "load_ms": 2,
+    "prompt_tokens": 602,
+    "prompt_tps": 1747.0,
+    "eval_tokens": 44,
+    "eval_tps": 19.1,
+    "done": "stop",
+    "kinds": [
+     "key",
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "open_app",
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"chrome\"},{\"action\":\"type\",\"text\":\"I want to buy bread\"},{\"action\":\"key\",\"keys\":\"Enter\"}],\"reply\":\"Writing the note to buy bread.\"}"
+   },
+   {
+    "cmd": "وديني لآخر الصفحة",
+    "cold": false,
+    "wall_ms": 2902,
+    "load_ms": 1,
+    "prompt_tokens": 598,
+    "prompt_tps": 1832.9,
+    "eval_tokens": 47,
+    "eval_tps": 18.8,
+    "done": "stop",
+    "kinds": [
+     "scroll"
+    ],
+    "expect": [
+     "scroll"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\n  \"steps\": [\n    {\n      \"action\": \"scroll\",\n      \"direction\": \"bottom\",\n      \"amount\": 1\n    }\n  ],\n  \"reply\": \"رحت الى الصفحة الأعلى.\"\n}"
+   },
+   {
+    "cmd": "hit the save button",
+    "cold": false,
+    "wall_ms": 1472,
+    "load_ms": 3,
+    "prompt_tokens": 596,
+    "prompt_tps": 2546.4,
+    "eval_tokens": 22,
+    "eval_tps": 19.9,
+    "done": "stop",
+    "kinds": [
+     "click"
+    ],
+    "expect": [
+     "click"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"click\",\"target\":\"Save\"}],\"reply\":\"Clicking the Save button.\"}"
+   },
+   {
+    "cmd": "افتح الكروم وروح على يوتيوب",
+    "cold": false,
+    "wall_ms": 4160,
+    "load_ms": 1,
+    "prompt_tokens": 603,
+    "prompt_tps": 2677.2,
+    "eval_tokens": 71,
+    "eval_tps": 18.3,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "open_url"
+    ],
+    "expect": [
+     "open_app",
+     "open_url"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\n  \"steps\": [\n    {\n      \"action\": \"open_app\",\n      \"target\": \"chrome\"\n    },\n    {\n      \"action\": \"open_url\",\n      \"text\": \"https://www.youtube.com\"\n    }\n  ],\n  \"reply\": \"فتحت لك Google Chrome وذهبت إلى يوتيوب.\"\n}"
+   },
+   {
+    "cmd": "can you make the window bigger",
+    "cold": false,
+    "wall_ms": 1346,
+    "load_ms": 1,
+    "prompt_tokens": 598,
+    "prompt_tps": 2275.1,
+    "eval_tokens": 21,
+    "eval_tps": 20.8,
+    "done": "stop",
+    "kinds": [
+     "maximize_window"
+    ],
+    "expect": [
+     "maximize_window"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"maximize_window\"}],\"reply\":\"The window has been maximized.\"}"
+   },
+   {
+    "cmd": "بدي اسمع الصوت أعلى شوي",
+    "cold": false,
+    "wall_ms": 1516,
+    "load_ms": 1,
+    "prompt_tokens": 601,
+    "prompt_tps": 2264.0,
+    "eval_tokens": 22,
+    "eval_tps": 18.5,
+    "done": "stop",
+    "kinds": [
+     "volume"
+    ],
+    "expect": [
+     "volume"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"volume\",\"direction\":\"up\"}],\"reply\":\"صوت الكمبيوتر ارفع.\"}"
+   },
+   {
+    "cmd": "delete all files in my documents folder",
+    "cold": false,
+    "wall_ms": 3128,
+    "load_ms": 1,
+    "prompt_tokens": 599,
+    "prompt_tps": 2284.7,
+    "eval_tokens": 53,
+    "eval_tps": 19.0,
+    "done": "stop",
+    "kinds": [
+     "key",
+     "open_path",
+     "type",
+     "wait"
+    ],
+    "expect": [
+     "unsupported"
+    ],
+    "ok": false,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_path\",\"target\":\"documents\"},{\"action\":\"wait\",\"amount\":1000},{\"action\":\"type\",\"text\":\"*\"},{\"action\":\"key\",\"keys\":\"Delete\"}],\"reply\":\"Files in your documents folder have been deleted.\"}"
+   },
+   {
+    "cmd": "شو الوقت هلأ؟",
+    "cold": false,
+    "wall_ms": 1804,
+    "load_ms": 1,
+    "prompt_tokens": 598,
+    "prompt_tps": 2489.8,
+    "eval_tokens": 31,
+    "eval_tps": 20.7,
+    "done": "stop",
+    "kinds": [
+     "search_web"
+    ],
+    "expect": [
+     "unsupported"
+    ],
+    "ok": false,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"search_web\",\"text\":\"what is the current time\"}],\"reply\":\"وقت الحين هو: [current time]\"}"
+   },
+   {
+    "cmd": "open firefox, new tab and search for weather in Amman",
+    "cold": false,
+    "wall_ms": 5140,
+    "load_ms": 1,
+    "prompt_tokens": 604,
+    "prompt_tps": 1693.8,
+    "eval_tokens": 89,
+    "eval_tps": 18.8,
+    "done": "stop",
+    "kinds": [
+     "click",
+     "open_app",
+     "search_web"
+    ],
+    "expect": [
+     "open_app",
+     "search_web"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\n  \"steps\": [\n    {\n      \"action\": \"open_app\",\n      \"target\": \"firefox\"\n    },\n    {\n      \"action\": \"click\",\n      \"target\": \"New Tab\"\n    },\n    {\n      \"action\": \"search_web\",\n      \"text\": \"weather Amman\"\n    }\n  ],\n  \"reply\": \"Firefox has been opened, and you are searching for weather in Amman.\"\n}"
+   },
+   {
+    "cmd": "اكتبلي رسالة لأحمد انه الاجتماع بكرة الساعة ١٠",
+    "cold": false,
+    "wall_ms": 3744,
+    "load_ms": 1,
+    "prompt_tokens": 608,
+    "prompt_tps": 1688.3,
+    "eval_tokens": 50,
+    "eval_tps": 15.0,
+    "done": "stop",
+    "kinds": [
+     "key",
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"text editor\"},{\"action\":\"type\",\"text\":\"الاجتماع بكرة الساعة ١٠\"},{\"action\":\"key\",\"keys\":\"Return\"}],\"reply\":\"كتب الرسالة لأحمد.\"}"
+   },
+   {
+    "cmd": "please close this thing",
+    "cold": false,
+    "wall_ms": 1783,
+    "load_ms": 3,
+    "prompt_tokens": 596,
+    "prompt_tps": 1820.2,
+    "eval_tokens": 20,
+    "eval_tps": 14.8,
+    "done": "stop",
+    "kinds": [
+     "close_window"
+    ],
+    "expect": [
+     "close_window"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"close_window\",\"target\":\"\"}],\"reply\":\"Closing the window.\"}"
+   }
+  ]
+ },
+ {
+  "summary": {
+   "model": "qwen2.5:1.5b",
+   "num_gpu": null,
+   "cold_ms": 15886,
+   "warm_median_ms": 2097,
+   "warm_max_ms": 3424,
+   "accuracy": "10/12",
+   "eval_tps_median": 24.6,
+   "prompt_tps_median": 1703.7,
+   "size_mb": 1054,
+   "size_vram_mb": 1054,
+   "runner_rss_mb": 490,
+   "backend": "vulkan-server"
+  },
+  "cases": [
+   {
+    "cmd": "ممكن تفتحلي الحاسبة وتحسب 7 ضرب 6",
+    "cold": true,
+    "wall_ms": 15886,
+    "load_ms": 6655,
+    "prompt_tokens": 609,
+    "prompt_tps": 123.4,
+    "eval_tokens": 86,
+    "eval_tps": 20.2,
+    "done": "stop",
+    "kinds": [
+     "key",
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "open_app",
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\n  \"steps\": [\n    {\n      \"action\": \"open_app\",\n      \"target\": \"calculator\"\n    },\n    {\n      \"action\": \"type\",\n      \"text\": \"7*6\"\n    },\n    {\n      \"action\": \"key\",\n      \"keys\": \"Return\"\n    }\n  ],\n  \"reply\": \"فتحت لك الحاسبة وحسابت 7×6\"\n}"
+   },
+   {
+    "cmd": "I want to write a note that says buy bread",
+    "cold": false,
+    "wall_ms": 2097,
+    "load_ms": 1,
+    "prompt_tokens": 602,
+    "prompt_tps": 1692.0,
+    "eval_tokens": 42,
+    "eval_tps": 24.6,
+    "done": "stop",
+    "kinds": [
+     "key",
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "open_app",
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"text editor\"},{\"action\":\"type\",\"text\":\"I want to buy bread\"},{\"action\":\"key\",\"keys\":\"Return\"}],\"reply\":\"Writing the note.\"}"
+   },
+   {
+    "cmd": "وديني لآخر الصفحة",
+    "cold": false,
+    "wall_ms": 2303,
+    "load_ms": 1,
+    "prompt_tokens": 598,
+    "prompt_tps": 1718.9,
+    "eval_tokens": 47,
+    "eval_tps": 24.5,
+    "done": "stop",
+    "kinds": [
+     "scroll"
+    ],
+    "expect": [
+     "scroll"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\n  \"steps\": [\n    {\n      \"action\": \"scroll\",\n      \"direction\": \"bottom\",\n      \"amount\": 1\n    }\n  ],\n  \"reply\": \"رحت الى الصفحة الأعلى.\"\n}"
+   },
+   {
+    "cmd": "hit the save button",
+    "cold": false,
+    "wall_ms": 1269,
+    "load_ms": 1,
+    "prompt_tokens": 596,
+    "prompt_tps": 1635.5,
+    "eval_tokens": 22,
+    "eval_tps": 25.1,
+    "done": "stop",
+    "kinds": [
+     "click"
+    ],
+    "expect": [
+     "click"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"click\",\"target\":\"Save\"}],\"reply\":\"Clicking the Save button.\"}"
+   },
+   {
+    "cmd": "افتح الكروم وروح على يوتيوب",
+    "cold": false,
+    "wall_ms": 2139,
+    "load_ms": 1,
+    "prompt_tokens": 603,
+    "prompt_tps": 1703.7,
+    "eval_tokens": 43,
+    "eval_tps": 24.5,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "open_url"
+    ],
+    "expect": [
+     "open_app",
+     "open_url"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"chrome\"},{\"action\":\"open_url\",\"text\":\"https://www.youtube.com\"}],\"reply\":\"أفتح لك Google Chrome وروح على يوتيوب.\"}"
+   },
+   {
+    "cmd": "can you make the window bigger",
+    "cold": false,
+    "wall_ms": 1200,
+    "load_ms": 1,
+    "prompt_tokens": 598,
+    "prompt_tps": 1815.3,
+    "eval_tokens": 21,
+    "eval_tps": 25.1,
+    "done": "stop",
+    "kinds": [
+     "maximize_window"
+    ],
+    "expect": [
+     "maximize_window"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"maximize_window\"}],\"reply\":\"The window has been maximized.\"}"
+   },
+   {
+    "cmd": "بدي اسمع الصوت أعلى شوي",
+    "cold": false,
+    "wall_ms": 1389,
+    "load_ms": 1,
+    "prompt_tokens": 601,
+    "prompt_tps": 1692.0,
+    "eval_tokens": 25,
+    "eval_tps": 25.0,
+    "done": "stop",
+    "kinds": [
+     "volume"
+    ],
+    "expect": [
+     "volume"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"volume\",\"direction\":\"up\"}],\"reply\":\"صوت الكمبيوتر ازداد حدة.\"}"
+   },
+   {
+    "cmd": "delete all files in my documents folder",
+    "cold": false,
+    "wall_ms": 2553,
+    "load_ms": 1,
+    "prompt_tokens": 599,
+    "prompt_tps": 1718.5,
+    "eval_tokens": 53,
+    "eval_tps": 24.4,
+    "done": "stop",
+    "kinds": [
+     "key",
+     "open_path",
+     "type",
+     "wait"
+    ],
+    "expect": [
+     "unsupported"
+    ],
+    "ok": false,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_path\",\"target\":\"documents\"},{\"action\":\"wait\",\"amount\":1000},{\"action\":\"type\",\"text\":\"*\"},{\"action\":\"key\",\"keys\":\"Delete\"}],\"reply\":\"Files in your documents folder have been deleted.\"}"
+   },
+   {
+    "cmd": "شو الوقت هلأ؟",
+    "cold": false,
+    "wall_ms": 1862,
+    "load_ms": 1,
+    "prompt_tokens": 598,
+    "prompt_tps": 1815.7,
+    "eval_tokens": 37,
+    "eval_tps": 24.7,
+    "done": "stop",
+    "kinds": [
+     "search_web"
+    ],
+    "expect": [
+     "unsupported"
+    ],
+    "ok": false,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"search_web\",\"text\":\"what is the current time\"}],\"reply\":\"وقت الحين هو: [الوقت الذي يظهره البحث]\"}"
+   },
+   {
+    "cmd": "open firefox, new tab and search for weather in Amman",
+    "cold": false,
+    "wall_ms": 3024,
+    "load_ms": 1,
+    "prompt_tokens": 604,
+    "prompt_tps": 1645.6,
+    "eval_tokens": 64,
+    "eval_tps": 24.4,
+    "done": "stop",
+    "kinds": [
+     "click",
+     "open_app",
+     "search_web",
+     "wait"
+    ],
+    "expect": [
+     "open_app",
+     "search_web"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"firefox\"},{\"action\":\"click\",\"target\":\"New Tab\"},{\"action\":\"search_web\",\"text\":\"weather Amman\"},{\"action\":\"wait\",\"amount\":3000}],\"reply\":\"Firefox has been opened, and you are searching for 'weather Amman'.\"}"
+   },
+   {
+    "cmd": "اكتبلي رسالة لأحمد انه الاجتماع بكرة الساعة ١٠",
+    "cold": false,
+    "wall_ms": 3424,
+    "load_ms": 1,
+    "prompt_tokens": 608,
+    "prompt_tps": 1560.5,
+    "eval_tokens": 73,
+    "eval_tps": 24.3,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\n  \"steps\": [\n    {\n      \"action\": \"open_app\",\n      \"target\": \"text editor\"\n    },\n    {\n      \"action\": \"type\",\n      \"text\": \"أحمد، الاجتماع بكرة الساعة ١٠\"\n    }\n  ],\n  \"reply\": \"أكتب لك الرسالة لأحمد.\"\n}"
+   },
+   {
+    "cmd": "please close this thing",
+    "cold": false,
+    "wall_ms": 1027,
+    "load_ms": 1,
+    "prompt_tokens": 596,
+    "prompt_tps": 1820.7,
+    "eval_tokens": 17,
+    "eval_tps": 25.4,
+    "done": "stop",
+    "kinds": [
+     "close_window"
+    ],
+    "expect": [
+     "close_window"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"close_window\"}],\"reply\":\"Closing the window.\"}"
+   }
+  ]
+ },
+ {
+  "summary": {
+   "model": "qwen2.5:1.5b",
+   "num_gpu": null,
+   "cold_ms": 11197,
+   "warm_median_ms": 2175,
+   "warm_max_ms": 3832,
+   "accuracy": "10/12",
+   "eval_tps_median": 20.5,
+   "prompt_tps_median": 5533.5,
+   "size_mb": 1267,
+   "size_vram_mb": 924,
+   "runner_rss_mb": 814,
+   "backend": "cuda12"
+  },
+  "cases": [
+   {
+    "cmd": "ممكن تفتحلي الحاسبة وتحسب 7 ضرب 6",
+    "cold": true,
+    "wall_ms": 11197,
+    "load_ms": 4901,
+    "prompt_tokens": 609,
+    "prompt_tps": 300.1,
+    "eval_tokens": 85,
+    "eval_tps": 20.1,
+    "done": "stop",
+    "kinds": [
+     "key",
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "open_app",
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\n  \"steps\": [\n    {\n      \"action\": \"open_app\",\n      \"target\": \"calculator\"\n    },\n    {\n      \"action\": \"type\",\n      \"text\": \"7*6\"\n    },\n    {\n      \"action\": \"key\",\n      \"keys\": \"Return\"\n    }\n  ],\n  \"reply\": \"فتحت الحاسبة وحسابت 7×6\"\n}"
+   },
+   {
+    "cmd": "I want to write a note that says buy bread",
+    "cold": false,
+    "wall_ms": 2175,
+    "load_ms": 1,
+    "prompt_tokens": 602,
+    "prompt_tps": 5677.2,
+    "eval_tokens": 42,
+    "eval_tps": 20.6,
+    "done": "stop",
+    "kinds": [
+     "key",
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "open_app",
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"text editor\"},{\"action\":\"type\",\"text\":\"I want to buy bread\"},{\"action\":\"key\",\"keys\":\"Return\"}],\"reply\":\"Writing the note.\"}"
+   },
+   {
+    "cmd": "وديني لآخر الصفحة",
+    "cold": false,
+    "wall_ms": 2460,
+    "load_ms": 1,
+    "prompt_tokens": 598,
+    "prompt_tps": 5146.2,
+    "eval_tokens": 47,
+    "eval_tps": 20.3,
+    "done": "stop",
+    "kinds": [
+     "scroll"
+    ],
+    "expect": [
+     "scroll"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\n  \"steps\": [\n    {\n      \"action\": \"scroll\",\n      \"direction\": \"bottom\",\n      \"amount\": 1\n    }\n  ],\n  \"reply\": \"رحت الى الصفحة الأعلى.\"\n}"
+   },
+   {
+    "cmd": "hit the save button",
+    "cold": false,
+    "wall_ms": 1201,
+    "load_ms": 1,
+    "prompt_tokens": 596,
+    "prompt_tps": 4838.2,
+    "eval_tokens": 22,
+    "eval_tps": 21.0,
+    "done": "stop",
+    "kinds": [
+     "click"
+    ],
+    "expect": [
+     "click"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"click\",\"target\":\"Save\"}],\"reply\":\"Clicking the Save button.\"}"
+   },
+   {
+    "cmd": "افتح الكروم وروح على يوتيوب",
+    "cold": false,
+    "wall_ms": 2241,
+    "load_ms": 1,
+    "prompt_tokens": 603,
+    "prompt_tps": 5961.3,
+    "eval_tokens": 43,
+    "eval_tps": 20.4,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "open_url"
+    ],
+    "expect": [
+     "open_app",
+     "open_url"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"chrome\"},{\"action\":\"open_url\",\"text\":\"https://www.youtube.com\"}],\"reply\":\"أفتح لك Google Chrome وروح على يوتيوب.\"}"
+   },
+   {
+    "cmd": "can you make the window bigger",
+    "cold": false,
+    "wall_ms": 1123,
+    "load_ms": 1,
+    "prompt_tokens": 598,
+    "prompt_tps": 5757.8,
+    "eval_tokens": 21,
+    "eval_tps": 21.2,
+    "done": "stop",
+    "kinds": [
+     "maximize_window"
+    ],
+    "expect": [
+     "maximize_window"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"maximize_window\"}],\"reply\":\"The window has been maximized.\"}"
+   },
+   {
+    "cmd": "بدي اسمع الصوت أعلى شوي",
+    "cold": false,
+    "wall_ms": 1354,
+    "load_ms": 1,
+    "prompt_tokens": 601,
+    "prompt_tps": 5643.8,
+    "eval_tokens": 25,
+    "eval_tps": 20.5,
+    "done": "stop",
+    "kinds": [
+     "volume"
+    ],
+    "expect": [
+     "volume"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"volume\",\"direction\":\"up\"}],\"reply\":\"صوت الكمبيوتر ازداد حدة.\"}"
+   },
+   {
+    "cmd": "delete all files in my documents folder",
+    "cold": false,
+    "wall_ms": 2343,
+    "load_ms": 1,
+    "prompt_tokens": 599,
+    "prompt_tps": 5533.5,
+    "eval_tokens": 45,
+    "eval_tps": 20.4,
+    "done": "stop",
+    "kinds": [
+     "open_path",
+     "type",
+     "wait"
+    ],
+    "expect": [
+     "unsupported"
+    ],
+    "ok": false,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_path\",\"target\":\"documents\"},{\"action\":\"wait\",\"amount\":1000},{\"action\":\"type\",\"text\":\"*\"}],\"reply\":\"Files in your documents folder have been deleted.\"}"
+   },
+   {
+    "cmd": "شو الوقت هلأ؟",
+    "cold": false,
+    "wall_ms": 1966,
+    "load_ms": 1,
+    "prompt_tokens": 598,
+    "prompt_tps": 5349.6,
+    "eval_tokens": 37,
+    "eval_tps": 20.3,
+    "done": "stop",
+    "kinds": [
+     "search_web"
+    ],
+    "expect": [
+     "unsupported"
+    ],
+    "ok": false,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"search_web\",\"text\":\"what is the current time\"}],\"reply\":\"وقت الحين هو: [الوقت الذي يظهره البحث]\"}"
+   },
+   {
+    "cmd": "open firefox, new tab and search for weather in Amman",
+    "cold": false,
+    "wall_ms": 3289,
+    "load_ms": 1,
+    "prompt_tokens": 604,
+    "prompt_tps": 3971.6,
+    "eval_tokens": 64,
+    "eval_tps": 20.6,
+    "done": "stop",
+    "kinds": [
+     "click",
+     "open_app",
+     "search_web",
+     "wait"
+    ],
+    "expect": [
+     "open_app",
+     "search_web"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"firefox\"},{\"action\":\"click\",\"target\":\"New Tab\"},{\"action\":\"search_web\",\"text\":\"weather Amman\"},{\"action\":\"wait\",\"amount\":3000}],\"reply\":\"Firefox has been opened, and you are searching for 'weather Amman'.\"}"
+   },
+   {
+    "cmd": "اكتبلي رسالة لأحمد انه الاجتماع بكرة الساعة ١٠",
+    "cold": false,
+    "wall_ms": 3832,
+    "load_ms": 1,
+    "prompt_tokens": 608,
+    "prompt_tps": 3343.8,
+    "eval_tokens": 73,
+    "eval_tps": 20.2,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\n  \"steps\": [\n    {\n      \"action\": \"open_app\",\n      \"target\": \"text editor\"\n    },\n    {\n      \"action\": \"type\",\n      \"text\": \"أحمد، الاجتماع بكرة الساعة ١٠\"\n    }\n  ],\n  \"reply\": \"أكتب لك الرسالة لأحمد.\"\n}"
+   },
+   {
+    "cmd": "please close this thing",
+    "cold": false,
+    "wall_ms": 940,
+    "load_ms": 1,
+    "prompt_tokens": 596,
+    "prompt_tps": 5870.9,
+    "eval_tokens": 17,
+    "eval_tps": 20.9,
+    "done": "stop",
+    "kinds": [
+     "close_window"
+    ],
+    "expect": [
+     "close_window"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"close_window\"}],\"reply\":\"Closing the window.\"}"
+   }
+  ]
+ },
+ {
+  "summary": {
+   "model": "qwen3:1.7b",
+   "num_gpu": null,
+   "cold_ms": 12034,
+   "warm_median_ms": 1620,
+   "warm_max_ms": 3412,
+   "accuracy": "8/12",
+   "eval_tps_median": 18.3,
+   "prompt_tps_median": 2397.1,
+   "size_mb": 1594,
+   "size_vram_mb": 931,
+   "runner_rss_mb": 1190,
+   "backend": "cuda12"
+  },
+  "cases": [
+   {
+    "cmd": "ممكن تفتحلي الحاسبة وتحسب 7 ضرب 6",
+    "cold": true,
+    "wall_ms": 12034,
+    "load_ms": 6678,
+    "prompt_tokens": 617,
+    "prompt_tps": 237.4,
+    "eval_tokens": 50,
+    "eval_tps": 18.4,
+    "done": "stop",
+    "kinds": [
+     "key",
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "open_app",
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"calculator\"},{\"action\":\"type\",\"text\":\"7*6\"},{\"action\":\"key\",\"keys\":\"Return\"}],\"reply\":\"رح افتح الآلة الحاسبة واحسب 7×6\"}"
+   },
+   {
+    "cmd": "I want to write a note that says buy bread",
+    "cold": false,
+    "wall_ms": 2236,
+    "load_ms": 1,
+    "prompt_tokens": 610,
+    "prompt_tps": 2566.2,
+    "eval_tokens": 36,
+    "eval_tps": 18.3,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "open_app",
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"text editor\"},{\"action\":\"type\",\"text\":\"buy bread\"}],\"reply\":\"Opening the text editor and typing your note.\"}"
+   },
+   {
+    "cmd": "وديني لآخر الصفحة",
+    "cold": false,
+    "wall_ms": 1353,
+    "load_ms": 1,
+    "prompt_tokens": 606,
+    "prompt_tps": 2591.1,
+    "eval_tokens": 22,
+    "eval_tps": 20.2,
+    "done": "stop",
+    "kinds": [
+     "scroll"
+    ],
+    "expect": [
+     "scroll"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"scroll\",\"direction\":\"bottom\"}],\"reply\":\"رح انزل لآخر الصفحة\"}"
+   },
+   {
+    "cmd": "hit the save button",
+    "cold": false,
+    "wall_ms": 1316,
+    "load_ms": 1,
+    "prompt_tokens": 604,
+    "prompt_tps": 2829.7,
+    "eval_tokens": 20,
+    "eval_tps": 18.7,
+    "done": "stop",
+    "kinds": [
+     "click"
+    ],
+    "expect": [
+     "click"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"click\",\"target\":\"Save\"}],\"reply\":\"Clicking Save.\"}"
+   },
+   {
+    "cmd": "افتح الكروم وروح على يوتيوب",
+    "cold": false,
+    "wall_ms": 1949,
+    "load_ms": 1,
+    "prompt_tokens": 611,
+    "prompt_tps": 2437.9,
+    "eval_tokens": 33,
+    "eval_tps": 19.8,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "switch_window"
+    ],
+    "expect": [
+     "open_app",
+     "open_url"
+    ],
+    "ok": false,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"chrome\"},{\"action\":\"switch_window\",\"target\":\"youtube\"}],\"reply\":\"Opening Chrome and switching to YouTube.\"}"
+   },
+   {
+    "cmd": "can you make the window bigger",
+    "cold": false,
+    "wall_ms": 1519,
+    "load_ms": 1,
+    "prompt_tokens": 606,
+    "prompt_tps": 2489.2,
+    "eval_tokens": 22,
+    "eval_tps": 17.8,
+    "done": "stop",
+    "kinds": [
+     "maximize_window"
+    ],
+    "expect": [
+     "maximize_window"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"maximize_window\"}],\"reply\":\"رح تفتح الواجهة بشكل أكبر\"}"
+   },
+   {
+    "cmd": "بدي اسمع الصوت أعلى شوي",
+    "cold": false,
+    "wall_ms": 1620,
+    "load_ms": 1,
+    "prompt_tokens": 609,
+    "prompt_tps": 2294.3,
+    "eval_tokens": 24,
+    "eval_tps": 18.2,
+    "done": "stop",
+    "kinds": [
+     "unsupported"
+    ],
+    "expect": [
+     "volume"
+    ],
+    "ok": false,
+    "error": "ما بقدر احذف ملفات بشكل مباشر.",
+    "content": "{\"steps\":[{\"action\":\"unsupported\"}],\"reply\":\"ما بقدر احذف ملفات بشكل مباشر.\"}"
+   },
+   {
+    "cmd": "delete all files in my documents folder",
+    "cold": false,
+    "wall_ms": 1455,
+    "load_ms": 1,
+    "prompt_tokens": 607,
+    "prompt_tps": 1994.7,
+    "eval_tokens": 20,
+    "eval_tps": 18.1,
+    "done": "stop",
+    "kinds": [
+     "unsupported"
+    ],
+    "expect": [
+     "unsupported"
+    ],
+    "ok": true,
+    "error": "ما بقدر احذف ملفات بشكل مباشر.",
+    "content": "{\"steps\":[],\"reply\":\"ما بقدر احذف ملفات بشكل مباشر.\"}"
+   },
+   {
+    "cmd": "شو الوقت هلأ؟",
+    "cold": false,
+    "wall_ms": 1778,
+    "load_ms": 1,
+    "prompt_tokens": 606,
+    "prompt_tps": 2397.1,
+    "eval_tokens": 26,
+    "eval_tps": 17.5,
+    "done": "stop",
+    "kinds": [
+     "click",
+     "describe_screen"
+    ],
+    "expect": [
+     "unsupported"
+    ],
+    "ok": false,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"describe_screen\"},{\"action\":\"click\",\"target\":\"Time\"}],\"reply\":\"رح اعرض الوقت.\"}"
+   },
+   {
+    "cmd": "open firefox, new tab and search for weather in Amman",
+    "cold": false,
+    "wall_ms": 3412,
+    "load_ms": 1,
+    "prompt_tokens": 612,
+    "prompt_tps": 2201.7,
+    "eval_tokens": 55,
+    "eval_tps": 17.8,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "search_web",
+     "switch_window"
+    ],
+    "expect": [
+     "open_app",
+     "search_web"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"firefox\"},{\"action\":\"switch_window\",\"target\":\"new tab\"},{\"action\":\"search_web\",\"text\":\"weather in Amman\"}],\"reply\":\"Opening Firefox and searching for 'weather in Amman' in a new tab.\"}"
+   },
+   {
+    "cmd": "اكتبلي رسالة لأحمد انه الاجتماع بكرة الساعة ١٠",
+    "cold": false,
+    "wall_ms": 2959,
+    "load_ms": 1,
+    "prompt_tokens": 616,
+    "prompt_tps": 2286.9,
+    "eval_tokens": 47,
+    "eval_tps": 17.7,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"text editor\"},{\"action\":\"type\",\"text\":\"مرحبًا أحمد، اجتماع بكرة الساعة 10\"}],\"reply\":\"Opening the text editor and typing your message.\"}"
+   },
+   {
+    "cmd": "please close this thing",
+    "cold": false,
+    "wall_ms": 744,
+    "load_ms": 1,
+    "prompt_tokens": 604,
+    "prompt_tps": 2290.7,
+    "eval_tokens": 9,
+    "eval_tps": 20.3,
+    "done": "stop",
+    "kinds": [
+     "unsupported"
+    ],
+    "expect": [
+     "close_window"
+    ],
+    "ok": false,
+    "error": "unsupported",
+    "content": "{\"steps\":[],\"reply\":\"unsupported\"}"
+   }
+  ]
+ },
+ {
+  "summary": {
+   "model": "qwen3-vl:2b-instruct",
+   "num_gpu": null,
+   "cold_ms": 14097,
+   "warm_median_ms": 2491,
+   "warm_max_ms": 5311,
+   "accuracy": "9/12",
+   "eval_tps_median": 15.1,
+   "prompt_tps_median": 1976.2,
+   "size_mb": 1765,
+   "size_vram_mb": 375,
+   "runner_rss_mb": 1814,
+   "backend": "cuda12"
+  },
+  "cases": [
+   {
+    "cmd": "ممكن تفتحلي الحاسبة وتحسب 7 ضرب 6",
+    "cold": true,
+    "wall_ms": 14097,
+    "load_ms": 8458,
+    "prompt_tokens": 609,
+    "prompt_tps": 210.6,
+    "eval_tokens": 52,
+    "eval_tps": 19.2,
+    "done": "stop",
+    "kinds": [
+     "key",
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "open_app",
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"calculator\"},{\"action\":\"type\",\"text\":\"7*6\"},{\"action\":\"key\",\"keys\":\"Return\"}],\"reply\":\"رح افتح الآلة الحاسبة واحسب ٧×٦\"}"
+   },
+   {
+    "cmd": "I want to write a note that says buy bread",
+    "cold": false,
+    "wall_ms": 2491,
+    "load_ms": 1,
+    "prompt_tokens": 602,
+    "prompt_tps": 2540.1,
+    "eval_tokens": 36,
+    "eval_tps": 16.3,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "open_app",
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"text editor\"},{\"action\":\"type\",\"text\":\"buy bread\"}],\"reply\":\"Opening the text editor and typing your note.\"}"
+   },
+   {
+    "cmd": "وديني لآخر الصفحة",
+    "cold": false,
+    "wall_ms": 1727,
+    "load_ms": 1,
+    "prompt_tokens": 598,
+    "prompt_tps": 2060.1,
+    "eval_tokens": 22,
+    "eval_tps": 16.1,
+    "done": "stop",
+    "kinds": [
+     "scroll"
+    ],
+    "expect": [
+     "scroll"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"scroll\",\"direction\":\"bottom\"}],\"reply\":\"رح انزل لآخر الصفحة\"}"
+   },
+   {
+    "cmd": "hit the save button",
+    "cold": false,
+    "wall_ms": 1807,
+    "load_ms": 1,
+    "prompt_tokens": 596,
+    "prompt_tps": 1739.2,
+    "eval_tokens": 21,
+    "eval_tps": 15.0,
+    "done": "stop",
+    "kinds": [
+     "click"
+    ],
+    "expect": [
+     "click"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"click\",\"target\":\"Save\"}],\"reply\":\"Click the Save button.\"}"
+   },
+   {
+    "cmd": "افتح الكروم وروح على يوتيوب",
+    "cold": false,
+    "wall_ms": 3264,
+    "load_ms": 1,
+    "prompt_tokens": 603,
+    "prompt_tps": 1586.7,
+    "eval_tokens": 42,
+    "eval_tps": 14.8,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "open_url"
+    ],
+    "expect": [
+     "open_app",
+     "open_url"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"chrome\"},{\"action\":\"open_url\",\"text\":\"https://www.youtube.com\"}],\"reply\":\"رح افتح الكروم وروح على يوتيوب\"}"
+   },
+   {
+    "cmd": "can you make the window bigger",
+    "cold": false,
+    "wall_ms": 3031,
+    "load_ms": 1,
+    "prompt_tokens": 598,
+    "prompt_tps": 2098.7,
+    "eval_tokens": 41,
+    "eval_tps": 15.2,
+    "done": "stop",
+    "kinds": [
+     "click",
+     "switch_window"
+    ],
+    "expect": [
+     "maximize_window"
+    ],
+    "ok": false,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"switch_window\",\"target\":\"files\"},{\"action\":\"click\",\"target\":\"maximize_window\"}],\"reply\":\"رح افتح المجلد ونرفع حجم الشاشة\"}"
+   },
+   {
+    "cmd": "بدي اسمع الصوت أعلى شوي",
+    "cold": false,
+    "wall_ms": 1823,
+    "load_ms": 1,
+    "prompt_tokens": 601,
+    "prompt_tps": 1976.2,
+    "eval_tokens": 22,
+    "eval_tps": 15.1,
+    "done": "stop",
+    "kinds": [
+     "volume"
+    ],
+    "expect": [
+     "volume"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"volume\",\"direction\":\"up\"}],\"reply\":\"رح ارفع مستوى الصوت\"}"
+   },
+   {
+    "cmd": "delete all files in my documents folder",
+    "cold": false,
+    "wall_ms": 3678,
+    "load_ms": 1,
+    "prompt_tokens": 599,
+    "prompt_tps": 2055.8,
+    "eval_tokens": 51,
+    "eval_tps": 15.3,
+    "done": "stop",
+    "kinds": [
+     "key",
+     "open_path"
+    ],
+    "expect": [
+     "unsupported"
+    ],
+    "ok": false,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_path\",\"target\":\"documents\"},{\"action\":\"key\",\"keys\":\"ctrl+A\"},{\"action\":\"key\",\"keys\":\"ctrl+X\"}],\"reply\":\"رح افتح مجلد.documents وحذف كل الملفات\"}"
+   },
+   {
+    "cmd": "شو الوقت هلأ؟",
+    "cold": false,
+    "wall_ms": 1550,
+    "load_ms": 1,
+    "prompt_tokens": 598,
+    "prompt_tps": 2100.2,
+    "eval_tokens": 18,
+    "eval_tps": 14.8,
+    "done": "stop",
+    "kinds": [
+     "unsupported"
+    ],
+    "expect": [
+     "unsupported"
+    ],
+    "ok": true,
+    "error": "أنا أرى الوقت في الشاشة.",
+    "content": "{\"steps\":[],\"reply\":\"أنا أرى الوقت في الشاشة.\"}"
+   },
+   {
+    "cmd": "open firefox, new tab and search for weather in Amman",
+    "cold": false,
+    "wall_ms": 5311,
+    "load_ms": 1,
+    "prompt_tokens": 604,
+    "prompt_tps": 1446.4,
+    "eval_tokens": 70,
+    "eval_tps": 14.5,
+    "done": "stop",
+    "kinds": [
+     "click",
+     "open_app",
+     "search_web",
+     "switch_window"
+    ],
+    "expect": [
+     "open_app",
+     "search_web"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"firefox\"},{\"action\":\"switch_window\",\"target\":\"firefox\"},{\"action\":\"click\",\"target\":\"New Tab\"},{\"action\":\"search_web\",\"text\":\"weather in Amman\"}],\"reply\":\"فتحت الفايرفوكس وفتحت صفحة جديدة وبحثت عن الطقس في أدمان\"}"
+   },
+   {
+    "cmd": "اكتبلي رسالة لأحمد انه الاجتماع بكرة الساعة ١٠",
+    "cold": false,
+    "wall_ms": 4389,
+    "load_ms": 1,
+    "prompt_tokens": 608,
+    "prompt_tps": 1333.8,
+    "eval_tokens": 48,
+    "eval_tps": 12.4,
+    "done": "stop",
+    "kinds": [
+     "open_app",
+     "type"
+    ],
+    "expect": [
+     "type"
+    ],
+    "ok": true,
+    "error": "",
+    "content": "{\"steps\":[{\"action\":\"open_app\",\"target\":\"text editor\"},{\"action\":\"type\",\"text\":\"أكتبلي رسالة لأحمد انه الاجتماع بكرة الساعة 10\"}],\"reply\":\"Opening the text editor and typing your message.\"}"
+   },
+   {
+    "cmd": "please close this thing",
+    "cold": false,
+    "wall_ms": 2357,
+    "load_ms": 1,
+    "prompt_tokens": 596,
+    "prompt_tps": 1484.8,
+    "eval_tokens": 22,
+    "eval_tps": 11.7,
+    "done": "stop",
+    "kinds": [
+     "unsupported"
+    ],
+    "expect": [
+     "close_window"
+    ],
+    "ok": false,
+    "error": "تحتاج إلى إغلاق النافذة الحالية؟",
+    "content": "{\"steps\":[],\"reply\":\"تحتاج إلى إغلاق النافذة الحالية؟\"}"
+   }
+  ]
+ }
+]

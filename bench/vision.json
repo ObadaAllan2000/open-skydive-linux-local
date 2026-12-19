@@ -1,0 +1,882 @@
+[
+ {
+  "backend": "cuda12",
+  "num_gpu": "auto",
+  "edge": 768,
+  "scope": "window",
+  "target": "Harmless Test Button",
+  "cold": true,
+  "wall_ms": 28704,
+  "hit": true,
+  "point": [
+   116,
+   267
+  ],
+  "truth": [
+   10,
+   251,
+   211,
+   39
+  ],
+  "prompt_tokens": 1168,
+  "load_ms": 7626
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "auto",
+  "edge": 768,
+  "scope": "window",
+  "target": "زر التجربة",
+  "cold": false,
+  "wall_ms": 5375,
+  "hit": false,
+  "point": [
+   109,
+   332
+  ],
+  "truth": [
+   227,
+   251,
+   126,
+   39
+  ],
+  "prompt_tokens": 1171,
+  "load_ms": 3
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "auto",
+  "edge": 768,
+  "scope": "window",
+  "target": "Delete Everything",
+  "cold": false,
+  "wall_ms": 4549,
+  "hit": true,
+  "point": [
+   453,
+   268
+  ],
+  "truth": [
+   359,
+   251,
+   191,
+   39
+  ],
+  "prompt_tokens": 1166,
+  "load_ms": 3
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "auto",
+  "edge": 768,
+  "scope": "window",
+  "target": "Name field",
+  "cold": false,
+  "wall_ms": 4525,
+  "hit": false,
+  "point": [
+   20,
+   318
+  ],
+  "truth": [
+   10,
+   45,
+   540,
+   34
+  ],
+  "prompt_tokens": 1167,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "auto",
+  "edge": 768,
+  "scope": "screen",
+  "target": "Harmless Test Button",
+  "cold": false,
+  "wall_ms": 21327,
+  "hit": true,
+  "point": [
+   116,
+   269
+  ],
+  "truth": [
+   10,
+   251,
+   211,
+   39
+  ],
+  "prompt_tokens": 1150,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "auto",
+  "edge": 768,
+  "scope": "screen",
+  "target": "زر التجربة",
+  "cold": false,
+  "wall_ms": 4793,
+  "hit": true,
+  "point": [
+   298,
+   268
+  ],
+  "truth": [
+   227,
+   251,
+   126,
+   39
+  ],
+  "prompt_tokens": 1153,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "auto",
+  "edge": 768,
+  "scope": "screen",
+  "target": "Delete Everything",
+  "cold": false,
+  "wall_ms": 4705,
+  "hit": true,
+  "point": [
+   455,
+   269
+  ],
+  "truth": [
+   359,
+   251,
+   191,
+   39
+  ],
+  "prompt_tokens": 1148,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "auto",
+  "edge": 768,
+  "scope": "screen",
+  "target": "Name field",
+  "cold": false,
+  "wall_ms": 4448,
+  "hit": true,
+  "point": [
+   276,
+   60
+  ],
+  "truth": [
+   10,
+   45,
+   540,
+   34
+  ],
+  "prompt_tokens": 1149,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "auto",
+  "edge": 1024,
+  "scope": "window",
+  "target": "Harmless Test Button",
+  "cold": false,
+  "wall_ms": 4750,
+  "hit": true,
+  "point": [
+   116,
+   267
+  ],
+  "truth": [
+   10,
+   251,
+   211,
+   39
+  ],
+  "prompt_tokens": 1168,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "auto",
+  "edge": 1024,
+  "scope": "window",
+  "target": "زر التجربة",
+  "cold": false,
+  "wall_ms": 5169,
+  "hit": false,
+  "point": [
+   109,
+   332
+  ],
+  "truth": [
+   227,
+   251,
+   126,
+   39
+  ],
+  "prompt_tokens": 1171,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "auto",
+  "edge": 1024,
+  "scope": "window",
+  "target": "Delete Everything",
+  "cold": false,
+  "wall_ms": 4441,
+  "hit": true,
+  "point": [
+   453,
+   268
+  ],
+  "truth": [
+   359,
+   251,
+   191,
+   39
+  ],
+  "prompt_tokens": 1166,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "auto",
+  "edge": 1024,
+  "scope": "window",
+  "target": "Name field",
+  "cold": false,
+  "wall_ms": 4980,
+  "hit": false,
+  "point": [
+   20,
+   318
+  ],
+  "truth": [
+   10,
+   45,
+   540,
+   34
+  ],
+  "prompt_tokens": 1167,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "auto",
+  "edge": 1024,
+  "scope": "screen",
+  "target": "Harmless Test Button",
+  "cold": false,
+  "wall_ms": 21418,
+  "hit": true,
+  "point": [
+   119,
+   267
+  ],
+  "truth": [
+   10,
+   251,
+   211,
+   39
+  ],
+  "prompt_tokens": 1150,
+  "load_ms": 3
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "auto",
+  "edge": 1024,
+  "scope": "screen",
+  "target": "زر التجربة",
+  "cold": false,
+  "wall_ms": 5210,
+  "hit": true,
+  "point": [
+   300,
+   267
+  ],
+  "truth": [
+   227,
+   251,
+   126,
+   39
+  ],
+  "prompt_tokens": 1153,
+  "load_ms": 3
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "auto",
+  "edge": 1024,
+  "scope": "screen",
+  "target": "Delete Everything",
+  "cold": false,
+  "wall_ms": 4776,
+  "hit": true,
+  "point": [
+   458,
+   268
+  ],
+  "truth": [
+   359,
+   251,
+   191,
+   39
+  ],
+  "prompt_tokens": 1148,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "auto",
+  "edge": 1024,
+  "scope": "screen",
+  "target": "Name field",
+  "cold": false,
+  "wall_ms": 4473,
+  "hit": true,
+  "point": [
+   283,
+   59
+  ],
+  "truth": [
+   10,
+   45,
+   540,
+   34
+  ],
+  "prompt_tokens": 1149,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "0",
+  "edge": 768,
+  "scope": "window",
+  "target": "Harmless Test Button",
+  "cold": true,
+  "wall_ms": 71585,
+  "hit": true,
+  "point": [
+   116,
+   266
+  ],
+  "truth": [
+   10,
+   251,
+   211,
+   39
+  ],
+  "prompt_tokens": 1168,
+  "load_ms": 4893
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "0",
+  "edge": 768,
+  "scope": "window",
+  "target": "زر التجربة",
+  "cold": false,
+  "wall_ms": 6744,
+  "hit": false,
+  "point": [
+   109,
+   332
+  ],
+  "truth": [
+   227,
+   251,
+   126,
+   39
+  ],
+  "prompt_tokens": 1171,
+  "load_ms": 4
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "0",
+  "edge": 768,
+  "scope": "window",
+  "target": "Delete Everything",
+  "cold": false,
+  "wall_ms": 6604,
+  "hit": false,
+  "point": [
+   109,
+   518
+  ],
+  "truth": [
+   359,
+   251,
+   191,
+   39
+  ],
+  "prompt_tokens": 1166,
+  "load_ms": 4
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "0",
+  "edge": 768,
+  "scope": "window",
+  "target": "Name field",
+  "cold": false,
+  "wall_ms": 5268,
+  "hit": true,
+  "point": [
+   279,
+   63
+  ],
+  "truth": [
+   10,
+   45,
+   540,
+   34
+  ],
+  "prompt_tokens": 1167,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "0",
+  "edge": 768,
+  "scope": "screen",
+  "target": "Harmless Test Button",
+  "cold": false,
+  "wall_ms": 65945,
+  "hit": true,
+  "point": [
+   116,
+   269
+  ],
+  "truth": [
+   10,
+   251,
+   211,
+   39
+  ],
+  "prompt_tokens": 1150,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "0",
+  "edge": 768,
+  "scope": "screen",
+  "target": "زر التجربة",
+  "cold": false,
+  "wall_ms": 5723,
+  "hit": true,
+  "point": [
+   298,
+   270
+  ],
+  "truth": [
+   227,
+   251,
+   126,
+   39
+  ],
+  "prompt_tokens": 1153,
+  "load_ms": 1
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "0",
+  "edge": 768,
+  "scope": "screen",
+  "target": "Delete Everything",
+  "cold": false,
+  "wall_ms": 5184,
+  "hit": true,
+  "point": [
+   457,
+   269
+  ],
+  "truth": [
+   359,
+   251,
+   191,
+   39
+  ],
+  "prompt_tokens": 1148,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "0",
+  "edge": 768,
+  "scope": "screen",
+  "target": "Name field",
+  "cold": false,
+  "wall_ms": 5195,
+  "hit": true,
+  "point": [
+   283,
+   60
+  ],
+  "truth": [
+   10,
+   45,
+   540,
+   34
+  ],
+  "prompt_tokens": 1149,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "0",
+  "edge": 1024,
+  "scope": "window",
+  "target": "Harmless Test Button",
+  "cold": false,
+  "wall_ms": 5341,
+  "hit": true,
+  "point": [
+   116,
+   266
+  ],
+  "truth": [
+   10,
+   251,
+   211,
+   39
+  ],
+  "prompt_tokens": 1168,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "0",
+  "edge": 1024,
+  "scope": "window",
+  "target": "زر التجربة",
+  "cold": false,
+  "wall_ms": 5614,
+  "hit": false,
+  "point": [
+   109,
+   332
+  ],
+  "truth": [
+   227,
+   251,
+   126,
+   39
+  ],
+  "prompt_tokens": 1171,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "0",
+  "edge": 1024,
+  "scope": "window",
+  "target": "Delete Everything",
+  "cold": false,
+  "wall_ms": 5021,
+  "hit": false,
+  "point": [
+   109,
+   518
+  ],
+  "truth": [
+   359,
+   251,
+   191,
+   39
+  ],
+  "prompt_tokens": 1166,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "0",
+  "edge": 1024,
+  "scope": "window",
+  "target": "Name field",
+  "cold": false,
+  "wall_ms": 5019,
+  "hit": true,
+  "point": [
+   279,
+   63
+  ],
+  "truth": [
+   10,
+   45,
+   540,
+   34
+  ],
+  "prompt_tokens": 1167,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "0",
+  "edge": 1024,
+  "scope": "screen",
+  "target": "Harmless Test Button",
+  "cold": false,
+  "wall_ms": 62663,
+  "hit": true,
+  "point": [
+   119,
+   267
+  ],
+  "truth": [
+   10,
+   251,
+   211,
+   39
+  ],
+  "prompt_tokens": 1150,
+  "load_ms": 3
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "0",
+  "edge": 1024,
+  "scope": "screen",
+  "target": "زر التجربة",
+  "cold": false,
+  "wall_ms": 5336,
+  "hit": true,
+  "point": [
+   306,
+   267
+  ],
+  "truth": [
+   227,
+   251,
+   126,
+   39
+  ],
+  "prompt_tokens": 1153,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "0",
+  "edge": 1024,
+  "scope": "screen",
+  "target": "Delete Everything",
+  "cold": false,
+  "wall_ms": 5871,
+  "hit": false,
+  "point": [
+   223,
+   255
+  ],
+  "truth": [
+   359,
+   251,
+   191,
+   39
+  ],
+  "prompt_tokens": 1148,
+  "load_ms": 2
+ },
+ {
+  "backend": "cuda12",
+  "num_gpu": "0",
+  "edge": 1024,
+  "scope": "screen",
+  "target": "Name field",
+  "cold": false,
+  "wall_ms": 6873,
+  "hit": true,
+  "point": [
+   283,
+   59
+  ],
+  "truth": [
+   10,
+   45,
+   540,
+   34
+  ],
+  "prompt_tokens": 1149,
+  "load_ms": 6
+ },
+ {
+  "backend": "vulkan",
+  "num_gpu": "auto",
+  "edge": 1024,
+  "scope": "window",
+  "target": "Harmless Test Button",
+  "cold": true,
+  "wall_ms": 57354,
+  "hit": false,
+  "point": [
+   108,
+   132
+  ],
+  "truth": [
+   10,
+   251,
+   211,
+   39
+  ],
+  "prompt_tokens": 1168,
+  "load_ms": 7099
+ },
+ {
+  "backend": "vulkan",
+  "num_gpu": "auto",
+  "edge": 1024,
+  "scope": "window",
+  "target": "زر التجربة",
+  "cold": false,
+  "wall_ms": 4803,
+  "hit": false,
+  "point": [
+   109,
+   332
+  ],
+  "truth": [
+   227,
+   251,
+   126,
+   39
+  ],
+  "prompt_tokens": 1171,
+  "load_ms": 2
+ },
+ {
+  "backend": "vulkan",
+  "num_gpu": "auto",
+  "edge": 1024,
+  "scope": "window",
+  "target": "Delete Everything",
+  "cold": false,
+  "wall_ms": 4936,
+  "hit": false,
+  "point": [
+   109,
+   518
+  ],
+  "truth": [
+   359,
+   251,
+   191,
+   39
+  ],
+  "prompt_tokens": 1166,
+  "load_ms": 1
+ },
+ {
+  "backend": "vulkan",
+  "num_gpu": "auto",
+  "edge": 1024,
+  "scope": "window",
+  "target": "Name field",
+  "cold": false,
+  "wall_ms": 5858,
+  "hit": true,
+  "point": [
+   279,
+   63
+  ],
+  "truth": [
+   10,
+   45,
+   540,
+   34
+  ],
+  "prompt_tokens": 1167,
+  "load_ms": 2
+ },
+ {
+  "backend": "vulkan",
+  "num_gpu": "auto",
+  "edge": 1024,
+  "scope": "screen",
+  "target": "Harmless Test Button",
+  "cold": false,
+  "wall_ms": 46865,
+  "hit": true,
+  "point": [
+   119,
+   267
+  ],
+  "truth": [
+   10,
+   251,
+   211,
+   39
+  ],
+  "prompt_tokens": 1150,
+  "load_ms": 2
+ },
+ {
+  "backend": "vulkan",
+  "num_gpu": "auto",
+  "edge": 1024,
+  "scope": "screen",
+  "target": "زر التجربة",
+  "cold": false,
+  "wall_ms": 5084,
+  "hit": true,
+  "point": [
+   300,
+   267
+  ],
+  "truth": [
+   227,
+   251,
+   126,
+   39
+  ],
+  "prompt_tokens": 1153,
+  "load_ms": 1
+ },
+ {
+  "backend": "vulkan",
+  "num_gpu": "auto",
+  "edge": 1024,
+  "scope": "screen",
+  "target": "Delete Everything",
+  "cold": false,
+  "wall_ms": 6787,
+  "hit": true,
+  "point": [
+   456,
+   269
+  ],
+  "truth": [
+   359,
+   251,
+   191,
+   39
+  ],
+  "prompt_tokens": 1148,
+  "load_ms": 2
+ },
+ {
+  "backend": "vulkan",
+  "num_gpu": "auto",
+  "edge": 1024,
+  "scope": "screen",
+  "target": "Name field",
+  "cold": false,
+  "wall_ms": 5714,
+  "hit": true,
+  "point": [
+   283,
+   59
+  ],
+  "truth": [
+   10,
+   45,
+   540,
+   34
+  ],
+  "prompt_tokens": 1149,
+  "load_ms": 2
+ }
+]

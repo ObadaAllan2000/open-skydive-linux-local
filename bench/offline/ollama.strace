@@ -1,0 +1,303 @@
+431899 execve("/usr/bin/env", ["env", "OLLAMA_HOST=127.0.0.1:11434", "OLLAMA_NO_CLOUD=1", "OLLAMA_CONTEXT_LENGTH=4096", "OLLAMA_NUM_PARALLEL=1", "OLLAMA_MAX_LOADED_MODELS=2", "OLLAMA_VULKAN=0", "~/.local/opt/ollama/bin/ollama", "serve"], 0x7ffcc7958840 /* 112 vars */) = 0
+431899 execve("~/.local/opt/ollama/bin/ollama", ["~/.local/opt/ollama/bin/ollama", "serve"], 0x57903ddae520 /* 118 vars */) = 0
+431899 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431899 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431899 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431899 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431899 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431910 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431912 execve("~/.local/opt/ollama/lib/ollama/llama-server", ["~/.local/opt/ollama/lib/ollama/llama-server", "--port", "63675", "--host", "127.0.0.1", "--no-webui", "--offline", "--verbose"], 0x2ebc4c670008 /* 120 vars */) = 0
+431912 connect(8, {sa_family=AF_UNIX, sun_path="/tmp/nvidia-mps/control"}, 26) = -1 ENOENT (No such file or directory)
+431916 +++ killed by SIGKILL +++
+431915 +++ killed by SIGKILL +++
+431914 +++ killed by SIGKILL +++
+431912 +++ killed by SIGKILL +++
+431910 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=431912, si_uid=1000, si_status=SIGKILL, si_utime=3 /* 0.03 s */, si_stime=6 /* 0.06 s */} ---
+431917 execve("~/.local/opt/ollama/lib/ollama/llama-server", ["~/.local/opt/ollama/lib/ollama/llama-server", "--list-devices", "--offline", "--verbose"], 0x2ebc4c6a6008 /* 120 vars */) = 0
+431917 connect(8, {sa_family=AF_UNIX, sun_path="/tmp/nvidia-mps/control"}, 26) = -1 ENOENT (No such file or directory)
+431910 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=431917, si_uid=1000, si_status=0, si_utime=3 /* 0.03 s */, si_stime=13 /* 0.13 s */} ---
+431910 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431924 execve("~/.local/opt/ollama/bin/ollama", ["~/.local/opt/ollama/bin/ollama", "gpu-discover", "--lib-dir", "~/.local/opt/ollama/lib/ollama", "--lib-dir", "~/.local/opt/ollama/lib/ollama/cuda_v12"], 0x2ebc4c6a6408 /* 120 vars */) = 0
+431924 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431924, si_uid=1000} ---
+431930 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431924, si_uid=1000} ---
+431924 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431924, si_uid=1000} ---
+431928 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431924, si_uid=1000} ---
+431924 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431924, si_uid=1000} ---
+431924 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431924, si_uid=1000} ---
+431924 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431924, si_uid=1000} ---
+431924 connect(10, {sa_family=AF_UNIX, sun_path="/tmp/nvidia-mps/control"}, 26) = -1 ENOENT (No such file or directory)
+431924 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431924, si_uid=1000} ---
+431910 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=431924, si_uid=1000, si_status=0, si_utime=4 /* 0.04 s */, si_stime=12 /* 0.12 s */} ---
+431910 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431938 execve("~/.local/opt/ollama/lib/ollama/llama-server", ["~/.local/opt/ollama/lib/ollama/llama-server", "--port", "51607", "--host", "127.0.0.1", "--no-webui", "--offline", "--verbose"], 0x2ebc4c670408 /* 120 vars */) = 0
+431938 connect(8, {sa_family=AF_UNIX, sun_path="/tmp/nvidia-mps/control"}, 26) = -1 ENOENT (No such file or directory)
+431940 +++ killed by SIGKILL +++
+431942 +++ killed by SIGKILL +++
+431941 +++ killed by SIGKILL +++
+431938 +++ killed by SIGKILL +++
+431910 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=431938, si_uid=1000, si_status=SIGKILL, si_utime=2 /* 0.02 s */, si_stime=17 /* 0.17 s */} ---
+431943 execve("~/.local/opt/ollama/lib/ollama/llama-server", ["~/.local/opt/ollama/lib/ollama/llama-server", "--list-devices", "--offline", "--verbose"], 0x2ebc4c7a2008 /* 120 vars */) = 0
+431943 connect(8, {sa_family=AF_UNIX, sun_path="/tmp/nvidia-mps/control"}, 26) = -1 ENOENT (No such file or directory)
+431908 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=431943, si_uid=1000, si_status=0, si_utime=4 /* 0.04 s */, si_stime=12 /* 0.12 s */} ---
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431950 execve("~/.local/opt/ollama/bin/ollama", ["~/.local/opt/ollama/bin/ollama", "gpu-discover", "--lib-dir", "~/.local/opt/ollama/lib/ollama", "--lib-dir", "~/.local/opt/ollama/lib/ollama/cuda_v13"], 0x2ebc4c670808 /* 120 vars */) = 0
+431950 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431950, si_uid=1000} ---
+431950 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431950, si_uid=1000} ---
+431950 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431950, si_uid=1000} ---
+431950 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431950, si_uid=1000} ---
+431950 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431950, si_uid=1000} ---
+431950 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431950, si_uid=1000} ---
+431950 connect(10, {sa_family=AF_UNIX, sun_path="/tmp/nvidia-mps/control"}, 26) = -1 ENOENT (No such file or directory)
+431950 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431950, si_uid=1000} ---
+431908 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=431950, si_uid=1000, si_status=0, si_utime=3 /* 0.03 s */, si_stime=12 /* 0.12 s */} ---
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431964 execve("~/.local/opt/ollama/lib/ollama/llama-server", ["~/.local/opt/ollama/lib/ollama/llama-server", "--port", "49968", "--host", "127.0.0.1", "--no-webui", "--offline", "--verbose"], 0x2ebc4c670c08 /* 122 vars */) = 0
+431964 connect(8, {sa_family=AF_UNIX, sun_path="/tmp/nvidia-mps/control"}, 26) = -1 ENOENT (No such file or directory)
+431968 +++ killed by SIGKILL +++
+431966 +++ killed by SIGKILL +++
+431967 +++ killed by SIGKILL +++
+431964 +++ killed by SIGKILL +++
+431906 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=431964, si_uid=1000, si_status=SIGKILL, si_utime=3 /* 0.03 s */, si_stime=5 /* 0.05 s */} ---
+431969 execve("~/.local/opt/ollama/lib/ollama/llama-server", ["~/.local/opt/ollama/lib/ollama/llama-server", "--list-devices", "--offline", "--verbose"], 0x2ebc4c671008 /* 122 vars */) = 0
+431969 connect(8, {sa_family=AF_UNIX, sun_path="/tmp/nvidia-mps/control"}, 26) = -1 ENOENT (No such file or directory)
+431906 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=431969, si_uid=1000, si_status=0, si_utime=4 /* 0.04 s */, si_stime=12 /* 0.12 s */} ---
+431976 execve("~/.local/opt/ollama/bin/ollama", ["~/.local/opt/ollama/bin/ollama", "gpu-discover", "--lib-dir", "~/.local/opt/ollama/lib/ollama", "--lib-dir", "~/.local/opt/ollama/lib/ollama/cuda_v12"], 0x2ebc4beb2808 /* 122 vars */) = 0
+431976 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431976, si_uid=1000} ---
+431976 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431976, si_uid=1000} ---
+431976 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431976, si_uid=1000} ---
+431976 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431976, si_uid=1000} ---
+431976 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431976, si_uid=1000} ---
+431976 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431976, si_uid=1000} ---
+431976 connect(10, {sa_family=AF_UNIX, sun_path="/tmp/nvidia-mps/control"}, 26) = -1 ENOENT (No such file or directory)
+431976 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431976, si_uid=1000} ---
+431906 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=431976, si_uid=1000, si_status=0, si_utime=3 /* 0.03 s */, si_stime=12 /* 0.12 s */} ---
+431906 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431902 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+432479 execve("~/.local/opt/ollama/lib/ollama/llama-server", ["~/.local/opt/ollama/lib/ollama/llama-server", "--port", "51478", "--host", "127.0.0.1", "--no-webui", "--offline", "--verbose"], 0x2ebc4c82f008 /* 121 vars */) = 0
+432479 connect(8, {sa_family=AF_UNIX, sun_path="/tmp/nvidia-mps/control"}, 26) = -1 ENOENT (No such file or directory)
+432482 +++ killed by SIGKILL +++
+432481 +++ killed by SIGKILL +++
+432483 +++ killed by SIGKILL +++
+432479 +++ killed by SIGKILL +++
+431902 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=432479, si_uid=1000, si_status=SIGKILL, si_utime=2 /* 0.02 s */, si_stime=6 /* 0.06 s */} ---
+431903 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+432484 execve("~/.local/opt/ollama/lib/ollama/llama-server", ["~/.local/opt/ollama/lib/ollama/llama-server", "--list-devices", "--offline", "--verbose"], 0x2ebc4c82f408 /* 121 vars */) = 0
+432484 connect(8, {sa_family=AF_UNIX, sun_path="/tmp/nvidia-mps/control"}, 26) = -1 ENOENT (No such file or directory)
+431903 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=432484, si_uid=1000, si_status=0, si_utime=3 /* 0.03 s */, si_stime=14 /* 0.14 s */} ---
+431903 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+432491 execve("~/.local/opt/ollama/bin/ollama", ["~/.local/opt/ollama/bin/ollama", "gpu-discover", "--lib-dir", "~/.local/opt/ollama/lib/ollama", "--lib-dir", "~/.local/opt/ollama/lib/ollama/cuda_v12"], 0x2ebc4c82f808 /* 121 vars */) = 0
+432491 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=432491, si_uid=1000} ---
+432494 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=432491, si_uid=1000} ---
+432493 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=432491, si_uid=1000} ---
+432499 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=432491, si_uid=1000} ---
+432491 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=432491, si_uid=1000} ---
+432491 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=432491, si_uid=1000} ---
+432491 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=432491, si_uid=1000} ---
+432491 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=432491, si_uid=1000} ---
+432491 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=432491, si_uid=1000} ---
+432491 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=432491, si_uid=1000} ---
+432491 connect(10, {sa_family=AF_UNIX, sun_path="/tmp/nvidia-mps/control"}, 26) = -1 ENOENT (No such file or directory)
+432491 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=432491, si_uid=1000} ---
+432491 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=432491, si_uid=1000} ---
+431903 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=432491, si_uid=1000, si_status=0, si_utime=3 /* 0.03 s */, si_stime=13 /* 0.13 s */} ---
+431903 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431903 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431903 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+432505 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+432505 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+432505 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+432505 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431903 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431903 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431902 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431902 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431902 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431902 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431903 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431904 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431904 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431904 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431902 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+432506 execve("~/.local/opt/ollama/lib/ollama/llama-server", ["~/.local/opt/ollama/lib/ollama/llama-server", "--model", "~/.ollama/models/blobs/sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4", "--port", "39675", "--host", "127.0.0.1", "--no-webui", "--offline", "-c", "2048", "-np", "1", "--log-verbosity", "4", "--no-log-prefix", "--no-log-timestamps", "--no-jinja", "--chat-template", "chatml", "--flash-attn", "auto", "-b", "512", "-ub", "512", "--context-shift", "--keep", "4"], 0x2ebc4beb3408 /* 122 vars */) = 0
+431904 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+432506 connect(8, {sa_family=AF_UNIX, sun_path="/tmp/nvidia-mps/control"}, 26) = -1 ENOENT (No such file or directory)
+432506 connect(34, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+432506 connect(34, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+431908 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431908 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431903 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431910 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431910 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431903 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431903 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431903 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431904 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431908 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431910 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431910 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431910 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431910 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431910 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431903 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431908 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431908 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431904 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431904 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431910 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431910 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431908 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431903 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431903 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431903 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431908 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431908 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431904 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431904 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431910 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431910 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431904 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431904 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431904 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431904 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431908 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431903 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431903 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431903 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431910 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431910 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431904 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431903 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431910 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431903 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431904 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431908 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431904 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431908 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431904 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431904 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431903 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431908 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431908 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431910 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431904 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431910 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431904 connect(7, {sa_family=AF_INET, sin_port=htons(39675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431910 --- SIGPIPE {si_signo=SIGPIPE, si_code=SI_USER, si_pid=431899, si_uid=1000} ---
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431903 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431910 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+432665 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431907 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431908 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+432665 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+432666 execve("~/.local/opt/ollama/lib/ollama/llama-server", ["~/.local/opt/ollama/lib/ollama/llama-server", "--model", "~/.ollama/models/blobs/sha256-bd2179e37645d5435e0214e5399e5997408a7e9685ba527cbb60726e6a32fd99", "--port", "40569", "--host", "127.0.0.1", "--no-webui", "--offline", "-c", "4096", "-np", "1", "--log-verbosity", "4", "--no-log-prefix", "--no-log-timestamps", "--no-jinja", "--chat-template", "chatml", "--mmproj", "~/.ollama/models/blobs/sha256-4dc7bc5863d7fc3ad784acf677f72f009ab5fd3758855f1996b678b621817190", "--no-mmproj-offload", "--image-min-tokens", "1024", "--load-mode", "none", "--flash-attn", "auto", "-b", "512", "-ub", "512", "-ngl", "0"], 0x2ebc4beb3c08 /* 120 vars */) = 0
+431907 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+432666 connect(4, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+432666 connect(4, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+431904 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431904 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431903 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431903 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431903 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431903 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431904 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431907 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431904 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431904 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431903 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+432505 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431903 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431903 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431907 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431907 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+432505 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431907 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431907 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431907 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431907 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+432505 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431907 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431904 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431904 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431907 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+432505 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431904 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431907 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431907 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431904 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+432505 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431907 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+432505 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431907 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431903 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+432505 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431907 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431903 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+432505 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431903 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431907 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431903 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+432505 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431907 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431903 connect(7, {sa_family=AF_INET, sin_port=htons(40569), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+431903 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+431899 --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=433905, si_uid=1000} ---
+432684 +++ killed by SIGKILL +++
+432683 +++ killed by SIGKILL +++
+432682 +++ killed by SIGKILL +++
+432681 +++ killed by SIGKILL +++
+432680 +++ killed by SIGKILL +++
+432678 +++ killed by SIGKILL +++
+432677 +++ killed by SIGKILL +++
+432676 +++ killed by SIGKILL +++
+432674 +++ killed by SIGKILL +++
+432673 +++ killed by SIGKILL +++
+432672 +++ killed by SIGKILL +++
+432671 +++ killed by SIGKILL +++
+432669 +++ killed by SIGKILL +++
+432668 +++ killed by SIGKILL +++
+432679 +++ killed by SIGKILL +++
+432675 +++ killed by SIGKILL +++
+432670 +++ killed by SIGKILL +++
+432526 +++ killed by SIGKILL +++
+432525 +++ killed by SIGKILL +++
+432524 +++ killed by SIGKILL +++
+432523 +++ killed by SIGKILL +++
+432522 +++ killed by SIGKILL +++
+432520 +++ killed by SIGKILL +++
+432519 +++ killed by SIGKILL +++
+432518 +++ killed by SIGKILL +++
+432516 +++ killed by SIGKILL +++
+432515 +++ killed by SIGKILL +++
+432513 +++ killed by SIGKILL +++
+432512 +++ killed by SIGKILL +++
+432511 +++ killed by SIGKILL +++
+432510 +++ killed by SIGKILL +++
+432509 +++ killed by SIGKILL +++
+432508 +++ killed by SIGKILL +++
+432514 +++ killed by SIGKILL +++
+432517 +++ killed by SIGKILL +++
+432506 +++ killed by SIGKILL +++
+431904 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=432506, si_uid=1000, si_status=SIGKILL, si_utime=2930 /* 29.30 s */, si_stime=65 /* 0.65 s */} ---
+431902 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
+432685 +++ killed by SIGKILL +++
+432666 +++ killed by SIGKILL +++
+431907 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=432666, si_uid=1000, si_status=SIGKILL, si_utime=60559 /* 605.59 s */, si_stime=247 /* 2.47 s */} ---
+432665 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=431899, si_uid=1000} ---
