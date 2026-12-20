@@ -128,6 +128,63 @@ Say yes/no with two words when you can. Whisper small often mishears a lone “�
 became “لا” or “No”). A misheard answer only ever cancels or does nothing; it never turns a no
 into a yes.
 
+### Teaching it your Jordanian Arabic
+
+Three layers help it understand the way *you* speak. All of them stay on this computer.
+
+1. **Jordanian phrase list (built in).** About 110 everyday ways of saying commands, such as
+   *زيدلي تاب, وطّيلي شوي, فوتني عاليوتيوب, سكّر هالتاب, خزّنلي الملف, طفّيلي الصوت*.
+   When the rules don't understand a sentence, it is looked up here. The lookup uses
+   character n-grams on accent-folded text plus an Arabic-aware spelling distance, so near
+   misses still match. It then shows **“Understood as / فهمتها: …”**. It takes about 2 ms.
+   File: `src/skydive_local/data/jordanian_commands.json`. Add your own lines there; a test
+   checks that every meaning is a command the rules understand.
+2. **Your own phrases (it learns).**
+   * Press **📚 Teach / علّمني** and fill in *When I say … / Do …*. You can also press
+     **🎤 Say it** so it stores exactly what the speech model hears from your voice, mishearings
+     included.
+   * If you **fix a misheard transcript** before pressing Run, it remembers that correction,
+     but only when the original wasn't understood. If the original was a valid command, you
+     simply changed your mind, and nothing is learned.
+   * In hands-free mode, saying **yes** to *“I heard … and understood …”* is remembered too.
+   * From a terminal: `skydive-local teach "يلا عالحاسبه" "افتح الحاسبه"`,
+     `skydive-local memory`, `skydive-local memory --forget "يلا عالحاسبه"`.
+   * Stored in `~/.local/state/openskydive-local/memory.jsonl`.
+   * What you taught is checked **first**, before any other rule.
+   * The second part must be a command the assistant already understands, so teaching can
+     never add a new kind of action. It only adds new ways of saying existing ones.
+   * Safety checks and confirmations apply exactly as before.
+3. **Examples for the local model (RAG).** When nothing above matches, the 2–4 closest known
+   phrases, with their exact steps, are added to the local model's prompt as examples.
+
+**Training the speech model on your voice** (optional, about 15 minutes of speaking):
+
+```bash
+skydive-local voice record   # shows ~160 short phrases; press Enter, say it your way. Resumable.
+skydive-local voice test     # how well the standard model hears YOUR recordings, with its mistakes
+skydive-local voice train    # adapts Whisper to your voice on the CPU (~20–30 min, ~5 GB free RAM), keeps it only if better
+skydive-local voice          # status; `voice use-standard` / `voice use-personal` to switch
+```
+
+How `voice train` works:
+* It trains a small LoRA adapter on Whisper-small's decoder. The encoder stays frozen, so a
+  laptop CPU is enough.
+* It then compares the result with the standard model on about 15% of your clips that it never
+  trained on.
+* If the project's command corpus is present locally, it also checks that general commands
+  still work, so the adapter doesn't overfit and forget.
+* Your personal model is used only if it is **better on both checks**. Otherwise the standard
+  model stays.
+* Restart the app afterwards. The footer then says *“trained on your voice”*.
+* Recordings: `~/.local/share/openskydive-local/voice/`. Model:
+  `~/.openskydive/models/faster-whisper-small-personal`.
+* Delete either to undo.
+
+There is no free, commercially usable Jordanian speech dataset with transcripts. The
+non-commercial ones (e.g. Casablanca's Jordan split) can't be shipped here. That is why
+training uses your own recordings: 150 clips of your voice saying real commands help more
+than hours of someone else's.
+
 ### Things it asks before doing
 
 Sending, posting, deleting, buying, paying, anything mentioning passwords, pressing Enter in
@@ -405,6 +462,8 @@ Bugs these tests found and fixed during installation include:
 | `~/.local/bin/open-skydive-local`, `open-skydive-local-stop`, `skydive-local` | launchers. The old prototype names `openskydive-local` / `openskydive-local-stop` now point to these. |
 | `~/.ollama/models`, `~/.openskydive/models` | downloaded models (Whisper ONNX, `faster-whisper-small` for the GPU); the screen-text models ship inside the `rapidocr` package |
 | `~/.local/share/openskydive-local/backup-*` | backups of everything the installer replaced |
+| `~/.local/state/openskydive-local/memory.jsonl` | phrases it learned from you (Teach, corrections) |
+| `~/.local/share/openskydive-local/voice/` | your voice recordings for `skydive-local voice train` |
 
 The previous prototype is backed up, not deleted. Its brain service `openskydive-local.service`
 was stopped but its unit file is unchanged.

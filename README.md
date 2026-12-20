@@ -46,6 +46,7 @@ The installer sets up:
 2. Press **🎤 Talk** (or **Ctrl+Alt+Space** anywhere) and say a command, or type it.
 3. Press **Run** (Ctrl+Enter). **Preview** shows the plan and changes nothing. Switch to **Execute** to let it act; it asks for consent once.
 4. Optional: tick **Hands-free** to skip the buttons. Say **“نعم، نفّذ” / “yes”** to confirm when it asks.
+5. Speak the way you speak. It knows about 110 Jordanian phrasings (*زيدلي تاب، وطّيلي شوي، فوتني عاليوتيوب*), learns from your corrections and from **📚 Teach / علّمني**, and can adapt speech recognition to your own voice on your own computer (`skydive-local voice record`, then `skydive-local voice train`). See [Teaching it your Jordanian Arabic](docs/linux-local/README.md#teaching-it-your-jordanian-arabic).
 
 | Say or type | It does |
 |---|---|

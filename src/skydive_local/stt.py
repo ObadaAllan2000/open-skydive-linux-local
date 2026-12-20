@@ -80,14 +80,21 @@ class Transcriber:
         return Transcript(_clean(text), language, ms, audio_s)
 
 
-def load_transcriber(spec: str = "whisper:small", engine: str = "auto", log=None):
+def load_transcriber(spec: str = "whisper:small", engine: str = "auto", log=None, personal: bool = True):
     """The fastest usable local engine: faster-whisper (CTranslate2 int8) on an NVIDIA GPU when
-    it works here and the model is on disk, otherwise ONNX Runtime on the CPU."""
+    it works here and the model is on disk, otherwise ONNX Runtime on the CPU. With `personal`,
+    the model adapted to the user's voice (`skydive-local voice train`) is preferred if present."""
     if engine in ("auto", "faster-whisper") and spec == "whisper:small":
         try:
             from .stt_fast import FastTranscriber, cuda_available, model_ready
 
             gpu = cuda_available()
+            if personal and model_ready("small-personal"):
+                try:
+                    return FastTranscriber("small-personal", device="cuda" if gpu else "cpu", prompt=True)
+                except Exception as e:
+                    if log:
+                        log(f"personal speech model unavailable ({e}); using the standard one")
             if model_ready("small") and (gpu or engine == "faster-whisper"):
                 return FastTranscriber("small", device="cuda" if gpu else "cpu", prompt=True)
         except Exception as e:  # fall back to the CPU engine, but say why

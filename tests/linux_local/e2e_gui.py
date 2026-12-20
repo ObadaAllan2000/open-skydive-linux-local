@@ -199,7 +199,7 @@ def main() -> int:
             ok = gui.returncode == 0
         except subprocess.TimeoutExpired:
             ok = False
-        leftovers = subprocess.run(["pgrep", "-f", "skydive-local gui"], capture_output=True, text=True).stdout.strip()
+        leftovers = _gui_processes_on(os.environ.get("DISPLAY", ""))
         check("window closes cleanly (exit 0, no leftover process)", ok and not leftovers, returncode=gui.returncode)
         out = gui.stdout.read() if gui.stdout else ""
         tracebacks = out.count("Traceback")
@@ -215,6 +215,21 @@ def main() -> int:
     Path(a.out).write_text(json.dumps({"display": os.environ.get("DISPLAY"), "passed": passed, "total": len(results),
                                        "results": results}, ensure_ascii=False, indent=1))
     return 0
+
+
+def _gui_processes_on(display: str) -> list[int]:
+    """Assistant windows still running on this display. A copy the user has open on their own
+    screen is not a leftover of this test."""
+    found = []
+    pids = subprocess.run(["pgrep", "-f", "skydive-local gui"], capture_output=True, text=True).stdout.split()
+    for pid in pids:
+        try:
+            env = Path(f"/proc/{pid}/environ").read_bytes().split(b"\0")
+        except OSError:
+            continue
+        if f"DISPLAY={display}".encode() in env:
+            found.append(int(pid))
+    return found
 
 
 if __name__ == "__main__":

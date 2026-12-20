@@ -78,8 +78,20 @@ def pid_alive(pid: int) -> bool:
 
 
 def leftover_gui() -> list[str]:
+    """Assistant windows on this test's display (a copy open on the user's own screen is not ours)."""
     out = subprocess.run(["pgrep", "-af", "skydive-local gui"], capture_output=True, text=True).stdout
-    return [ln for ln in out.splitlines() if "pgrep" not in ln]
+    mine = f"DISPLAY={os.environ.get('DISPLAY', '')}".encode()
+    found = []
+    for ln in out.splitlines():
+        if "pgrep" in ln:
+            continue
+        try:
+            env = Path(f"/proc/{ln.split()[0]}/environ").read_bytes().split(b"\0")
+        except OSError:
+            continue
+        if mine in env:
+            found.append(ln)
+    return found
 
 
 def main() -> int:

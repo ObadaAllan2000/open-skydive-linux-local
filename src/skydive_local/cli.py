@@ -197,6 +197,59 @@ def cmd_gui(_a) -> int:
     return gui_main()
 
 
+def cmd_teach(a) -> int:
+    from .knowledge import Knowledge
+
+    kb = Knowledge()
+    if kb.remember(a.say, a.does, how="taught"):
+        print(f"Learned: when you say “{a.say}” I will do “{a.does}”.")
+        return 0
+    print(f"“{a.does}” is not a command I understand. Write it the plain way "
+          "(e.g. افتح الحاسبه, سكر الشباك, تاب جديد, open the calculator); "
+          "check it with: skydive-local run \"...\"", file=sys.stderr)
+    return 2
+
+
+def cmd_memory(a) -> int:
+    from .knowledge import MEMORY_FILE, Knowledge
+
+    kb = Knowledge()
+    if a.forget:
+        ok = kb.forget(a.forget)
+        print("Forgotten." if ok else "Nothing learned for that phrase.")
+        return 0 if ok else 1
+    if not kb.memory:
+        print("Nothing learned yet. Teach with: skydive-local teach \"<what you say>\" \"<command>\"")
+    for e in kb.memory:
+        print(f"“{e.say}”  →  “{e.means}”")
+    print(f"({MEMORY_FILE})")
+    return 0
+
+
+def cmd_voice(a) -> int:
+    from . import voicetrain
+    from .config import Config
+
+    if a.action == "record":
+        voicetrain.record(Config.load().speech.microphone)
+    elif a.action == "test":
+        voicetrain.test()
+    elif a.action == "train":
+        try:
+            voicetrain.train(epochs=a.epochs)
+        except RuntimeError as e:
+            print(e, file=sys.stderr)
+            return 2
+    elif a.action in ("use-personal", "use-standard"):
+        cfg = Config.load()
+        cfg.speech.personal_model = a.action == "use-personal"
+        cfg.save()
+        print("Saved. Restart the app to switch speech models.")
+    else:
+        voicetrain.status()
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="skydive-local", description="Local Arabic/English desktop assistant for Ubuntu (X11).")
     sub = ap.add_subparsers(dest="cmd")
@@ -225,6 +278,18 @@ def main(argv=None) -> int:
     f = sub.add_parser("fixture", help="open the disposable test window")
     f.add_argument("state", nargs="?")
     f.set_defaults(fn=cmd_fixture)
+    te = sub.add_parser("teach", help="teach a phrase: when I say SAY, do DOES")
+    te.add_argument("say")
+    te.add_argument("does", help="a command the assistant already understands, e.g. 'افتح الحاسبه'")
+    te.set_defaults(fn=cmd_teach)
+    me = sub.add_parser("memory", help="list (or --forget) the phrases it learned from you")
+    me.add_argument("--forget", metavar="SAY")
+    me.set_defaults(fn=cmd_memory)
+    vo = sub.add_parser("voice", help="adapt speech recognition to your own voice and accent (local)")
+    vo.add_argument("action", nargs="?", default="status",
+                    choices=["status", "record", "test", "train", "use-personal", "use-standard"])
+    vo.add_argument("--epochs", type=int, default=5)
+    vo.set_defaults(fn=cmd_voice)
     a = ap.parse_args(argv)
     if not a.cmd:
         return cmd_gui(a)

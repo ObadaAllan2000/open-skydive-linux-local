@@ -61,7 +61,7 @@ def main() -> int:
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1.5)
     # The app's own choice (faster-whisper on the GPU when usable), unless a model is forced.
-    tr = Transcriber(a.model) if a.model else load_transcriber(cfg.speech.model, cfg.speech.engine)
+    tr = Transcriber(a.model) if a.model else load_transcriber(cfg.speech.model, cfg.speech.engine, personal=False)
     results = []
 
     def check(name, ok, **info):

@@ -168,6 +168,19 @@ def main() -> int:
         before = fx.state()["saves"]
         r = run("احفظ", wid)
         check("arabic shortcut word (احفظ = ctrl+s)", fx.wait(lambda s: s["saves"] == before + 1)["saves"] == before + 1)
+        # Jordanian phrase list (retrieval), spoken with a mishearing, and a phrase the user taught.
+        before = fx.state()["saves"]
+        r = run("سيّفلي ياه", wid, from_voice=True)
+        check("jordanian phrase from the phrase list (سيّفلي ياه = save)",
+              r.ok and r.understood_by == "jordanian" and fx.wait(lambda s: s["saves"] == before + 1)["saves"] == before + 1,
+              heard_as=r.heard_as, understood_by=r.understood_by, ms=round(r.timings.get("understand_ms", 0)))
+        taught = eng.remember("خلّيه محفوظ عندك يا زلمة", "احفظ", how="taught")
+        before = fx.state()["saves"]
+        r = run("خليه محفوظ عندك يا زلمه", wid, from_voice=True)
+        check("a phrase the user taught is recalled and done",
+              taught and r.ok and r.understood_by == "memory" and fx.wait(lambda s: s["saves"] == before + 1)["saves"] == before + 1,
+              heard_as=r.heard_as, understood_by=r.understood_by)
+        eng.knowledge.forget("خلّيه محفوظ عندك يا زلمة")
 
         before = fx.state()["risky_clicks"]
         ui.confirm_answer = False

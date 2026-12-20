@@ -129,6 +129,9 @@ class MainWindow(Gtk.ApplicationWindow):
         self.set_icon_name("open-skydive-linux-local")
         self.engine = None
         self.transcriber = None
+        self._last_run, self._last_run_t = None, 0.0
+        self._heard = ""  # the last push-to-talk transcript, to learn from the user's corrections
+        self.teach_dialog = None
         self.recorder = None
         self.worker: threading.Thread | None = None
         self.execute_consent = False
@@ -235,6 +238,19 @@ class MainWindow(Gtk.ApplicationWindow):
             "STOP or Ctrl+Shift+Esc also turns hands-free off.")
         self.hands_free.connect("toggled", self._on_hands_free)
         hf.pack_start(self.hands_free, False, False, 0)
+        self.ask_unsure = Gtk.CheckButton(label="Ask me first when unsure / اسألني إذا مش متأكد")
+        self.ask_unsure.set_active(self.cfg.speech.hands_free_ask_unsure)
+        self.ask_unsure.set_tooltip_text(
+            "Hands-free only. On: speech that isn't a clearly recognised command (it may be conversation\n"
+            "in the room) waits for a spoken “نعم، نفّذ” / “yes”. Off: it is carried out straight away.\n"
+            "Sending, deleting, paying and passwords always ask, whatever this says.")
+        self.ask_unsure.connect("toggled", self._on_ask_unsure)
+        hf.pack_start(self.ask_unsure, False, False, 0)
+        teach = Gtk.Button(label="📚 Teach / علّمني")
+        teach.set_tooltip_text("Teach the assistant how you say things: “when I say … do …”.\n"
+                               "It also learns when you fix a misheard command before pressing Run.")
+        teach.connect("clicked", lambda *_: self.open_teach())
+        hf.pack_end(teach, False, False, 0)
         outer.pack_start(hf, False, False, 0)
 
         btns = Gtk.Box(spacing=10)
@@ -322,9 +338,11 @@ class MainWindow(Gtk.ApplicationWindow):
             from .stt import load_transcriber
 
             self.transcriber = load_transcriber(self.cfg.speech.model, self.cfg.speech.engine,
-                                                log=lambda m: GLib.idle_add(self.log, m))
+                                                log=lambda m: GLib.idle_add(self.log, m),
+                                                personal=self.cfg.speech.personal_model)
             where = getattr(self.transcriber, "device", "cpu")
-            msgs.append(f"speech {self.cfg.speech.model} on {where.upper()} ready ({self.transcriber.load_ms / 1000:.1f} s)")
+            mine = " (trained on your voice)" if getattr(self.transcriber, "spec", "") == "fw:small-personal" else ""
+            msgs.append(f"speech {self.cfg.speech.model}{mine} on {where.upper()} ready ({self.transcriber.load_ms / 1000:.1f} s)")
         except Exception as e:
             msgs.append(f"speech not available: {e}")
         if self.cfg.behavior.ocr_fallback and self.engine.ocr.available():
@@ -532,6 +550,19 @@ class MainWindow(Gtk.ApplicationWindow):
         if self.engine is None or (self.worker and self.worker.is_alive()):
             return
         text = self.command_text()
+        # Holding Ctrl+Enter auto-repeats the key: a command that fails fast would start again on
+        # every repeat (seen: the same command 8 times in 3 s). Ignore an identical restart within 1 s.
+        now = time.monotonic()
+        if text and self._last_run == (text, from_voice) and now - self._last_run_t < 1.0:
+            return
+        self._last_run, self._last_run_t = (text, from_voice), now
+        heard, self._heard = self._heard, ""
+        correction = None
+        if heard and not from_voice and text and not self.dictation.get_active():
+            if text == heard:
+                from_voice = True  # the spoken transcript, reviewed and run unchanged
+            else:
+                correction = (heard, text)  # the user fixed what the speech model heard
         if not text:
             self.set_state("error", "Type or say a command first. / اكتب أو قل أمراً أولاً.")
             return
@@ -547,9 +578,11 @@ class MainWindow(Gtk.ApplicationWindow):
 
         def work():
             try:
+                if correction:
+                    self._learn_edit(*correction)
                 res = self.engine.run(text, execute=execute, target_wid=target, from_voice=from_voice,
                                       dictation=dictation, language=lang,
-                                      confirm_model_plans=from_voice and hands_free)
+                                      confirm_model_plans=from_voice and hands_free and self.cfg.speech.hands_free_ask_unsure)
                 GLib.idle_add(self.log, "timings: " + ", ".join(f"{k}={v:.0f}ms" for k, v in res.timings.items()))
             except Exception as e:
                 GLib.idle_add(self.set_state, "error", f"{type(e).__name__}: {e}")
@@ -652,6 +685,7 @@ class MainWindow(Gtk.ApplicationWindow):
             self.set_state("error", error)
             return False
         self.command.get_buffer().set_text(text)
+        self._heard = text
         self.log(f"heard ({ms / 1000:.1f} s): {text}")
         if self.auto_run.get_active():
             self.run_command(from_voice=True)
@@ -660,7 +694,154 @@ class MainWindow(Gtk.ApplicationWindow):
                                    "/ راجع النص ثم اضغط Run.")
         return False
 
+    # ------------------------------------------------------------ teaching
+    def _learn_edit(self, heard, meant):
+        if self.engine is not None and self.engine.learn_edit(heard, meant):
+            GLib.idle_add(self.log, f"📚 Learned: when you say “{heard}” you mean “{meant}”. "
+                                    "(Teach / علّمني lists and forgets what I learned.)")
+            GLib.idle_add(self._refresh_teach)
+
+    def open_teach(self):
+        if self.engine is None:
+            self.set_state("error", "Still starting up; try again in a moment.")
+            return
+        if self.teach_dialog is not None:
+            self.teach_dialog.present()
+            return
+        d = Gtk.Dialog(title="Teach me / علّمني", transient_for=self, modal=False)
+        d.set_default_size(560, 460)
+        box = d.get_content_area()
+        box.set_spacing(8)
+        box.set_border_width(12)
+        intro = Gtk.Label(xalign=0, wrap=True, label=(
+            "When I hear the first phrase, I'll do the second. Write the second the plain way the assistant "
+            "already understands (e.g. افتح الحاسبه, سكر الشباك, تاب جديد, new tab).\n"
+            "لما أسمع الجملة الأولى، بنفّذ الثانية. اكتب الثانية بالطريقة العادية اللي بفهمها."))
+        box.pack_start(intro, False, False, 0)
+        grid = Gtk.Grid(column_spacing=8, row_spacing=6)
+        say = Gtk.Entry(hexpand=True, placeholder_text="e.g. شغللي البرنامج تبع الأرقام")
+        mean = Gtk.Entry(hexpand=True, placeholder_text="e.g. افتح الحاسبه")
+        mic = Gtk.Button(label="🎤 Say it / قلها")
+        mic.set_tooltip_text("Say the phrase: what the speech model hears is what gets stored, "
+                             "so its usual mishearing of your voice is learned too.")
+        grid.attach(Gtk.Label(label="When I say / لما أقول", xalign=0), 0, 0, 1, 1)
+        grid.attach(say, 1, 0, 1, 1)
+        grid.attach(mic, 2, 0, 1, 1)
+        grid.attach(Gtk.Label(label="Do / نفّذ", xalign=0), 0, 1, 1, 1)
+        grid.attach(mean, 1, 1, 2, 1)
+        box.pack_start(grid, False, False, 0)
+        status = Gtk.Label(xalign=0, wrap=True)
+        add = Gtk.Button(label="➕ Learn this / تعلّمها")
+        box.pack_start(add, False, False, 0)
+        box.pack_start(status, False, False, 0)
+        box.pack_start(Gtk.Label(label="What I learned / اللي تعلّمته", xalign=0), False, False, 0)
+        listbox = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
+        sw = Gtk.ScrolledWindow(vexpand=True)
+        sw.add(listbox)
+        box.pack_start(sw, True, True, 0)
+        self._teach_widgets = (listbox, status)
+
+        def learn(*_):
+            a, b = say.get_text().strip(), mean.get_text().strip()
+            if not a or not b:
+                status.set_text("Fill in both. / عبّي الخانتين.")
+            elif self.engine.remember(a, b, how="taught"):
+                status.set_text(f"✓ Learned / تعلّمت: “{a}” → “{b}”")
+                say.set_text("")
+                mean.set_text("")
+                self._refresh_teach()
+            else:
+                status.set_text("I don't understand the second one as a command. Write it the plain way "
+                                "(افتح …, سكر الشباك, تاب جديد, open …) and try Preview first.\n"
+                                "ما فهمت الجملة الثانية كأمر؛ اكتبها بالطريقة العادية.")
+
+        def speak(*_):
+            if self.transcriber is None:
+                status.set_text("The speech model is still loading. / نموذج الكلام لسه بحمّل.")
+                return
+            if self.hands_free.get_active() or self.recorder is not None:
+                status.set_text("Turn hands-free off first, or it would run the phrase. "
+                                "/ طفّي وضع الاستماع الدائم أول.")
+                return
+            mic.set_sensitive(False)
+            status.set_text("Listening… / بسمع…")
+            threading.Thread(target=self._teach_listen, args=(say, status, mic), daemon=True).start()
+
+        add.connect("clicked", learn)
+        mean.connect("activate", learn)
+        mic.connect("clicked", speak)
+
+        def closed(*_):
+            self.teach_dialog = None
+            self._teach_widgets = None
+
+        d.connect("destroy", closed)
+        d.add_button("Close / إغلاق", Gtk.ResponseType.CLOSE)
+        d.connect("response", lambda dlg, _r: dlg.destroy())
+        self.teach_dialog = d
+        self._refresh_teach()
+        d.show_all()
+
+    def _teach_listen(self, say_entry, status, mic):
+        from .stt import Recorder, SpeechError
+
+        text, err = "", ""
+        try:
+            rec = Recorder(auto_stop=True, silence_ms=self.cfg.speech.silence_ms, max_s=10.0,
+                           target=self.cfg.speech.microphone)
+            rec.start()
+            rec.done.wait(15)
+            pcm = rec.stop()
+            if rec.heard:
+                text = self.transcriber.transcribe(pcm, self.lang.get_active_id() or "auto").text
+            if not text:
+                err = "I heard nothing. Try again. / ما سمعت اشي."
+        except (SpeechError, Exception) as e:  # noqa: BLE001 - shown to the user
+            err = f"Microphone/speech error: {e}"
+
+        def done():
+            mic.set_sensitive(True)
+            if text:
+                say_entry.set_text(text)
+                status.set_text(f"Heard / سمعت: “{text}”. Now write what it should do. / هسا اكتب شو بدك أنفّذ.")
+            else:
+                status.set_text(err)
+            return False
+
+        GLib.idle_add(done)
+
+    def _refresh_teach(self):
+        widgets = getattr(self, "_teach_widgets", None)
+        if not widgets or self.engine is None:
+            return False
+        listbox, _status = widgets
+        for child in listbox.get_children():
+            listbox.remove(child)
+        entries = list(reversed(self.engine.knowledge.memory))
+        if not entries:
+            listbox.add(Gtk.Label(label="Nothing yet. / لسه ولا اشي.", xalign=0))
+        for e in entries[:200]:
+            row = Gtk.Box(spacing=8)
+            row.pack_start(Gtk.Label(label=f"“{e.say}”  →  “{e.means}”", xalign=0, wrap=True), True, True, 0)
+            forget = Gtk.Button(label="✕")
+            forget.set_tooltip_text("Forget this / انسَ هاي")
+            forget.connect("clicked", lambda _b, heard=e.say: (self.engine.knowledge.forget(heard),
+                                                               self._refresh_teach()))
+            row.pack_end(forget, False, False, 0)
+            listbox.add(row)
+        listbox.show_all()
+        return False
+
     # ------------------------------------------------------------ hands-free
+    def _on_ask_unsure(self, box):
+        self.cfg.speech.hands_free_ask_unsure = box.get_active()
+        try:
+            self.cfg.save()
+        except OSError as e:
+            self.log(f"Could not save the setting: {e}")
+        self.log("Hands-free will " + ("ask before uncertain commands." if box.get_active()
+                                       else "carry out uncertain commands without asking (risky ones still ask)."))
+
     def _on_hands_free(self, box):
         if box.get_active():
             if self.transcriber is None:

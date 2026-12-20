@@ -100,9 +100,14 @@ class Planner:
         self.last: ChatResult | None = None
 
     def raw(self, command: str, *, windows: list[str] | None = None, active: str = "",
-            controls: list[str] | None = None, cancel: threading.Event | None = None) -> ChatResult:
+            controls: list[str] | None = None, examples: list[str] | None = None,
+            cancel: threading.Event | None = None) -> ChatResult:
         user = command.strip()
         ctx = _context(windows or [], active, controls)
+        if examples:
+            # Retrieved from the local Jordanian phrase list and the user's own corrections (RAG).
+            # Kept out of the system prompt so Ollama's cached prefix stays valid.
+            ctx = (ctx + "\n" if ctx else "") + "Similar commands and their answers (examples):\n" + "\n".join(examples[:4])
         if ctx:
             user = f"{ctx}\nCommand: {user}"
         else:

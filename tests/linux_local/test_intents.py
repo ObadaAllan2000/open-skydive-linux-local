@@ -135,3 +135,47 @@ def test_phrases_found_while_writing_the_docs():
     assert one("زوّد حجم الخط").keys == "ctrl+plus"
     assert one("صغّر حجم الخط").keys == "ctrl+minus"
     assert one("go to the calculator").kind in ("switch_window", "open_app")   # switching still works
+
+
+# Real hands-free commands from daily use that used to fail ("No installed application matches …")
+# or went to the planner (and so asked "was this meant for me?").
+@pytest.mark.parametrize("text,want", [
+    ("افتح لتابت يوتيوب", [("open_url", "https://www.youtube.com/")]),
+    ("افتح تابت Youtube", [("open_url", "https://www.youtube.com/")]),
+    ("فتحلي بنيوتاب بموقع يوتيوب", [("open_url", "https://www.youtube.com/")]),
+    ("افتح يوتيوب في تاب جديد", [("open_url", "https://www.youtube.com/")]),
+    ("open youtube in a new tab", [("open_url", "https://www.youtube.com/")]),
+    ("افتح gmail.com في تاب جديد", [("open_url", "https://gmail.com")]),
+    ("افتح new tab", [("key", "ctrl+t")]),
+    ("عالتاب الموجود حالياً افتح على www.example.com", [("open_url", "https://www.example.com")]),
+    ("في كروم ابحث عن اخر اخبار الذكاء الاصطناعي", [("search_web", "اخر اخبار الذكاء الاصطناعي")]),
+    ("in chrome search for cheap flights", [("search_web", "cheap flights")]),
+])
+def test_browser_tab_and_site_phrases(text, want):
+    steps = intents.parse(text, from_voice=True)
+    assert steps, text
+    assert [(s.kind, s.keys or s.text) for s in steps] == want
+
+
+def test_youtube_channel_and_chain():
+    steps = intents.parse("Open Google Chrome and open a new tab and open a YouTube channel.", from_voice=True)
+    assert [s.kind for s in steps] == ["open_app", "key", "open_url"]
+    assert steps[2].text == "https://www.youtube.com/"
+
+
+def test_browser_prefix_keeps_typed_text_exact():
+    steps = intents.parse("في كروم اكتب مرحبا يا جماعة", from_voice=True)
+    assert [(s.kind, s.text) for s in steps] == [("type", "مرحبا يا جماعة")]
+
+
+def test_tab_words_do_not_swallow_ordinary_commands():
+    assert intents.parse("Open the tab that have the picture.") is None  # left to the planner
+    assert [s.kind for s in intents.parse("وافتح الحاسبة")] == ["open_app"]
+    assert [s.kind for s in intents.parse("افتح التنزيلات")] == ["open_path"]
+    assert [(s.kind, s.target) for s in intents.parse("open the text editor")] == [("open_app", "text editor")]
+
+
+def test_browser_name_is_context_for_tabs_but_google_is_a_site():
+    assert [s.keys for s in intents.parse("open a new tab in chrome")] == ["ctrl+t"]
+    assert [s.keys for s in intents.parse("افتح تاب جديد بالكروم")] == ["ctrl+t"]
+    assert [s.text for s in intents.parse("افتح جوجل في تاب جديد")] == ["https://www.google.com/"]

@@ -250,7 +250,7 @@ _TYPE_RE = re.compile(rf"^(?:{_TYPE_VERBS})(?:\s*:\s*|\s+)(?P<text>\S.*)$", re.S
 
 _OPEN_VERBS = (r"(?:open|launch|start|run|fire up|load|execute|"
                r"افتح|فتح|تفتح|افتحلي|فتحلي|تفتحلي|افتحي|افتحلنا|فتحلنا|افتحيلي|شغل|تشغل|شغللي|شغلي|تشغللي|شغلنا|"
-               r"ابدا|اطلق|شغلّي)")
+               r"ابدا|اطلق|شغلّي|وفتح|وافتح|وفتحلي|وافتحلي)")
 _SWITCH_VERBS = (r"(?:switch to|switch over to|go to|go back to|focus on|focus|bring up|show me|show|activate|change to|"
                  r"move to|jump to|"
                  r"روح|روحلي|انتقل|بدل|حول|حوللي|ارجع|ارجعلي|ودينا|وديني|خدني|اعرض|اعرضلي|فرجيني|ورجيني|وريني|اظهر)")
@@ -421,6 +421,47 @@ def _site(t: str) -> tuple[str, str] | None:
     return _SITE_INDEX.get(t) or _SITE_INDEX.get(strip_article(t))
 
 
+# "open YouTube in a new tab", "افتح يوتيوب في تاب جديد", "فتحلي بنيوتاب بموقع يوتيوب", "افتح new tab".
+_TAB_WORDS = {"تاب", "تابه", "تابت", "التاب", "لتاب", "لتابه", "لتابت", "بتاب", "بتابه", "نيوتاب", "بنيوتاب", "لنيوتاب",
+              "tab", "tabs", "newtab"}
+_SITE_FILLERS = {"جديد", "جديده", "a", "an", "in", "on", "the", "with", "for", "of", "في", "فيه", "فيها", "علي", "ع",
+                 "عل", "ب", "موقع", "بموقع", "الموقع", "لموقع", "site", "website", "web", "page", "صفحه", "channel",
+                 "قناه", "بقناه", "and", "و", "new", "نيو"}
+
+
+_BROWSER_NAMES = {"chrome", "firefox", "browser", "كروم", "الكروم", "بالكروم", "بكروم", "فايرفوكس", "الفايرفوكس",
+                  "المتصفح", "متصفح", "بالمتصفح"}
+
+
+def _tab_or_site(t: str) -> list[Step] | None | bool:
+    """Steps for a tab/website target; None when it isn't one; False when it mentions a tab
+    but names nothing known (let the planner try: "the tab that has the picture")."""
+    words = t.split()
+    has_tab = any(w in _TAB_WORDS for w in words)
+    rest = [w for w in words if w not in _TAB_WORDS and w not in _SITE_FILLERS
+            and not (has_tab and w in _BROWSER_NAMES)]  # "a new tab in chrome": the browser is context
+    if has_tab and not rest:
+        return [Step("key", keys="ctrl+t")]
+    if not rest or (not has_tab and len(rest) == len(words)):
+        return None  # nothing was stripped: an ordinary app name
+    name = " ".join(rest)
+    url = _url_like(name)
+    if url:
+        return [Step("open_url", text=url)]
+    site = _site(name)
+    if site:
+        return [Step("open_url", text=site[1])]
+    return False if has_tab else None
+
+
+# "في كروم ابحث عن …", "in chrome search for …", "عالتاب الموجود افتح …": the browser is context.
+_BROWSER_CONTEXT = re.compile(
+    r"^(?:(?:في|ب|بال|علي|عل|ع)\s*(?:ال)?(?:جوجل كروم|جوجل|كروم|المتصفح|متصفح|فايرفوكس|البراوزر|براوزر)|"
+    r"in (?:google )?chrome|in firefox|in the browser|"
+    r"(?:عال|علي ال|في ال|بال)تاب(?: الموجود| الحالي| هاد| هذا)?(?: حاليا| هلا| هلق)?|"
+    r"(?:in|on) (?:this|the current|the) tab)\s+(?=\S)")
+
+
 def _folder(t: str) -> str | None:
     t = re.sub(r"^(?:the|my)\s+", "", t.strip())
     return _FOLDER_INDEX.get(t) or _FOLDER_INDEX.get(re.sub(r"\s+folder$", "", t))
@@ -453,6 +494,17 @@ def _parse_clause(original: str, *, from_voice: bool = False) -> list[Step] | No
     for pattern, message in _UNSUPPORTED:
         if pattern.search(n):
             raise PlanError(message)
+
+    # Browser context first ("في كروم ابحث عن الأخبار"): understand the rest on its own.
+    ctx = _BROWSER_CONTEXT.match(n)
+    if ctx:
+        # Drop the same number of words from the original (prefix words have no punctuation),
+        # so URLs and typed text in the rest keep their exact spelling.
+        k = len(n[:ctx.end()].split())
+        tail = " ".join(o.split()[k:])
+        rest = _parse_clause(tail, from_voice=from_voice) if tail and tail != o else None
+        if rest:
+            return rest
 
     # 2. Whole-phrase tables.
     if n in _DESCRIBE:
@@ -555,6 +607,9 @@ def _parse_clause(original: str, *, from_voice: bool = False) -> list[Step] | No
         if site:
             name, url = site
             return [Step("open_app", target=name, extra={"fallback_url": url})]
+        tab = _tab_or_site(t)
+        if tab is not None:
+            return tab or None
         if t and len(t.split()) <= 5:
             return [Step("open_app", target=t)]
         return None

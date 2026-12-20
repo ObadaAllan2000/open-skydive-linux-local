@@ -40,6 +40,13 @@ class Speech:
     run_after_voice: bool = False  # False: show the transcript for review first
     microphone: str = ""  # PipeWire source name; "" = the default microphone
     wake_word: str = ""  # hands-free: if set (e.g. "يا مساعد, hey assistant"), only commands starting with it run
+    # Hands-free: before acting on speech the rules didn't clearly recognise (the planner's reading, or
+    # a corrected mishearing that types/clicks/closes), ask "was this meant for me?". Off = just do it.
+    # Sending, deleting, paying and passwords always ask, whatever this says.
+    hands_free_ask_unsure: bool = True
+    # Use the speech model adapted to your own voice (`skydive-local voice train`) once one has been
+    # trained and found better than the standard one.
+    personal_model: bool = True
 
 
 @dataclass

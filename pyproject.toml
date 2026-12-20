@@ -100,6 +100,8 @@ linux-local-fast = ["faster-whisper==1.2.1", "ctranslate2==4.9.0", "rapidocr==3.
                     "opencv-python-headless==5.1.0.95", "shapely==2.2.0", "pyclipper==1.4.0", "omegaconf==2.3.1"]
 # NVIDIA GPUs only: the CUDA 12 / cuDNN 9 runtime libraries CTranslate2 loads (user space, ~2 GB).
 linux-local-cuda = ["nvidia-cublas-cu12==12.8.4.1", "nvidia-cuda-runtime-cu12==12.8.90", "nvidia-cudnn-cu12==9.10.2.21"]
+# linux-local-train: only for `skydive-local voice train` (adapting speech to your voice, CPU torch is enough).
+linux-local-train = ["torch>=2.4", "transformers==4.48.3", "peft==0.15.2", "accelerate>=1.0"]
 # coverage: the CI gate's coverage floor (make ci-python); no dependencies of its own.
 dev = ["pytest==9.2.0", "iniconfig==2.3.1", "packaging==26.4", "pluggy==1.7.0", "pygments==2.21.0",
        "coverage==7.18.0"]

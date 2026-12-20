@@ -125,6 +125,7 @@ class Repair:
     score: float  # 0..1, how close it is to what was heard
     changes: list[tuple[str, str]] = field(default_factory=list)
     whole_phrase: bool = False
+    source: str = "repair"  # repair | memory (taught by the user) | jordanian (phrase list)
 
 
 def _best(word: str, vocab, limit: float) -> tuple[str, float] | None:

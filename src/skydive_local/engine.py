@@ -27,7 +27,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Callable, Protocol
 
-from . import a11y, intents, safety, voicefix
+from . import a11y, intents, knowledge, safety, voicefix
 from .apps import App, AppIndex
 from .config import STATE_DIR, Config
 from .llm import Cancelled, LLMError, Ollama
@@ -94,6 +94,7 @@ class RunResult:
     mode: str
     source: str = ""  # rules | planner | dictation
     heard_as: str = ""  # a spoken command repaired to this text
+    understood_by: str = ""  # repair | memory | jordanian, when heard_as is set
     steps: list[Step] = field(default_factory=list)
     message: str = ""
     cancelled: bool = False
@@ -102,7 +103,7 @@ class RunResult:
 
     def to_dict(self) -> dict:
         return {"ok": self.ok, "command": self.command, "mode": self.mode, "source": self.source, "heard_as": self.heard_as,
-                "steps": [s.to_dict() for s in self.steps], "message": self.message, "cancelled": self.cancelled,
+                "understood_by": self.understood_by, "steps": [s.to_dict() for s in self.steps], "message": self.message, "cancelled": self.cancelled,
                 "timings_ms": {k: round(v, 1) for k, v in self.timings.items()}, "done_steps": self.done_steps}
 
 
@@ -128,6 +129,7 @@ class Engine:
         from .ocr import ScreenOCR
 
         self.ocr = ScreenOCR()
+        self.knowledge = knowledge.default()
         self.target: Window | None = None
 
     # ------------------------------------------------------------ control
@@ -220,18 +222,33 @@ class Engine:
             else:
                 repaired = None
                 if from_voice:
-                    # Small speech models often mishear one word of a short command ("سكّر الشباكة",
-                    # "Twitch to…"): snap it to the closed command vocabulary when that is unambiguous.
-                    steps, repaired = voicefix.understand(command, resolvable=self._resolvable)
+                    # What this user taught or corrected before wins over everything else.
+                    steps, repaired = self._known(command, personal_only=True)
+                    if steps is None:
+                        # Small speech models often mishear one word of a short command ("سكّر الشباكة",
+                        # "Twitch to…"): snap it to the closed command vocabulary when that is unambiguous.
+                        steps, repaired = voicefix.understand(command, resolvable=self._resolvable)
                     if repaired is not None and steps is None and intents.is_stop(repaired.text):
                         res.cancelled, res.message = True, "Stopped."
                         self.ui.state("cancelled", res.message)
                         return res
+                    if steps is not None and not self._resolvable(steps):
+                        # The rules read it as "open <name>", but nothing here has that name and no
+                        # close command fits ("افتح لعب التابل فيها صورة"): let the planner try.
+                        steps, repaired = None, None
                 else:
                     steps = intents.parse(command, from_voice=from_voice)
+                if steps is None and repaired is None:
+                    # A Jordanian way of saying a known command ("زيدلي تاب", "وطّيلي شوي").
+                    steps, repaired = self._known(command, personal_only=False, typed=not from_voice)
+                    if repaired is not None and steps is None:  # a taught/known "stop"
+                        res.cancelled, res.message = True, "Stopped."
+                        self.ui.state("cancelled", res.message)
+                        return res
                 res.source = "rules"
                 if repaired is not None:
                     res.heard_as = repaired.text
+                    res.understood_by = repaired.source
                     reply = f"Understood as / فهمتها: “{repaired.text}”"
                 res.timings["rules_ms"] = (time.perf_counter() - t1) * 1000
                 if steps is None:
@@ -245,9 +262,13 @@ class Engine:
                             controls = a11y.visible_names(self.target.pid)
                         except Exception:
                             controls = []
+                    try:
+                        examples = [knowledge.example_line(say, st) for say, st in self.knowledge.examples(command)]
+                    except Exception:
+                        examples = []
                     steps, reply = self.planner.plan(command, windows=[w.title for w in wins][-10:],
                                                      active=self.target.title if self.target else "",
-                                                     controls=controls, cancel=self.cancel_event)
+                                                     controls=controls, examples=examples, cancel=self.cancel_event)
                     res.timings["planner_ms"] = (time.perf_counter() - t2) * 1000
                     _ground_clicks(steps, command, controls)
                     if self.planner.last:
@@ -283,11 +304,13 @@ class Engine:
                 reasons.insert(0, "I'm not sure this was meant for me. I understood: "
                                + "; ".join(s.describe() for s in steps)
                                + " / لست متأكداً أنك تكلمني. هل أنفّذ؟ قل «نعم، نفّذ» أو «لا».")
+            asked_guess = False
             if res.heard_as and getattr(self, "confirm_model_plans", False) and (
                     repaired.score < 0.85 or not voicefix.harmless(steps)):
                 # Hands-free acting on a corrected guess: only harmless, close matches run without a yes.
                 reasons.insert(0, f"I heard “{command}” and understood “{repaired.text}”. "
                                f"/ سمعت «{command}» وفهمت «{repaired.text}». هل أنفّذ؟")
+                asked_guess = True
             if reasons:
                 self.ui.state("confirming", "Waiting for your confirmation…")
                 if not self.ui.confirm("This command needs your confirmation before it runs:", reasons,
@@ -295,6 +318,9 @@ class Engine:
                     res.cancelled, res.message = True, "Not confirmed: nothing was done."
                     self.ui.state("cancelled", res.message)
                     return res
+                if asked_guess and repaired.source != "memory":
+                    # The user said yes to "I understood …": next time, no need to guess.
+                    self.remember(command, repaired.text, how="confirmed")
             self._check()
             t3 = time.perf_counter()
             for i, s in enumerate(steps):
@@ -337,6 +363,49 @@ class Engine:
         x1, y1 = min(sw, w.x + w.w), min(sh, w.y + w.h)
         return [r for r in ((0, 0, sw, y0), (0, y1, sw, sh - y1), (0, y0, x0, y1 - y0), (x1, y0, sw - x1, y1 - y0))
                 if r[2] > 0 and r[3] > 0]
+
+    # ------------------------------------------------------------ knowledge
+    def _known(self, command: str, *, personal_only: bool, typed: bool = False):
+        """(steps, Repair) for a phrase this user taught/corrected (`personal_only`) or a known
+        Jordanian phrasing; (None, Repair) for a known way of saying "stop"; else (None, None).
+        Typed text needs a closer match than speech: it was not misheard."""
+        try:
+            if personal_only:
+                hit = self.knowledge.recall(command)
+            else:
+                hit = self.knowledge.recall(command, min_score=0.95 if typed else 0.9) or \
+                    self.knowledge.lookup(command, min_score=0.9 if typed else 0.8)
+        except Exception:
+            return None, None
+        if hit is None:
+            return None, None
+        rep = voicefix.Repair(hit.entry.means, hit.score, whole_phrase=True, source=hit.entry.source)
+        if intents.is_stop(hit.entry.means):
+            return None, rep
+        steps = intents.parse(hit.entry.means, from_voice=True)
+        if steps is None or not self._resolvable(steps):
+            return None, None
+        return steps, rep
+
+    def remember(self, heard: str, meant: str, how: str = "") -> bool:
+        """Learn "when I say `heard` I mean `meant`" (meant must be a command the rules understand)."""
+        try:
+            return self.knowledge.remember(heard, meant, how=how)
+        except OSError:
+            return False
+
+    def learn_edit(self, heard: str, edited: str) -> bool:
+        """The user corrected a transcript before running it. Learn heard → edited only when what was
+        heard was not plainly understood (a mishearing); if the rules understood it as it was, the
+        user changed their mind rather than corrected the speech model."""
+        if not heard.strip() or not edited.strip() or heard.strip() == edited.strip():
+            return False
+        known, _ = self._known(heard, personal_only=True)
+        if known is None:
+            steps, repaired = voicefix.understand(heard, resolvable=self._resolvable)
+            if steps is not None and repaired is None and self._resolvable(steps):
+                return False
+        return self.remember(heard, edited, how="edit")
 
     # ------------------------------------------------------------ resolution
     def _resolvable(self, steps: list[Step]) -> bool:
