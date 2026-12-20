@@ -59,6 +59,9 @@ The installer sets up:
 | علّي الصوت · mute | volume |
 | روح على فايرفوكس · switch to Firefox | focuses that window |
 | ابحث عن مطاعم في عمان | web search in your browser |
+| روح على تاب اليوتيوب · go to the YouTube tab | finds that browser tab |
+| سكر كل التابات الا اليوتيوب · close all tabs except YouTube | closes the other tabs |
+| ابحث في اليوتيوب عن … | searches YouTube |
 | قديش الساعة · what time is it | answers locally |
 | شو في عالشاشة · what's on the screen | describes the screen (slow, see below) |
 | وقف · stop | stops immediately |

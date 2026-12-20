@@ -98,6 +98,8 @@ def review_step(step: Step, *, window_class: str = "", window_title: str = "") -
         return Verdict("allow")
     if k == "close_window":
         return Verdict("allow")
+    if k == "close_other_tabs" and step.source == "planner":
+        return Verdict("confirm", "This closes several browser tabs.")
     return Verdict("allow")
 
 

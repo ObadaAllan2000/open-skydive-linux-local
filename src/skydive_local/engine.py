@@ -21,6 +21,7 @@ import copy
 import sys
 import json
 import os
+import re
 import subprocess
 import threading
 import time
@@ -33,7 +34,7 @@ from .config import STATE_DIR, Config
 from .llm import Cancelled, LLMError, Ollama
 from .planner import Planner
 from .steps import PlanError, Step
-from .textnorm import detect_language, key_form
+from .textnorm import detect_language, key_form, normalize
 from .vision import Vision
 from .x11 import X11, Window, X11Error
 
@@ -95,6 +96,7 @@ class RunResult:
     source: str = ""  # rules | planner | dictation
     heard_as: str = ""  # a spoken command repaired to this text
     understood_by: str = ""  # repair | memory | jordanian, when heard_as is set
+    from_voice: bool = False
     steps: list[Step] = field(default_factory=list)
     message: str = ""
     cancelled: bool = False
@@ -103,8 +105,36 @@ class RunResult:
 
     def to_dict(self) -> dict:
         return {"ok": self.ok, "command": self.command, "mode": self.mode, "source": self.source, "heard_as": self.heard_as,
-                "understood_by": self.understood_by, "steps": [s.to_dict() for s in self.steps], "message": self.message, "cancelled": self.cancelled,
+                "understood_by": self.understood_by, "from_voice": self.from_voice, "steps": [s.to_dict() for s in self.steps], "message": self.message, "cancelled": self.cancelled,
                 "timings_ms": {k: round(v, 1) for k, v in self.timings.items()}, "done_steps": self.done_steps}
+
+
+_BROWSER_CLASS = re.compile(r"chrom|firefox|brave|vivaldi|opera|edge|epiphany|librewolf|navigator", re.I)
+
+
+def _is_browser(w: Window) -> bool:
+    return bool(_BROWSER_CLASS.search(w.wm_class or ""))
+
+
+def _is_browser_name(name: str) -> bool:
+    return bool(re.search(r"chrom|firefox|كروم|فايرفوكس|browser|متصفح|brave", name or "", re.I))
+
+
+def _page_title(window_title: str) -> str:
+    """'Video - YouTube - Google Chrome' -> 'Video - YouTube'."""
+    return re.sub(r"\s+[-—–]\s+(?:Google Chrome|Chromium|Mozilla Firefox|Firefox|Brave|Vivaldi|Opera|Microsoft Edge)$", "",
+                  window_title or "").strip()
+
+
+def _title_matches(title: str, target: str) -> bool:
+    from .intents import SITES
+
+    t = key_form(title)
+    names = {target}
+    for name, (_url, aliases) in SITES.items():
+        if target == name or key_form(target) in {key_form(a) for a in aliases}:
+            names |= {name, *aliases}
+    return any(key_form(n) and key_form(n) in t for n in names)
 
 
 class StepFailed(RuntimeError):
@@ -202,6 +232,7 @@ class Engine:
     def _run(self, command, execute, target_wid, from_voice, dictation, language) -> RunResult:
         mode = "execute" if execute else "preview"
         res = RunResult(False, command, mode)
+        res.from_voice = bool(from_voice)
         t0 = time.perf_counter()
         lang = language if language in ("ar", "en") else ("ar" if detect_language(command) in ("ar", "mixed") else "en")
         try:
@@ -420,6 +451,10 @@ class Engine:
         for s in steps:
             if s.kind == "open_app":
                 app, _ = self.apps.resolve(s.target)
+                if app is None and not s.extra.get("fallback_url"):
+                    site = intents._site(normalize(s.target))  # the model said "open_app youtube"
+                    if site:
+                        s.extra["fallback_url"] = site[1]
                 if app is None and s.extra.get("fallback_url"):
                     s.kind, s.text = "open_url", s.extra["fallback_url"]
                     continue
@@ -471,6 +506,12 @@ class Engine:
                 if not path or not os.path.isdir(path):
                     raise PlanError(f"The folder “{s.target}” does not exist.")
                 s.extra["path"] = path
+            elif s.kind in ("switch_tab", "close_other_tabs"):
+                if not any(_is_browser(w) for w in self.user_windows()) and not any(
+                        p.kind in ("open_url", "search_web") or (p.kind in ("open_app", "switch_window") and
+                                                                 _is_browser_name(p.target))
+                        for p in steps[:steps.index(s)]):
+                    raise PlanError("No browser window is open.")
             elif s.kind == "search_web":
                 from urllib.parse import quote_plus
 
@@ -491,6 +532,75 @@ class Engine:
             elif s.kind == "open_path":
                 cls, title = "org.gnome.Nautilus", "files"
         return cls, title
+
+    # ------------------------------------------------------------ browser tabs
+    def _browser_window(self) -> Window:
+        """The browser to work in: the target window if it is one, else the most recent browser."""
+        if self.target is not None and _is_browser(self.target):
+            w = self.target
+        else:
+            active = self.x11.window(self.x11.active_window() or 0)
+            browsers = [b for b in self.user_windows() if _is_browser(b)]
+            w = active if active is not None and _is_browser(active) else (browsers[-1] if browsers else None)
+        if w is None:
+            raise StepFailed("No browser window is open.")
+        self.target = w
+        self._focus_target()
+        return w
+
+    def _tab_title(self, wid: int) -> str:
+        w = self.x11.window(wid)
+        if w is None:
+            raise StepFailed("The browser window has closed.")
+        return _page_title(w.title)
+
+    def _title_after(self, wid: int, combo: str, before: str, timeout: float = 0.8) -> str:
+        """Press `combo` and wait (briefly) until the tab title changes."""
+        self._check()
+        self.x11.key_combo(combo)
+        end = time.monotonic() + timeout
+        title = before
+        while time.monotonic() < end:
+            time.sleep(0.05)
+            title = self._tab_title(wid)
+            if title != before:
+                break
+        return title
+
+    def _go_to_tab(self, w: Window, target: str) -> str:
+        """Cycle the tabs (Ctrl+PageDown) until one's title matches; stop after a full round."""
+        start = self._tab_title(w.wid)
+        if _title_matches(start, target):
+            return start
+        title = start
+        for _ in range(60):
+            title = self._title_after(w.wid, "ctrl+Page_Down", title)
+            if _title_matches(title, target):
+                return title
+            if title == start:
+                break
+        raise StepFailed(f"No open tab matches “{target}”.")
+
+    def _close_other_tabs(self, w: Window) -> str:
+        """Close every tab but the current one: repeatedly look at the last tab (Ctrl+9) and the
+        first (Ctrl+1) and close whichever is not the kept one. Stops when both ends are the kept
+        tab, or when a tab refuses to close (e.g. a page asking "leave site?")."""
+        keep = self._tab_title(w.wid)
+        closed = 0
+        for _ in range(100):
+            title = self._title_after(w.wid, "ctrl+9", self._tab_title(w.wid), timeout=0.4)
+            if title == keep:
+                title = self._title_after(w.wid, "ctrl+1", title, timeout=0.4)
+                if title == keep:
+                    break
+            after = self._title_after(w.wid, "ctrl+w", title, timeout=1.5)
+            if after == title:
+                raise StepFailed(f"Closed {closed} tab(s); the tab “{title}” did not close (it may be asking "
+                                 "something). / سكّرت بعض التابات وواحد ما تسكّر.")
+            closed += 1
+        if self._tab_title(w.wid) != keep:  # end on the kept tab
+            self._go_to_tab(w, keep)
+        return f"Closed {closed} other tab(s); kept “{keep}”."
 
     # ------------------------------------------------------------ actions
     def _focus_target(self) -> Window:
@@ -590,6 +700,15 @@ class Engine:
             self._focus_target()
             self.x11.key_combo(s.keys)
             return ""
+        if k == "switch_tab":
+            w = self._browser_window()
+            title = self._go_to_tab(w, s.target)
+            return f"Switched to the tab “{title}”."
+        if k == "close_other_tabs":
+            w = self._browser_window()
+            if s.target:
+                self._go_to_tab(w, s.target)
+            return self._close_other_tabs(w)
         if k == "scroll":
             w = self._focus_target()
             far = s.direction in ("top", "bottom")

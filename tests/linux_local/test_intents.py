@@ -165,7 +165,8 @@ def test_youtube_channel_and_chain():
 
 def test_browser_prefix_keeps_typed_text_exact():
     steps = intents.parse("في كروم اكتب مرحبا يا جماعة", from_voice=True)
-    assert [(s.kind, s.text) for s in steps] == [("type", "مرحبا يا جماعة")]
+    # the named browser comes forward first, then the text is typed exactly
+    assert [(s.kind, s.target or s.text) for s in steps] == [("switch_window", "chrome"), ("type", "مرحبا يا جماعة")]
 
 
 def test_tab_words_do_not_swallow_ordinary_commands():
@@ -176,6 +177,59 @@ def test_tab_words_do_not_swallow_ordinary_commands():
 
 
 def test_browser_name_is_context_for_tabs_but_google_is_a_site():
-    assert [s.keys for s in intents.parse("open a new tab in chrome")] == ["ctrl+t"]
-    assert [s.keys for s in intents.parse("افتح تاب جديد بالكروم")] == ["ctrl+t"]
+    for text in ("open a new tab in chrome", "افتح تاب جديد بالكروم", "افتح نوتاب في جوجل كروم"):
+        assert [(s.kind, s.target or s.keys) for s in intents.parse(text)] == [("switch_window", "chrome"),
+                                                                             ("key", "ctrl+t")], text
     assert [s.text for s in intents.parse("افتح جوجل في تاب جديد")] == ["https://www.google.com/"]
+
+
+T = lambda steps: steps and [(s.kind, s.target or s.keys or s.text or s.direction) for s in steps]
+
+
+@pytest.mark.parametrize("text,want", [
+    # seen in real use (runs log, Dec 2026)
+    ("سكر كل تاب الا تاب اليوتيوب", [("close_other_tabs", "youtube")]),
+    ("سكر التابتين هذول إلا خلتابت اليوتيوب لحالها بس", [("close_other_tabs", "youtube")]),
+    ("سكر كل التبويبات خلي التبويب في اليوتيوب بس", [("close_other_tabs", "youtube")]),
+    ("أتخلّي بس تاب واحد", [("close_other_tabs", "")]),
+    ("close all tabs except youtube", [("close_other_tabs", "youtube")]),
+    ("close the other tabs", [("close_other_tabs", "")]),
+    ("روح على تاب اليوتيوب", [("switch_tab", "youtube")]),
+    ("go to the youtube tab", [("switch_tab", "youtube")]),
+    ("ارجع لجوجل كروم على اليوتيوب", [("switch_window", "chrome"), ("switch_tab", "youtube")]),
+    ("سكر تاب اليوتيوب", [("switch_tab", "youtube"), ("key", "ctrl+w")]),
+    ("سكر التاب", [("key", "ctrl+w")]),
+    ("سكر جوجل كروم كله", [("close_window", "جوجل كروم")]),
+    ("سكر جوجل كروم كلو", [("close_window", "جوجل كروم")]),
+    ("اعمل سكرول للصفحة", [("scroll", "down")]),
+    ("scroll the page", [("scroll", "down")]),
+])
+def test_tabs_and_real_phrases(text, want):
+    assert T(intents.parse(text, from_voice=True)) == want
+
+
+def test_close_all_tabs_without_saying_which_is_not_a_rule():
+    assert intents.parse("سكر كل التابات") is None
+
+
+@pytest.mark.parametrize("text,query", [
+    ("ابحث في اليوتيوب عن بيان سبورت", "بيان سبورت"),
+    ("ابحث عن بيانسبورت في تابت في تبويب اليوتيوب", "بيانسبورت"),
+    ("دور عاليوتيوب على اغاني فيروز", "اغاني فيروز"),
+    ("search youtube for cats", "cats"),
+])
+def test_youtube_search_both_word_orders(text, query):
+    from urllib.parse import quote_plus
+
+    steps = intents.parse(text, from_voice=True)
+    assert T(steps) == [("open_url", "https://www.youtube.com/results?search_query=" + quote_plus(query))]
+
+
+def test_search_inside_a_named_browser_keeps_the_query():
+    steps = intents.parse("داخل جوجل كروم افتح تاب جديد وبحث لي عن اسعار البيتكوين في هسة", from_voice=True)
+    assert T(steps) == [("switch_window", "chrome"), ("key", "ctrl+t"), ("search_web", "اسعار البيتكوين")]
+
+
+def test_close_a_named_tab_in_english_word_order():
+    assert T(intents.parse("close the youtube tab")) == [("switch_tab", "youtube"), ("key", "ctrl+w")]
+    assert T(intents.parse("close this tab")) == [("key", "ctrl+w")]

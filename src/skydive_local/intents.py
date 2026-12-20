@@ -345,7 +345,7 @@ _SPLIT_MARKERS = re.compile(
     r"\s*(?:,|،)?\s*(?<!\S)(?:and then|then|after that|afterwards|ثم|بعدين|وبعدين|بعدها|وبعدها|بعد هيك|وبعد هيك|"
     r"بعد ذلك|وبعد ذلك|بعد كذا)(?!\S)\s*|\s*[,،]\s*(?=\S)|\s+(?<!\S)and(?=\s)\s*|"
     r"\s+(?<!\S)و\s+|\s+(?=و[\u064B-\u0652]*(?:ا|أ|إ)?(?:ضغط|فتح|كتب|روح|سكر|نزل|طلع|حفظ|كبس|دوس|نسخ|لصق|ستن|نتظر|"
-    r"مرر|بدل|رجع|شغل|صغر|كبر|حدد|علي|وطي|كتم)\S*)")
+    r"مرر|بدل|رجع|شغل|صغر|كبر|حدد|علي|وطي|كتم|بحث|دور)\S*)")
 
 
 # ----------------------------------------------------------------- clause parser
@@ -369,6 +369,8 @@ def _scroll(n: str) -> Step | None:
         verb_dir, rest = "up", n[m.end():]
     elif (m := re.match(rf"^(?:{_SCROLL_VERB_AR}|{_SCROLL_VERB_EN})(?:\s|$)", n)):
         rest = n[m.end():]
+        if re.match(r"(?:اعمل سكرول|سكرول|اسكرول|scroll|مرر|مررلي)$", m.group(0).strip()):
+            verb_dir = "generic"
     elif n in ("down", "up", "page down", "page up"):
         rest = n
     else:
@@ -377,13 +379,15 @@ def _scroll(n: str) -> Step | None:
     for pattern, d in _TOP_BOTTOM:  # "to the bottom of the page" before fillers are dropped
         if re.fullmatch(pattern, raw):
             return Step("scroll", direction=d)
-    rest = re.sub(r"(?<!\S)(?:the|a|page|list|الصفحه|صفحه|بالصفحه|في الصفحه|القائمه|بالقائمه|في القائمه|القايمه|بالقايمه|"
+    rest = re.sub(r"(?<!\S)(?:the|a|page|list|الصفحه|صفحه|بالصفحه|في الصفحه|للصفحه|عالصفحه|لصفحه|القائمه|بالقائمه|في القائمه|القايمه|بالقايمه|"
                   r"it|times|time|مرات|clicks|بس|كمان شوي)(?!\S)", " ", rest)
     rest = re.sub(r"\s+", " ", rest).strip()
     for pattern, d in _TOP_BOTTOM:
         if re.fullmatch(pattern, rest):
             return Step("scroll", direction=d)
-    direction, amount = verb_dir, 0
+    generic = verb_dir == "generic"
+    direction, amount = ("" if generic else verb_dir), 0
+    verb_dir = "" if generic else verb_dir
     for w in rest.split():
         if w in _DIR_WORDS:
             if direction and _DIR_WORDS[w] != direction and not verb_dir:
@@ -400,6 +404,8 @@ def _scroll(n: str) -> Step | None:
         else:
             return None
     if not direction:
+        if generic:  # "اعمل سكرول للصفحة" / "scroll the page"
+            return Step("scroll", direction="down", amount=amount or 5)
         return None
     return Step("scroll", direction=direction, amount=amount or 5)
 
@@ -417,13 +423,15 @@ def _url_like(t: str) -> str | None:
 
 
 def _site(t: str) -> tuple[str, str] | None:
-    t = re.sub(r"^(?:موقع|الموقع|site|website|the website)\s+", "", t.strip())
+    t = re.sub(r"^(?:موقع|الموقع|موقي|موقا|موقه|بموقع|site|website|the website)\s+", "", t.strip())
     return _SITE_INDEX.get(t) or _SITE_INDEX.get(strip_article(t))
 
 
 # "open YouTube in a new tab", "افتح يوتيوب في تاب جديد", "فتحلي بنيوتاب بموقع يوتيوب", "افتح new tab".
 _TAB_WORDS = {"تاب", "تابه", "تابت", "التاب", "لتاب", "لتابه", "لتابت", "بتاب", "بتابه", "نيوتاب", "بنيوتاب", "لنيوتاب",
+              "نوتاب", "بنوتاب", "لنوتاب", "عالتاب", "بالتاب", "تبويب", "التبويب", "بتبويب", "لتبويب", "بالتبويب",
               "tab", "tabs", "newtab"}
+_BROWSER_PHRASE = re.compile(r"(?<!\S)(?:بال|بـ|ب|ال)?(?:جوجل كروم|غوغل كروم|google chrome|موزيلا فايرفوكس|mozilla firefox)(?!\S)")
 _SITE_FILLERS = {"جديد", "جديده", "a", "an", "in", "on", "the", "with", "for", "of", "في", "فيه", "فيها", "علي", "ع",
                  "عل", "ب", "موقع", "بموقع", "الموقع", "لموقع", "site", "website", "web", "page", "صفحه", "channel",
                  "قناه", "بقناه", "and", "و", "new", "نيو"}
@@ -433,15 +441,44 @@ _BROWSER_NAMES = {"chrome", "firefox", "browser", "كروم", "الكروم", "�
                   "المتصفح", "متصفح", "بالمتصفح"}
 
 
+def _browser_in(t: str) -> str:
+    """'chrome' / 'firefox' when the text names that browser."""
+    if re.search(r"كروم|chrome", t):
+        return "chrome"
+    if re.search(r"فايرفوكس|فيرفوكس|firefox", t):
+        return "firefox"
+    return ""
+
+
+def _keep_target(t: str) -> str:
+    """'خلتابت اليوتيوب لحالها بس' -> 'youtube'; '' for the current tab."""
+    words = []
+    for w in t.split():
+        w = re.sub(r"^(?:خلي|خل|اترك|ابقي)(?=\S)", "", w)
+        if w in _TAB_WORDS or w in _SITE_FILLERS or w in {
+                "خلي", "خلت", "خليلي", "اترك", "تبع", "اللي", "الي", "فيه", "فيها", "لحالها", "لحاله", "لوحدها", "بس",
+                "فقط", "only", "alone", "keep", "open", "مفتوح", "مفتوحه", "the", "one", "واحد", "وحده", "هاد", "هذا",
+                "هاي", "this", "current", "الحالي", "الموجود"}:
+            continue
+        words.append(w)
+    name = " ".join(words)
+    site = _site(name)
+    return site[0] if site else name
+
+
 def _tab_or_site(t: str) -> list[Step] | None | bool:
     """Steps for a tab/website target; None when it isn't one; False when it mentions a tab
     but names nothing known (let the planner try: "the tab that has the picture")."""
     words = t.split()
     has_tab = any(w in _TAB_WORDS for w in words)
+    browser = _browser_in(t) if has_tab else ""
+    if has_tab:
+        words = _BROWSER_PHRASE.sub(" ", t).split()
     rest = [w for w in words if w not in _TAB_WORDS and w not in _SITE_FILLERS
             and not (has_tab and w in _BROWSER_NAMES)]  # "a new tab in chrome": the browser is context
     if has_tab and not rest:
-        return [Step("key", keys="ctrl+t")]
+        # "افتح نوتاب في جوجل كروم": bring that browser forward first, so ctrl+t lands in it.
+        return ([Step("switch_window", target=browser)] if browser else []) + [Step("key", keys="ctrl+t")]
     if not rest or (not has_tab and len(rest) == len(words)):
         return None  # nothing was stripped: an ordinary app name
     name = " ".join(rest)
@@ -456,10 +493,62 @@ def _tab_or_site(t: str) -> list[Step] | None | bool:
 
 # "في كروم ابحث عن …", "in chrome search for …", "عالتاب الموجود افتح …": the browser is context.
 _BROWSER_CONTEXT = re.compile(
-    r"^(?:(?:في|ب|بال|علي|عل|ع)\s*(?:ال)?(?:جوجل كروم|جوجل|كروم|المتصفح|متصفح|فايرفوكس|البراوزر|براوزر)|"
+    r"^(?:(?:في|ب|بال|علي|عل|ع|داخل|جوا|جوه|من)\s*(?:ال)?(?:جوجل كروم|جوجل|كروم|المتصفح|متصفح|فايرفوكس|البراوزر|براوزر)|"
     r"in (?:google )?chrome|in firefox|in the browser|"
     r"(?:عال|علي ال|في ال|بال)تاب(?: الموجود| الحالي| هاد| هذا)?(?: حاليا| هلا| هلق)?|"
     r"(?:in|on) (?:this|the current|the) tab)\s+(?=\S)")
+
+
+_SEARCH_VERB = (r"(?:ابحث|ابحثلي|ابحث لي|بحث|بحثلي|بحث لي|دور|دورلي|دور لي|فتش|فتشلي|search|search for|look up)")
+# "في اليوتيوب", "باليوتيوب", "عاليوتيوب", "في تابت في تبويب اليوتيوب", "on youtube", "in the youtube tab"
+_YT_PLACE = (r"(?:(?:(?:في|ب|علي|ع|عل|on|in)\s*)?(?:(?:ال|بال|عال)?(?:تاب|تابت|تبويب)\s+(?:(?:تبع|في|ب|علي)\s+)?)*"
+             r"(?:ال|بال|عال|لل)?(?:يوتيوب|يوتوب)|(?:on |in )?(?:the )?youtube(?: tab)?)")
+
+_PLURAL_TABS = r"(?:التابات|تابات|التابتين|تابتين|التبويبات|تبويبات|التابين|tabs)"
+_ANY_TAB = rf"(?:{_PLURAL_TABS}|(?:ال)?تاب|(?:ال)?تبويب|tab)"
+_EXCEPT = r"(?:الا|غير|ما عدا|عدا|بس|except|but|other than|apart from|خلي|خلت|خليلي|اترك|خل)"
+_CLOSE_TABS = re.compile(
+    rf"{_CLOSE_VERBS} (?P<all>(?:كل|باقي|بقيه|جميع|all|all the|the|all other|other|the other) )?(?:ال)?{_ANY_TAB}"
+    rf"(?: (?:هذول|هدول|هاي|هذه|التانيه|الثانيه|الباقيه|التانيين|الثانيين|others?))*"
+    rf"(?:\s+(?:و)?(?P<except>{_EXCEPT})(?P<keep>(?:\s|(?=\S)).*))?")
+_KEEP_ONLY = re.compile(r"(?:ا?ت?خلي|خليلي|خلي لي|keep|leave)(?: لي)? (?P<keep>.+)")
+_ONLY = r"(?<!\S)(?:بس|فقط|only|just|واحد|وحده|one)(?!\S)"
+
+
+def _tab_commands(n: str) -> list[Step] | None:
+    """Browser tab commands said the way people say them:
+    "سكر كل التابات الا اليوتيوب", "سكر التابتين هذول الا خلتابت اليوتيوب لحالها بس",
+    "close all tabs except youtube", "خلي بس تاب واحد", "روح على تاب اليوتيوب",
+    "ارجع لجوجل كروم على اليوتيوب", "سكر تاب اليوتيوب"."""
+    m = _CLOSE_TABS.fullmatch(n)
+    if m:
+        plural = re.search(_PLURAL_TABS, n) is not None
+        if m.group("except") is not None:
+            return [Step("close_other_tabs", target=_keep_target(m.group("keep") or ""))]
+        if re.match(r"(?:باقي|بقيه|other|the other|all other) ", m.group("all") or "") or \
+                re.search(r"التانيه|الثانيه|الباقيه|التانيين|الثانيين|others", n):
+            return [Step("close_other_tabs", target="")]
+        if plural or m.group("all"):
+            return []  # "close all tabs": which window? not a rule; the planner may ask
+    m = re.fullmatch(rf"{_CLOSE_VERBS} (?:ال)?(?:تاب|تبويب|tab) (?:(?:تبع|of|the) )?(?P<t>.+)", n) or \
+        re.fullmatch(rf"{_CLOSE_VERBS} (?:the )?(?P<t>(?!this |that |the |current ).+?) tab", n)
+    if m and _keep_target(m.group("t")) and not re.fullmatch(_WINDOW_WORDS, m.group("t")):
+        return [Step("switch_tab", target=_keep_target(m.group("t"))), Step("key", keys="ctrl+w")]
+    m = _KEEP_ONLY.fullmatch(n)
+    if m and re.search(_ANY_TAB, n) and re.search(_ONLY, n):
+        return [Step("close_other_tabs", target=_keep_target(m.group("keep")))]
+    m = re.fullmatch(rf"{_SWITCH_VERBS}(?: {_SWITCH_PREP})? (?P<t>.+)", n)
+    if m:
+        t = m.group("t")
+        browser = _browser_in(t)
+        on = re.fullmatch(r"(?P<b>.+?) (?:علي|عل|ع|في|ب|on|to) (?:(?:ال)?(?:تاب|تبويب|tab) )?(?P<s>.+)", t)
+        if browser and on and _site(on.group("s")):
+            return [Step("switch_window", target=browser), Step("switch_tab", target=_site(on.group("s"))[0])]
+        if any(w in _TAB_WORDS for w in t.split()):
+            name = _keep_target(t)
+            if name and name not in _BROWSER_NAMES:
+                return [Step("switch_tab", target=name)]
+    return None
 
 
 def _folder(t: str) -> str | None:
@@ -504,6 +593,9 @@ def _parse_clause(original: str, *, from_voice: bool = False) -> list[Step] | No
         tail = " ".join(o.split()[k:])
         rest = _parse_clause(tail, from_voice=from_voice) if tail and tail != o else None
         if rest:
+            browser = _browser_in(n[:ctx.end()])
+            if browser and rest[0].kind in ("key", "scroll", "click", "type", "switch_tab", "close_other_tabs"):
+                rest = [Step("switch_window", target=browser)] + rest
             return rest
 
     # 2. Whole-phrase tables.
@@ -528,6 +620,11 @@ def _parse_clause(original: str, *, from_voice: bool = False) -> list[Step] | No
             seconds = 2
         return [Step("wait", amount=min(int(seconds), 30) * 1000)]
 
+    # 4a. Browser tabs.
+    tabs = _tab_commands(n)
+    if tabs is not None:
+        return tabs
+
     # 4. Window operations.
     if re.fullmatch(rf"(?:minimi[sz]e|hide|صغر|صغرلي|خبي|خبيلي|اخفي)(?: {_WINDOW_WORDS})?", n) or re.fullmatch(
         r"(?:نزل|نزللي) (?:الشباك|النافذه|هاد الشباك|هالشباك)", n
@@ -540,7 +637,10 @@ def _parse_clause(original: str, *, from_voice: bool = False) -> list[Step] | No
         what = (m.group("what") or "").strip()
         if not what or re.fullmatch(_WINDOW_WORDS, what):
             return [Step("close_window")]
+        what = re.sub(r"\s+(?:كله|كلو|كلها|كلهم|بالكامل|كامل|كليا|completely|entirely|all)$", "", what)
         what = _clean_target(what)
+        if not what or re.fullmatch(_WINDOW_WORDS, what):
+            return [Step("close_window")]
         if what in ("tab", "التاب", "the tab"):
             return [Step("key", keys="ctrl+w")]
         return [Step("close_window", target=what)]
@@ -576,17 +676,23 @@ def _parse_clause(original: str, *, from_voice: bool = False) -> list[Step] | No
         return [s]
 
     # 8. Web search.
-    m = re.fullmatch(r"(?:search youtube for|search on youtube for|ابحث في يوتيوب عن|ابحث باليوتيوب عن|دور في يوتيوب علي|"
-                     r"دور باليوتيوب علي|دورلي باليوتيوب علي|ابحث علي يوتيوب عن)\s+(?P<q>.+)", n)
+    m = re.fullmatch(rf"(?:search|search on|search in|{_SEARCH_VERB}) {_YT_PLACE} (?:(?:عن|علي|for|about) )?(?P<q>.+)", n) or \
+        re.fullmatch(rf"(?:search youtube for|search on youtube for)\s+(?P<q>.+)", n) or \
+        re.fullmatch(rf"(?:{_SEARCH_VERB}) (?:عن|علي|for|about) (?P<q>.+?) {_YT_PLACE}", n)
     if m:
-        return [Step("open_url", text="https://www.youtube.com/results?search_query=" + _quote(m.group("q")))]
+        q = _original_span(original, m.group("q"))
+        if normalize(q) in ("the", "a", "ال", "it", ""):  # "search for the YouTube" = go to YouTube
+            return [Step("open_url", text=SITES["youtube"][0])]
+        return [Step("open_url", text="https://www.youtube.com/results?search_query=" + _quote(q))]
     m = re.fullmatch(r"(?:search (?:the web |the internet |google |online )?for|google|look up|search|"
                      r"ابحث عن|ابحث علي|ابحثلي عن|ابحثلي علي|دور علي|دورلي علي|دورلي عن|فتش عن|فتش علي|فتشلي علي|"
+                     r"بحث عن|بحثلي عن|بحث لي عن|ابحث لي عن|ابحث لي علي|دور لي علي|دور لي عن|دور عن|"
                      r"جوجل|ابحث في جوجل عن|ابحث بجوجل عن|دور بجوجل علي|دورلي بجوجل علي|ابحث في النت عن|دور بالنت علي)"
                      r"\s+(?P<q>.+)", n)
     if m:
-        q = _original_tail(original, m.group("q"))
-        return [Step("search_web", text=q)]
+        q = re.sub(r"(?:\s+(?:في|ب|علي|ع|عن|من|on|in|at|for))+$", "", m.group("q"))
+        q = _original_span(original, q) if q else q
+        return [Step("search_web", text=q)] if q else None
 
     # 9. Open folder / URL / site / app.
     url_m = re.search(r"(https?://\S+|(?<![\w.])(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|org|net|io|dev|edu|gov|jo|"
@@ -683,7 +789,7 @@ def split_clauses(text: str) -> list[str]:
     parts = [p.strip() for p in _SPLIT_MARKERS.split(text) if p and p.strip()]
     # "واكتب" -> "اكتب": the conjunction is glued to the verb in Arabic.
     return [re.sub(r"^و(?=[\u064B-\u0652]*(?:ا|أ|إ)?(?:ضغط|فتح|كتب|روح|سكر|نزل|طلع|حفظ|كبس|دوس|نسخ|لصق|ستن|نتظر|مرر|بدل|"
-                   r"رجع|شغل|صغر|كبر|حدد|علي|وطي|كتم))", "", p) for p in parts]
+                   r"رجع|شغل|صغر|كبر|حدد|علي|وطي|كتم|بحث|دور))", "", p) for p in parts]
 
 
 def parse(text: str, *, from_voice: bool = False) -> list[Step] | None:

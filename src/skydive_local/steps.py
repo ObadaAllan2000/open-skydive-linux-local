@@ -26,6 +26,8 @@ KINDS = {
     "describe_screen",  # read-only: ask the vision model what is on screen
     "wait",  # amount: milliseconds
     "tell_time",  # read-only: answer with the local date and time
+    "switch_tab",  # target: site/page name -> the browser tab whose title has it
+    "close_other_tabs",  # target: the tab to keep ('' = the current one); closes the others in that window
 }
 
 
@@ -81,6 +83,10 @@ class Step:
             return f"Wait {self.amount} ms"
         if k == "tell_time":
             return "Tell the time and date"
+        if k == "switch_tab":
+            return f"Go to the “{self.target}” tab"
+        if k == "close_other_tabs":
+            return f"Close all tabs except “{self.target}”" if self.target else "Close the other tabs"
         return k
 
     def to_dict(self) -> dict:

@@ -24,6 +24,9 @@ from .textnorm import normalize
 
 _FOLD = str.maketrans({"ص": "س", "ث": "س", "ض": "د", "ظ": "ز", "ذ": "ز", "ط": "ت", "ق": "ك", "ح": "ه", "ع": "ا",
                        "ء": "ا", "غ": "خ"})
+# Letters small Whisper models swap in Jordanian speech, less close than the folded ones above:
+# ب/م/ن at a word's end ("كروب" for كروم), ق/ج/غ/ك (قوقل/جوجل/غوغل; Jordanian ق said as گ or ء).
+_NEAR = {frozenset(p) for p in ("بم", "من", "بن", "كج", "كخ", "جخ", "تد", "فب", "رل")}
 _AR_VOWELS = set("اويه")
 _EN_VOWELS = set("aeiouy")
 _WORD = re.compile(r"[\u0621-\u064Aa-z]{2,}")
@@ -46,6 +49,8 @@ def distance(a: str, b: str) -> float:
                 sub = 0.0
             elif fa[i - 1] == fb[j - 1]:
                 sub = 0.3
+            elif frozenset((fa[i - 1], fb[j - 1])) in _NEAR:
+                sub = 0.5
             elif a[i - 1] in _AR_VOWELS and b[j - 1] in _AR_VOWELS:
                 sub = 0.5
             else:

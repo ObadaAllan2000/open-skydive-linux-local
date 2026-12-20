@@ -48,6 +48,8 @@ SYSTEM = """You turn one desktop command into steps for an Ubuntu assistant. The
 Actions and fields:
 open_app{target}: start an app, target = its usual English name (firefox, calculator, text editor, terminal, files, settings, chrome, code)
 switch_window{target}: bring an open window/app to the front
+switch_tab{target}: go to the browser tab showing that site/page (e.g. "youtube")
+close_other_tabs{target}: close every browser tab except that one ("" = the current tab)
 close_window{target}: close a window ("" = current)
 minimize_window | maximize_window
 scroll{direction: up|down|left|right|top|bottom, amount: 1-30}
@@ -123,6 +125,7 @@ class Planner:
         res = self.raw(command, **kw)
         self.last = res
         steps, reply = parse_plan(res.content, res.done_reason)
+        steps = check_actions(steps, command)
         check_grounded(steps, command)
         return steps, reply
 
@@ -136,7 +139,9 @@ class Planner:
 
 
 def _grounded(text: str, command: str, min_share: float) -> bool:
-    t, c = normalize(text), normalize(command)
+    from .voicefix import fold
+
+    t, c = fold(normalize(text)), fold(normalize(command))
     if not t:
         return False
     if t in c:
@@ -153,6 +158,119 @@ def check_grounded(steps: list[Step], command: str) -> None:
         if s.kind == "type" and not _grounded(s.text, command, 0.7):
             raise PlanError(f"The local model wanted to type “{s.text}”, which is not in your command, so nothing "
                             "was done. To type text, say “type …” / “اكتب …”.")
+
+
+# Actions a small model must not invent: each needs a word for it in what the user said. Seen in
+# real use: "scroll the page" became minimize, "go back to it, don't close it" became close,
+# "close all of Chrome" became open Chrome, "open YouTube" became open the Videos folder.
+_CUES = {
+    "close_window": r"سكر(?!ول)|اغلق|اقفل|قفل|طفي|اطفي|close|quit|exit|kill",
+    "close_other_tabs": r"سكر(?!ول)|اغلق|اقفل|قفل|خلي|close|keep|only",
+    "minimize_window": r"صغر|خبي|اخفي|نزل الشباك|minimi|hide",
+    "maximize_window": r"كبر|وسع|فل سكرين|maximi|full ?screen|bigger",
+    "open_path": r"مجلد|ملف|فولدر|folder|director|downloads?|documents?|desktop|pictures|photos|music|videos|home|"
+                 r"تنزيل|التنزيل|تحميل|التحميل|مستند|المستند|وثائق|الوثائق|سطح المكتب|(?:ال)?صور(?:ي)?(?=\s|$)|موسيق|الموسيق|اغاني|"
+                 r"الاغاني|فيديوهات|الفيديوهات|الهوم|داونلود",
+    "describe_screen": r"شاشه|الشاشه|عالشاشه|بالشاشه|screen|شايف|بتشوف|تشوف|شوف|see|describe|وصف|اوصف|صف|اقرا|"
+                       r"read|look|طل",
+    "volume": r"صوت|الصوت|volume|mute|ميوت|اكتم|louder|quieter|sound",
+    "scroll": r"سكرول|اسكرول|نزل|انزل|نزلي|طلع|اطلع|طلعلي|تحت|لتحت|فوق|لفوق|اخر|لاخر|عالاخر|اول|لاول|اسحب|مرر|حرك|"
+              r"رجعني|وديني|خدني|scroll|down|up|bottom|top|end|page down|page up|further|more",
+    "click": r"اضغط|اكبس|كبس|دوس|ادعس|انقر|كليك|اختار|اختر|افتح|click|press|tap|hit|push|select|choose|open|pick",
+}
+
+
+_NEGATION = {"مش", "لا", "ما", "بلاش", "don't", "dont", "not", "never", "no"}
+
+
+def _asked(cue: str, c: str) -> bool:
+    """A cue starts at a word of the (normalized) command, maybe after a glued و/ف, and is not
+    negated by the word before it ("مش تسكرها", "don't close")."""
+    words = c.split()
+    for i in range(len(words)):
+        rest = " ".join(words[i:])
+        before = " ".join(words[max(0, i - 2):i])
+        negated = (i and words[i - 1] in _NEGATION) or before.endswith(("don t", "do not", "dont"))
+        if re.match(rf"(?:و|ف)?(?:{cue})", rest) and not negated:
+            return True
+    return False
+
+
+def _aliases_of(name: str) -> set[str]:
+    """Every way of saying an app or site that `name` is one of (English and Arabic)."""
+    from .apps import ALIASES
+    from .intents import SITES
+    from .textnorm import key_form
+
+    k = key_form(name)
+    out = {name}
+    for names, _ids in ALIASES.items():
+        if k in {key_form(n) for n in names}:
+            out |= set(names)
+    for site, (_url, aliases) in SITES.items():
+        if k in {key_form(a) for a in (site, *aliases)}:
+            out |= {site, *aliases}
+    return out
+
+
+def _names_something_said(target: str, command: str) -> bool:
+    if _grounded(target, command, 0.5):
+        return True
+    c = f" {normalize(command)} "
+    return any(f" {normalize(a)} " in c or f" ال{normalize(a)} " in c or f"{normalize(a)}" in c.replace(" ", "")
+               for a in _aliases_of(target) if len(normalize(a)) >= 3)
+
+
+def _url_said(url: str, command: str) -> bool:
+    from urllib.parse import parse_qs, urlparse
+
+    u = urlparse(url)
+    query = " ".join(v for k, vs in parse_qs(u.query).items() if k in ("q", "search_query", "query") for v in vs)
+    if query:
+        return _grounded(query, command, 0.5)
+    from .intents import SITES
+
+    for site, (site_url, _aliases) in SITES.items():
+        if urlparse(site_url).hostname == u.hostname and _names_something_said(site, command):
+            return True
+    label = (u.hostname or "").removeprefix("www.").removeprefix("web.").removeprefix("mail.").split(".")[0]
+    return bool(label) and (_names_something_said(label, command) or label in normalize(command).replace(" ", ""))
+
+
+def check_actions(steps: list[Step], command: str) -> list[Step]:
+    """Drop planner steps whose action the command never asked for, and a stray Enter after
+    opening a page or a search (the page is already loaded). Raises when nothing is left, or when
+    a short command came back as a long plan (garbled speech the model "completed")."""
+    from .intents import SITES, split_clauses
+
+    c = normalize(command)
+    kept = []
+    for s in steps:
+        cue = _CUES.get(s.kind)
+        if cue and not _asked(cue, c):
+            continue
+        if s.kind in ("search_web", "click") and not _grounded(s.text or s.target, command, 0.5):
+            continue  # searching for / clicking a window title the user never said
+        if s.kind in ("open_app", "switch_window") and not _names_something_said(s.target, command):
+            continue  # "switch to Ubuntu" for "ارجع عليها"
+        if s.kind == "open_url" and not _url_said(s.text, command):
+            continue  # a search for a window title, a site never mentioned
+        if s.kind == "switch_tab" and not (_grounded(s.target, command, 0.5) or any(
+                normalize(a) in c for name, (_u, aliases) in SITES.items() if name == s.target for a in aliases)):
+            continue
+        if kept and s.kind == "scroll" and kept[-1].kind == "scroll":
+            continue  # "scroll top; scroll bottom; scroll top …"
+        if s.kind == "key" and s.keys == "Return" and kept and kept[-1].kind in ("search_web", "open_url") \
+                and not re.search(r"enter|انتر|اضغط|press", c):
+            continue
+        kept.append(s)
+    real = [s for s in kept if not (s.kind == "wait" or (s.kind == "key" and s.keys == "Return"))]
+    if len(real) > len(split_clauses(command)) + 1:
+        kept = []
+    if not kept:
+        raise PlanError("I'm not sure what you want me to do. Try a short command such as "
+                        "“افتح يوتيوب”, “نزل لتحت”, “سكر الشباك” / “open YouTube”.")
+    return kept
 
 
 def parse_plan(content: str, done_reason: str = "") -> tuple[list[Step], str]:
@@ -191,7 +309,7 @@ def parse_plan(content: str, done_reason: str = "") -> tuple[list[Step], str]:
 
 def _validate(s: Step) -> None:
     k = s.kind
-    if k in ("open_app", "switch_window", "click", "open_path") and not s.target:
+    if k in ("open_app", "switch_window", "click", "open_path", "switch_tab") and not s.target:
         raise PlanError(f"The plan step {k} has no target.")
     if k == "type" and not s.text:
         raise PlanError("The plan asked to type, but gave no text.")
@@ -209,6 +327,8 @@ def _validate(s: Step) -> None:
     if k == "volume" and s.direction not in ("up", "down", "mute", "unmute"):
         raise PlanError("The plan asked to change the volume without a direction.")
     if k == "open_url":
+        if not re.match(r"https?://", s.text) and re.fullmatch(r"(?:www\.)?[\w-]+(?:\.[\w-]+)+(?:/\S*)?", s.text):
+            s.text = "https://" + s.text
         if not re.fullmatch(r"https?://[^\s]+", s.text):
             raise PlanError("The plan gave an invalid web address.")
     if k == "wait":

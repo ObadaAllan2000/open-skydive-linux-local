@@ -10,6 +10,8 @@ Latin script).
 
 from __future__ import annotations
 
+import re
+
 import os
 import shutil
 import signal
@@ -103,12 +105,26 @@ def load_transcriber(spec: str = "whisper:small", engine: str = "auto", log=None
     return Transcriber(spec)
 
 
+# Whisper's common hallucinations on silence, breathing or background noise (compared normalized:
+# lower-case, no punctuation, unified Arabic letters). Seen live: "You" ran a 6-step plan.
+_JUNK = {
+    "you", "thank you", "thanks", "thanks for watching", "thank you for watching", "bye", "bye bye", "so",
+    "please subscribe", "subscribe", "music", "applause", "laughter", "silence", "the end", "you you",
+    "شكرا", "شكرا لكم", "شكرا للمشاهده", "شكرا علي المشاهده", "اشترك في القناه", "اشتركوا في القناه",
+    "لا تنسوا الاشتراك في القناه", "ترجمه نانسي قنقر", "موسيقي", "السلام عليكم ورحمه الله وبركاته",
+    "مع السلامه", "الي اللقاء",
+}
+
+
 def _clean(text: str) -> str:
-    # Whisper's common hallucinations on silence/noise.
-    junk = {"شكرا للمشاهدة", "اشترك في القناة", "Thank you.", "Thanks for watching!", "you", "ترجمة نانسي قنقر",
-            "[Music]", "(موسيقى)", "...", "♪"}
+    from .textnorm import normalize
+
     t = text.strip()
-    return "" if t in junk or t.strip(".… ") == "" else t
+    if not t.strip(".…♪-–— []()\"'"):
+        return ""
+    if normalize(re.sub(r"[\[\]()♪]", " ", t)) in _JUNK:
+        return ""
+    return t
 
 
 def read_wav(path: str) -> tuple[bytes, int]:
